@@ -24,3 +24,5 @@ docs/*.pdf
 .claude/
 check.py
 check.py
+Thumbs.db
+*.pyc

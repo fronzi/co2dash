@@ -174,3 +174,7 @@ serve as a reference anchor. See
 One product, one route. Pull descriptors from Catalysis-Hub/OC20, grid intensity
 from your TSO, curate a small CAPEX/price set by hand, and build the TEA/LCA+UQ
 core on that narrow slice. A narrow, honest slice beats a broad, unvalidated one.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

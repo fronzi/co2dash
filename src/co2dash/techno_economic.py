@@ -244,6 +244,9 @@ def evaluate_array(base: "Scenario", overrides: dict | None = None) -> dict:
     closed form is scalar). All performance/economic/environment levers may be
     arrays.
     """
+    impl = getattr(base, "_evaluate_array", None)
+    if impl is not None:            # a route with its own model (e.g. thermal.py)
+        return {k: v for k, v in impl(overrides).items() if not k.startswith("_")}
     overrides = overrides or {}
     def g(name):
         return overrides[name] if name in overrides else getattr(base, name)

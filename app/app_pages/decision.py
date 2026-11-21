@@ -38,9 +38,13 @@ with st.container(border=True):
                    f"Uncertainty from: {a.distribution_basis}.")
 
 if a.distribution_basis != "data tiers":
+    band = ("conversion ±0.03, selectivity ±0.05, space-time yield, electricity "
+            "and hydrogen price and CAPEX lognormal, electrolysis electricity "
+            "±5%, grid ±0.03 kg/kWh" if c["thermal"] else
+            "FE ±0.10, voltage ±0.3 V, electricity price and CAPEX lognormal, "
+            "grid ±0.03 kg/kWh")
     st.info("The spread behind these probabilities is a generic what-if band "
-            "(FE ±0.10, voltage ±0.3 V, electricity price and CAPEX lognormal, "
-            "grid ±0.03 kg/kWh), not your measured uncertainty. Load a scenario "
+            f"({band}), not your measured uncertainty. Load a scenario "
             "file with a tier and source per value for a defensible result.",
             icon=":material/info:")
 
@@ -55,8 +59,12 @@ if a.verdict == "Not climate-positive":
     else:
         msg += ("No grid intensity fixes this: the stored CO₂ is already smaller "
                 "than the capture and process emissions. ")
-    st.warning(msg + "Cleaner electricity, lower voltage, higher FE or a product "
-               "needing fewer electrons are the remedies; cost comes after.",
+    remedy = ("Cleaner electricity for the electrolyser, lower-carbon hydrogen, a "
+              "more efficient electrolyser or a durable use of the product (lower "
+              "φ) are the remedies; cost comes after." if c["thermal"] else
+              "Cleaner electricity, lower voltage, higher FE or a product "
+              "needing fewer electrons are the remedies; cost comes after.")
+    st.warning(msg + remedy,
                icon=":material/warning:")
 
 ui.provenance_note(c)
@@ -68,7 +76,19 @@ with st.container(horizontal=True):
               delta=f"{be['green_premium']:+.2f} vs conventional",
               delta_color="inverse",
               help=f"Conventional product price entered: {base.lcop_conventional:.2f} $/kg.")
-    st.metric("Electricity use (kWh/kg)", f"{k['e_elec_kwh_per_kg']:.1f}", border=True)
+    st.metric("Electricity use (kWh/kg)", f"{k['e_elec_kwh_per_kg']:.1f}", border=True,
+              help=("Compression "
+                    f"{k['e_compression_feed_kwh_per_kg'] + k['e_compression_recycle_kwh_per_kg']:.2f}"
+                    f", on-site hydrogen {k['e_h2_onsite_kwh_per_kg']:.1f}, other "
+                    f"{base.e_elec_other:.2f} kWh/kg.") if c["thermal"] else None)
+    if c["thermal"]:
+        st.metric("Overall yield", f"{k['overall_yield']:.1%}", border=True,
+                  help=f"Of the loop, from {k['carbon_per_pass']:.1%} carbon to "
+                       f"product per pass and the purge. An upper bound: one "
+                       f"purge only. {k['recycle_mol_per_mol_product']:.0f} mol of "
+                       f"gas recycled per mol of product.")
+        st.metric("H₂ fed (kg/kg)", f"{k['h2_feed_kg_per_kg']:.3f}", border=True,
+                  help=f"Stoichiometric {base.m_h2:.3f} divided by the overall yield.")
     st.metric("Net abatement (kg CO₂/kg)", f"{net:+.2f}", border=True,
               help="Stored CO₂ after end-of-life release, minus electricity, "
                    "capture and process emissions. Must be positive.")

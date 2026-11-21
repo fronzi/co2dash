@@ -9,7 +9,7 @@ Architecture (data flows top to bottom, decisions flow back up):
     uncertainty -> vectorised MC propagation + Sobol global sensitivity (piece 2)
     active_learning -> EVOI: which candidate to compute next
 """
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .schema import (Quantity, DataTier, Reaction, Candidate,
                      REACTIONS, RXN_METHANOL, RXN_FORMATE, RXN_CO)
@@ -158,3 +158,17 @@ __all__ += ["__version__", "load_scenario_text", "ScenarioError",
             "generic_distributions", "VERDICTS", "compare", "region_sweep",
             "assessment_row", "build_manifest", "decision_brief",
             "export_bundle", "scenario_to_yaml", "METHOD_LIMITS"]
+
+# --- routes, thermal hydrogenation engine, oxide descriptor contract ----------
+from .reactions import (ROUTES, Route, get_route, routes_of_kind,           # noqa: E402
+                        ELECTROCHEMICAL, THERMAL, RXN_METHANOL_THERMAL)
+from .thermal import ThermalScenario, loop_yield                          # noqa: E402
+from .validation_thermal import validate_jrc2016                          # noqa: E402
+from .descriptors import (DescriptorRecord, DescriptorError,              # noqa: E402
+                          load_descriptor_table, oc22_domain)
+from .decision import route_of                                            # noqa: E402
+from .report import method_limits                                         # noqa: E402
+__all__ += ["ROUTES", "Route", "get_route", "routes_of_kind", "ELECTROCHEMICAL",
+            "THERMAL", "RXN_METHANOL_THERMAL", "ThermalScenario", "loop_yield",
+            "validate_jrc2016", "DescriptorRecord", "DescriptorError",
+            "load_descriptor_table", "oc22_domain", "route_of", "method_limits"]

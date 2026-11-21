@@ -45,10 +45,8 @@ def cost_waterfall(fixed: float, co2: float, elec: float, h2: float) -> go.Figur
 def cost_waterfall_terms(costs: dict) -> go.Figure:
     """LCOP build-up from decision.cost_breakdown ($/kg). Zero terms are kept
     out of the chart (they are still listed in the exported table)."""
-    names = {"capital": "Annualised capital", "fixed_om": "Fixed O&M",
-             "co2_feed": "CO₂ feed", "electricity": "Electricity",
-             "hydrogen": "Hydrogen"}
-    items = [(names[k], float(v)) for k, v in costs.items() if abs(v) > 1e-12]
+    from co2dash.report import COST_TERM_LABELS as names
+    items = [(names.get(k, k), float(v)) for k, v in costs.items() if abs(v) > 1e-12]
     total = float(sum(costs.values()))
     fig = go.Figure(go.Waterfall(
         orientation="v", measure=["relative"] * len(items) + ["total"],

@@ -17,6 +17,113 @@ c = ui.ctx()
 base = c["base"]
 dft_up = c["dft"]
 
+if c["thermal"]:
+    from co2dash.descriptors import (DescriptorError, TEMPLATE_CSV, by_surface,
+                                     coverage, load_descriptor_table, window_rank)
+    from co2dash.reactions import get_route
+
+    REQUIRED = get_route("methanol_thermal").descriptors
+    NAMES = {"E_vac_O": "oxygen-vacancy formation", "E_ads_H": "H adsorption",
+             "E_ads_CO": "CO adsorption", "E_ads_OH": "OH adsorption"}
+    FLAG = {True: "inside", False: "extrapolation", None: "not assessed"}
+
+    st.title("Oxide screening")
+    st.caption("Surface descriptors of oxide catalysts, with where each value "
+               "came from and whether a model was inside its training domain. "
+               "The values are yours: nothing is computed or pre-loaded here.")
+    up = c["descriptors"]
+    if up is None:
+        st.info("Upload a descriptor table (.csv) in the sidebar (section 3).",
+                icon=":material/upload_file:")
+        st.markdown(
+            "One row per surface and descriptor, energies in eV. The route asks "
+            "for: " + ", ".join(f"`{k}` ({NAMES[k]})" for k in REQUIRED) + ".\n\n"
+            "- `origin`: `DFT`, `ML` or `LITERATURE`\n"
+            "- `method`: functional and U, or model name, version and task\n"
+            "- `source`: DOI, dataset id, or the file the value came from\n"
+            "- `in_domain`: `yes`, `no`, or blank for not assessed")
+        st.download_button("Download empty template (.csv)", TEMPLATE_CSV,
+                           "oxide_descriptors_template.csv", "text/csv",
+                           icon=":material/download:", on_click="ignore")
+        st.caption("Values predicted by a model on the OC22 task are marked as "
+                   "extrapolations when the adsorbate is not one of the nine in "
+                   "OC22 (H, O, N, C, OH, OOH, H₂O, CO, O₂; Tran et al., ACS "
+                   "Catal. 2023). That is a condition on the adsorbate only, "
+                   "not a guarantee for a given oxide or facet.")
+        st.stop()
+    try:
+        records, warns = load_descriptor_table(up.getvalue().decode("utf-8-sig"))
+    except (DescriptorError, UnicodeDecodeError) as exc:
+        st.error(f"**The descriptor table was not used.** {exc}",
+                 icon=":material/error:")
+        st.stop()
+    for w in warns:
+        st.warning(w, icon=":material/warning:")
+    if "SYNTHETIC" in up.name.upper() or any("SYNTHETIC" in r.source.upper()
+                                             for r in records):
+        st.warning("**Synthetic test data.** This table exercises the software "
+                   "and says nothing about any real surface.",
+                   icon=":material/science_off:")
+
+    surfaces = by_surface(records)
+    cov = coverage(records, REQUIRED)
+    with st.container(horizontal=True):
+        st.metric("Surfaces", len(surfaces), border=True)
+        st.metric("With all four descriptors", sum(r["complete"] for r in cov),
+                  border=True)
+        st.metric("Values that are extrapolations",
+                  sum(r.in_domain is False for r in records), border=True)
+        st.metric("Values with domain not assessed",
+                  sum(r.in_domain is None for r in records), border=True)
+
+    t_val, t_cov, t_rank = st.tabs(["Values", "Coverage", "Rank by your target windows"])
+    with t_val:
+        st.dataframe([{"surface": r.surface, "descriptor": r.descriptor,
+                       "value (eV)": r.value_ev,
+                       "std (eV)": r.std_ev, "origin": r.origin,
+                       "training domain": FLAG[r.in_domain],
+                       "method": r.method, "source": r.source} for r in records],
+                     hide_index=True, width="stretch")
+        st.caption("A blank std means none was supplied; none is invented. "
+                   "“not assessed” means no rule here can decide: for "
+                   "oxygen-vacancy energies on the OC22 task this is the "
+                   "default, because the presence of oxygen-deficient slabs in "
+                   "OC22 was not verified.")
+    with t_cov:
+        st.dataframe(cov, hide_index=True, width="stretch")
+    with t_rank:
+        st.markdown("**Your hypothesis, not a model.** Give the range you "
+                    "believe a good catalyst has for one or more descriptors. "
+                    "Surfaces are ordered by their largest distance from those "
+                    "ranges.")
+        present = sorted({r.descriptor for r in records})
+        chosen = st.pills("Descriptors to use", present, selection_mode="multi",
+                          default=[], key="win_desc")
+        windows = {}
+        for k in chosen or []:
+            vals = [r.value_ev for r in records if r.descriptor == k]
+            c1, c2 = st.columns(2)
+            lo = c1.number_input(f"{k}: low (eV)", value=float(min(vals)), step=0.05,
+                                 key=f"lo_{k}")
+            hi = c2.number_input(f"{k}: high (eV)", value=float(max(vals)), step=0.05,
+                                 key=f"hi_{k}")
+            if hi < lo:
+                st.warning(f"{k}: high is below low; this descriptor is ignored.")
+            else:
+                windows[k] = (lo, hi)
+        if windows:
+            st.dataframe(window_rank(records, windows), hide_index=True, width="stretch")
+            st.caption("Score 0 means inside every range. A surface missing a "
+                       "chosen descriptor is listed last and not scored. The "
+                       "starting ranges are just the span of your data.")
+        else:
+            st.info("Choose at least one descriptor.", icon=":material/tune:")
+    st.caption("This page does not change the verdict. No relation between these "
+               "descriptors and conversion, selectivity or cost is built in: it "
+               "would have to be calibrated on measured catalysts, and none has "
+               "been.")
+    st.stop()
+
 st.title("Catalyst discovery")
 st.caption("Links computed adsorption energies to the economics. A surrogate "
            "trained on YOUR workbook, at run time; nothing pre-trained is shipped.")

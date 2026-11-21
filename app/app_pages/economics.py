@@ -59,14 +59,25 @@ with t_cost:
 with t_map:
     st.markdown("**Where is the route viable?** Two levers swept, the others at "
                 "their central values.")
-    AX = {"Faradaic efficiency (fraction)": ("faradaic_efficiency", 0.3, 0.95),
-          "Cell voltage (V)": ("cell_voltage", 2.0, 4.5),
-          "Electricity price ($/kWh)": ("c_elec", 0.02, 0.18),
-          "Grid intensity (kg CO₂/kWh)": ("grid_intensity", 0.005, 0.2),
-          "CAPEX total ($)": ("capex_total", 1e7, 1.5e8)}
+    if c["thermal"]:
+        AX = {"CO₂ conversion per pass (fraction)": ("co2_conversion", 0.03, 0.6),
+              "Selectivity (fraction)": ("selectivity", 0.3, 1.0),
+              "Electricity price ($/kWh)": ("c_elec", 0.005, 0.18),
+              "Grid intensity (kg CO₂/kWh)": ("grid_intensity", 0.0, 0.2),
+              "CAPEX total ($)": ("capex_total", 1e7, 1.5e8)}
+        if base.h2_elec_kwh_per_kg > 0:
+            AX["Electrolysis electricity (kWh/kg H₂)"] = ("h2_elec_kwh_per_kg", 40.0, 70.0)
+        if base.c_h2 > 0:
+            AX["Hydrogen price ($/kg)"] = ("c_h2", 0.5, 8.0)
+    else:
+        AX = {"Faradaic efficiency (fraction)": ("faradaic_efficiency", 0.3, 0.95),
+              "Cell voltage (V)": ("cell_voltage", 2.0, 4.5),
+              "Electricity price ($/kWh)": ("c_elec", 0.02, 0.18),
+              "Grid intensity (kg CO₂/kWh)": ("grid_intensity", 0.005, 0.2),
+              "CAPEX total ($)": ("capex_total", 1e7, 1.5e8)}
     cc1, cc2 = st.columns(2)
     xlab = cc1.selectbox("Horizontal axis", list(AX), index=0)
-    ylab = cc2.selectbox("Vertical axis", list(AX), index=3)
+    ylab = cc2.selectbox("Vertical axis", list(AX), index=2 if c["thermal"] else 3)
     if AX[xlab][0] == AX[ylab][0]:
         st.warning("Choose two different levers.")
     else:

@@ -21,6 +21,8 @@ import yaml
 
 from .schema import Quantity, DataTier, REACTIONS, RXN_METHANOL, RXN_FORMATE, RXN_CO
 from .techno_economic import Scenario
+from .thermal import ThermalScenario
+from .reactions import ROUTES, THERMAL, get_route
 
 
 # Human-friendly aliases -> canonical reaction objects.
@@ -33,6 +35,7 @@ _REACTION_ALIASES = {
 
 # Scenario fields whose stoichiometry comes from the chosen reaction, not the YAML.
 _REACTION_DERIVED = {"n_electrons", "molar_mass_prod", "m_co2"}
+_THERMAL_DERIVED = {"molar_mass_prod", "m_co2", "m_h2", "h2_per_carbon"}
 # Fields that must stay scalar (feed the CRF) and are never treated as uncertain.
 _SCALAR_ONLY = {"disc_rate", "lifetime_yr", "rectifier_eff"}
 
@@ -96,7 +99,7 @@ def load_scenario(path: str) -> Tuple[Scenario, ProvenanceRegistry]:
         return load_scenario_text(fh.read())
 
 
-def load_scenario_text(text: str) -> Tuple[Scenario, ProvenanceRegistry]:
+def load_scenario_text(text: str):
     """Load a Scenario + ProvenanceRegistry from YAML text.
 
     Raises ScenarioError naming the offending field when the file is not a
@@ -118,26 +121,38 @@ def load_scenario_text(text: str) -> Tuple[Scenario, ProvenanceRegistry]:
 
     # 1) reaction stoichiometry (non-empirical) -------------------------------
     rxn_key = cfg.pop("reaction", None)
+    cls = Scenario
+    route = None
     if rxn_key is not None:
+        try:
+            route = get_route(rxn_key)
+        except KeyError:
+            route = None
+    if route is not None and route.kind == THERMAL:
+        cls = ThermalScenario
+        r = route.reaction
+        kwargs.update(molar_mass_prod=r.molar_mass_prod, m_co2=r.kg_co2_per_kg_prod,
+                      m_h2=r.kg_h2_per_kg_prod, h2_per_carbon=route.h2_per_carbon)
+    elif rxn_key is not None:
         key = str(rxn_key).strip().lower()
         rxn = _REACTION_ALIASES.get(key)
         if rxn is None:  # fall back to substring match against canonical names
             rxn = next((r for k, r in REACTIONS.items() if key in k.lower()), None)
         if rxn is None:
             raise ScenarioError(f"Unknown reaction '{rxn_key}'. "
-                                f"Aliases: {sorted(_REACTION_ALIASES)}")
+                                f"Known: {sorted(set(_REACTION_ALIASES) | set(ROUTES))}")
         kwargs.update(n_electrons=rxn.n_electrons,
                       molar_mass_prod=rxn.molar_mass_prod,
                       m_co2=rxn.kg_co2_per_kg_prod)
 
     # 2) remaining fields ------------------------------------------------------
-    known = {f.name for f in dataclasses.fields(Scenario)}
+    known = {f.name for f in dataclasses.fields(cls)}
     unknown = sorted(set(map(str, cfg)) - known)
     if unknown:
         raise ScenarioError(f"unknown field(s): {', '.join(unknown)}. "
                             f"Allowed: reaction, {', '.join(sorted(known))}")
     for name, raw in cfg.items():
-        if name in _REACTION_DERIVED and name in kwargs:
+        if name in _REACTION_DERIVED | _THERMAL_DERIVED and name in kwargs:
             continue  # already set by the reaction
         try:
             value, q = _as_quantity(name, raw)
@@ -152,7 +167,7 @@ def load_scenario_text(text: str) -> Tuple[Scenario, ProvenanceRegistry]:
         kwargs[name] = value
         reg.add(name, q)
 
-    required = {f.name for f in dataclasses.fields(Scenario)
+    required = {f.name for f in dataclasses.fields(cls)
                 if f.default is dataclasses.MISSING}
     missing = sorted(required - set(kwargs))
     if missing:
@@ -161,5 +176,6 @@ def load_scenario_text(text: str) -> Tuple[Scenario, ProvenanceRegistry]:
             f"must be complete; nothing is defaulted silently."
             + ("" if rxn_key is not None else
                " (`reaction: co|formate|methanol` sets n_electrons, "
-               "molar_mass_prod and m_co2.)"))
-    return Scenario(**kwargs), reg
+               "molar_mass_prod and m_co2; `reaction: methanol_thermal` "
+               "selects the thermal hydrogenation model.)"))
+    return cls(**kwargs), reg

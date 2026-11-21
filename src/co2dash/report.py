@@ -48,7 +48,56 @@ FIELD_UNITS: Dict[str, str] = {
     "lcop_conventional": "USD/kg product", "grid_intensity": "kg CO2/kWh",
     "e_capture": "kg CO2/kg product", "e_process": "kg CO2/kg product",
     "release_fraction": "fraction", "rectifier_eff": "fraction",
+    # thermal route
+    "h2_per_carbon": "mol H2/mol CO2", "co2_conversion": "fraction per pass",
+    "selectivity": "fraction", "space_time_yield": "kg product/(kg catalyst h)",
+    "catalyst_lifetime_h": "h", "purge_fraction": "fraction of recycle",
+    "pressure_bar": "bar", "p_feed_co2_bar": "bar", "p_feed_h2_bar": "bar",
+    "loop_pressure_drop_bar": "bar", "compression_temperature_k": "K",
+    "compressor_efficiency": "fraction (isothermal)", "e_elec_other": "kWh/kg product",
+    "h2_elec_kwh_per_kg": "kWh/kg H2", "c_catalyst": "USD/kg catalyst",
+    "h2_carbon_intensity": "kg CO2e/kg H2", "other_variable_cost": "USD/kg product",
 }
+
+COST_TERM_LABELS: Dict[str, str] = {
+    "capital": "Annualised capital", "fixed_om": "Fixed O&M", "co2_feed": "CO₂ feed",
+    "electricity": "Electricity", "hydrogen": "Hydrogen (purchased)",
+    "catalyst": "Catalyst replacement",
+    "other_variable": "Other variable costs and credits",
+}
+
+THERMAL_METHOD_LIMITS: List[str] = [
+    "Decision support for prioritisation, not a plant cost estimate. Do not "
+    "quote a single MAC as a project cost.",
+    "Capital is levelised with a capital-recovery factor. There is no cash-flow "
+    "model, tax, depreciation, financing structure or construction schedule.",
+    "The synthesis loop is a steady-state mass balance with one purge, not a "
+    "flowsheet. CO from the reverse water-gas shift is treated as recycled, "
+    "unconverted carbon, so selectivity costs recycle and not feed. The overall "
+    "yield is an upper bound: other losses are not modelled.",
+    "Nothing checks that the per-pass conversion is below thermodynamic "
+    "equilibrium at the operating temperature and pressure. Temperature is not "
+    "an input.",
+    "Compression electricity is ideal-gas, isothermal, divided by an efficiency, "
+    "and gross: heat integration and power recovered from reaction heat or purge "
+    "gas are not modelled. Distillation heat and cooling are not modelled.",
+    "Conversion, selectivity, space-time yield and catalyst lifetime are inputs. "
+    "They are never predicted from surface descriptors.",
+    "Net abatement is a gate-to-gate balance: stored CO2 (reduced by the "
+    "end-of-life release fraction) minus electricity, hydrogen, capture and "
+    "process emissions as entered. It is not an ISO 14040/14044 life-cycle "
+    "assessment. Methanol burned as a fuel has a release fraction of 1.",
+    "A MAC median is taken over the Monte-Carlo draws with positive net "
+    "abatement only; the share of excluded draws is reported next to it.",
+    "The verdict words are thresholds on probabilities (stated in the report), "
+    "a convention of this tool rather than a statistical test.",
+]
+
+
+def method_limits(scenario) -> List[str]:
+    """The limitations that apply to the model this scenario runs on."""
+    return (THERMAL_METHOD_LIMITS if getattr(scenario, "ROUTE", "") == "thermal"
+            else METHOD_LIMITS)
 
 # What the method does not cover. Shipped with every report.
 METHOD_LIMITS: List[str] = [
@@ -80,6 +129,15 @@ def sha256_bytes(data: bytes) -> str:
 def reaction_key(s: Scenario) -> Optional[str]:
     """'co' | 'formate' | 'methanol' if the stoichiometry matches a built-in
     reaction exactly, else None."""
+    if getattr(s, "ROUTE", "") == "thermal":
+        from .reactions import THERMAL, routes_of_kind
+        for key, rt in routes_of_kind(THERMAL).items():
+            rx = rt.reaction
+            if (abs(s.molar_mass_prod - rx.molar_mass_prod) < 1e-12
+                    and abs(s.m_co2 - rx.kg_co2_per_kg_prod) < 1e-12
+                    and abs(s.m_h2 - rx.kg_h2_per_kg_prod) < 1e-12):
+                return key
+        return None
     names = {"CO2 -> CO (2e-)": "co", "CO2 -> HCOOH (2e-)": "formate",
              "CO2 -> CH3OH (6e-)": "methanol"}
     for name, r in REACTIONS.items():
@@ -104,10 +162,12 @@ def scenario_to_yaml(s: Scenario, registry=None, header: str = "") -> str:
     import dataclasses
     doc: Dict[str, object] = {}
     rk = reaction_key(s)
-    derived = {"n_electrons", "molar_mass_prod", "m_co2"} if rk else set()
+    thermal = getattr(s, "ROUTE", "") == "thermal"
+    derived = ({"molar_mass_prod", "m_co2", "m_h2", "h2_per_carbon"} if thermal
+               else {"n_electrons", "molar_mass_prod", "m_co2"}) if rk else set()
     if rk:
         doc["reaction"] = rk
-    for f in dataclasses.fields(Scenario):
+    for f in dataclasses.fields(type(s)):
         if f.name in derived:
             continue
         v = float(getattr(s, f.name))
@@ -178,7 +238,8 @@ def build_manifest(a: Assessment, scenario: Scenario,
     """
     import dataclasses
     fields = {}
-    for f in dataclasses.fields(Scenario):
+    thermal = getattr(scenario, "ROUTE", "") == "thermal"
+    for f in dataclasses.fields(type(scenario)):
         rec = {"value": float(getattr(scenario, f.name)),
                "unit": FIELD_UNITS.get(f.name, "")}
         q = registry.entries.get(f.name) if registry is not None else None
@@ -200,8 +261,12 @@ def build_manifest(a: Assessment, scenario: Scenario,
                    "carbon_price_usd_per_kg_co2": a.carbon_price_usd_per_kg,
                    "kpi_origin": kpi_origin or {}},
         "method": {
-            "model": "levelised cost (CRF) + gate-to-gate CO2 balance + MAC; "
-                     "see docs/METHODS.md",
+            "route": "thermal" if thermal else "electrochemical",
+            "model": ("synthesis-loop mass balance + levelised cost (CRF) + "
+                      "gate-to-gate CO2 balance + MAC; see co2dash/thermal.py"
+                      if thermal else
+                      "levelised cost (CRF) + gate-to-gate CO2 balance + MAC; "
+                      "see docs/METHODS.md"),
             "uncertainty": "Monte-Carlo propagation of input distributions",
             "distribution_basis": a.distribution_basis,
             "distributions": {k: {"kind": v[0], "p1": v[1], "p2": v[2]}
@@ -216,11 +281,16 @@ def build_manifest(a: Assessment, scenario: Scenario,
         "outputs": a.to_dict(),
         "validation": {
             "checks_on_this_run": "none beyond input parsing and range checks",
-            "engine_validation": "see docs/VALIDATION.md (independent "
-                                 "reproduction of two published TEAs); that "
-                                 "validates the equations, not these inputs",
+            "engine_validation": (
+                "see docs/VALIDATION_THERMAL.md (mass, climate and "
+                "variable-cost balance of one published plant reproduced "
+                "from its own inputs); that validates the equations, not "
+                "these inputs" if thermal else
+                "see docs/VALIDATION.md (independent reproduction of two "
+                "published TEAs); that validates the equations, not these "
+                "inputs"),
             "warnings": warnings or [],
-            "limitations": METHOD_LIMITS,
+            "limitations": method_limits(scenario),
         },
     })
 
@@ -276,17 +346,18 @@ def decision_brief(a: Assessment, scenario: Scenario, manifest: dict,
           f"| Levelised cost of product | {k['lcop_usd_per_kg']:.3f} $/kg |",
           f"| Conventional product price (input) | {scenario.lcop_conventional:.3f} $/kg |",
           f"| Electricity use | {k['e_elec_kwh_per_kg']:.2f} kWh/kg |",
+          *([f"| Overall loop yield | {k['overall_yield']:.3f} |",
+             f"| CO₂ fed | {k['co2_feed_kg_per_kg']:.3f} kg/kg product |",
+             f"| H₂ fed | {k['h2_feed_kg_per_kg']:.4f} kg/kg product |",
+             f"| Gas recycled | {k['recycle_mol_per_mol_product']:.1f} mol/mol product |"]
+            if "overall_yield" in k else []),
           f"| Net abatement | {k['net_abatement_kg_per_kg']:+.3f} kg CO₂/kg product |",
           f"| Marginal abatement cost | {_money(k['mac_usd_per_tonne_co2'])} |"]
 
     c = a.costs
-    L += ["", "## Where the cost comes from", "", "| term | $/kg product |", "|---|---|",
-          f"| Annualised capital | {c['capital']:.3f} |",
-          f"| Fixed O&M | {c['fixed_om']:.3f} |",
-          f"| CO₂ feed | {c['co2_feed']:.3f} |",
-          f"| Electricity | {c['electricity']:.3f} |",
-          f"| Hydrogen | {c['hydrogen']:.3f} |",
-          f"| **Total (LCOP)** | **{sum(c.values()):.3f}** |"]
+    L += ["", "## Where the cost comes from", "", "| term | $/kg product |", "|---|---|"]
+    L += [f"| {COST_TERM_LABELS.get(name, name)} | {val:.3f} |" for name, val in c.items()]
+    L += [f"| **Total (LCOP)** | **{sum(c.values()):.3f}** |"]
 
     def opt(x, fmt, none="does not exist for these inputs"):
         return none if x is None else fmt.format(x)
@@ -343,7 +414,7 @@ def decision_brief(a: Assessment, scenario: Scenario, manifest: dict,
     if warns:
         L += ["", "## Warnings raised on this run", ""] + [f"- {w}" for w in warns]
 
-    L += ["", "## Limits of this analysis", ""] + [f"- {m}" for m in METHOD_LIMITS]
+    L += ["", "## Limits of this analysis", ""] + [f"- {m}" for m in method_limits(scenario)]
     L += ["", "## Reproduce", "",
           "The bundle contains `scenario.yaml` (reload it in the app) and "
           "`manifest.json` (inputs, distributions, seed, software versions). "

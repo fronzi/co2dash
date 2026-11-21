@@ -58,9 +58,9 @@ Push to `main`; the app redeploys automatically.
 
 ## Data & privacy note (important)
 
-This is a **public** endpoint on third-party (non-USyd) infrastructure. Use it only
-with public or synthetic inputs. The "Your data" tab processes uploads **in the
-running session** and the app persists nothing by default — but do not upload
-confidential catalyst data or partner data to the public demo. For real/partner
-data, use the USyd-hosted instance (see `DEPLOY.md`) after the data-governance
-review.
+The endpoint runs on third-party infrastructure (Streamlit Community Cloud).
+Keep the app private (*Settings → Sharing*) and invite viewers by e-mail. The
+app processes uploads **in the running session** and persists nothing by
+default, but do not upload confidential data to an instance you have not
+restricted. See `DEPLOY.md` for a self-hosted instance and for what to clear
+before any public or paid use.

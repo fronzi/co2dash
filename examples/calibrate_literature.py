@@ -4,7 +4,7 @@ for your own experimental data).
 
     python examples/calibrate_literature.py [path/to/fe_dataset.csv]
 
-Default dataset: examples/example_YOUR-DATA-tab_AgCO_literature.csv — 7 real, cited CO2->CO studies
+Default dataset: examples/example_YOUR-DATA-tab_AgCO_literature.csv — 6 real, cited CO2->CO studies
 (Osorio-Tejada 2024, Table 2). Features used: cell_voltage, current_density;
 target: measured FE.
 

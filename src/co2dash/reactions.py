@@ -10,6 +10,10 @@ which engine evaluates it:
 and which adsorbates a catalyst model must supply. Nothing here is empirical:
 stoichiometry and names only.
 
+The thermal route's descriptors are named dE_*: total-energy differences of a
+slab with and without the adsorbate (or the oxygen atom), with no gas-phase
+reference. They are not adsorption energies; see descriptors.py.
+
 `descriptors` lists, per route, the surface quantities the descriptor layer
 (descriptors.py) asks for. For the thermal oxide route they are the ones present
 in the public OC22 data (O, H, OH, CO on oxide slabs; Tran et al., ACS Catal.
@@ -50,7 +54,7 @@ class Route:
 ROUTES: Dict[str, Route] = {r.key: r for r in (
     Route("methanol_thermal", "Methanol, thermal hydrogenation (CO₂ + 3 H₂)",
           THERMAL, RXN_METHANOL_THERMAL, "methanol",
-          descriptors=("E_vac_O", "E_ads_H", "E_ads_CO", "E_ads_OH")),
+          descriptors=("dE_vacO", "dE_H", "dE_OH", "dE_CO")),
     Route("co", "CO, electrolysis (2 e⁻)", ELECTROCHEMICAL, RXN_CO, "co",
           descriptors=("E_ads_COOH", "E_ads_CO")),
     Route("formate", "Formate, electrolysis (2 e⁻)", ELECTROCHEMICAL, RXN_FORMATE,

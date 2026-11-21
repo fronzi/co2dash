@@ -10,7 +10,7 @@ YAML = example(SCENARIO_CO)
 
 
 def test_profiles_present_and_sourced():
-    # key regions for the Australia-Japan context exist and carry sources
+    # key regions exist and carry sources
     for code in ("AU", "JP", "US", "EU", "RENEWABLE"):
         assert code in COUNTRY_PROFILES
         q = COUNTRY_PROFILES[code].grid_intensity

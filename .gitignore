@@ -6,7 +6,9 @@ __pycache__/
 .venv/
 venv/
 env/
-data/
+data/*
+# public, redistributable data the app needs at run time (see data/public/README.md)
+!data/public/
 examples/_cheat_cache/
 .env
 *.zip
@@ -29,3 +31,5 @@ Thumbs.db
 
 # credentials for a hosted instance: never committed
 .streamlit/secrets.toml
+.venv-uma/
+.venv-mace/

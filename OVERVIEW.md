@@ -130,5 +130,4 @@ from co2dash.chain import (train_intermediate_models, run_chain, ReferenceFrame,
 ## Deployment
 
 See `DEPLOY.md`. Ready to *show* privately (Streamlit Cloud/HF Spaces); not yet
-*published* publicly — needs a hosted instance, secrets config, and a USyd
-data-governance / foreign-interference review first.
+*published* publicly — see the rights and data points in `DEPLOY.md` first.

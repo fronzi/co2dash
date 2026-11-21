@@ -260,3 +260,29 @@ def test_a_broken_descriptor_table_is_rejected_with_a_reason(tmp_path):
     at.switch_page(os.path.join("app_pages", "discovery.py")).run()
     assert not at.exception
     assert any("was not used" in e.value and "missing column" in e.value for e in at.error)
+
+
+def test_literature_yield_model_page_estimates_and_states_its_limits():
+    pytest.importorskip("sklearn")
+    at = _fresh("Thermal hydrogenation", timeout=180)
+    at.switch_page(os.path.join("app_pages", "yield_model.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("has not seen" in w.value for w in at.warning)
+    next(b for b in at.button if b.label == "Estimate").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    out = at.session_state["ym_out"]["out"]
+    assert out["sty_lo"] < out["sty_mg_g_h"] < out["sty_hi"]
+    before = at.session_state["ctx"]["assessment"].to_dict()
+    at.run()
+    assert at.session_state["ctx"]["assessment"].to_dict() == before   # verdict untouched
+
+
+def test_oxide_screening_opens_on_the_built_in_table_with_its_warning():
+    at = _fresh("Thermal hydrogenation")
+    at.switch_page(os.path.join("app_pages", "discovery.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("not adsorption energies" in w.value and "did **not** improve" in w.value
+               for w in at.warning)
+    shown = {m.label: m.value for m in at.metric}
+    assert shown["Surfaces"] == "9"
+    assert at.session_state["ctx"]["files"] == []          # nothing was uploaded

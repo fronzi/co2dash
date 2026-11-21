@@ -21,7 +21,11 @@ import streamlit as st
 import co2dash
 from co2dash import (RXN_CO, RXN_FORMATE, RXN_METHANOL, Scenario, ScenarioError,
                      assess, load_scenario_text)
+from co2dash.decision import route_of
 from co2dash.defaults import CONVENTIONAL_PRICE, GENERIC_DEFAULTS
+from co2dash.reactions import get_route
+from co2dash.thermal import ThermalScenario
+from co2dash.validation_thermal import JRC, derived as jrc_derived
 from co2dash.energy import apply_to_scenario, get_energy, list_regions
 from co2dash.report import code_revision, sha256_bytes
 import auth
@@ -40,6 +44,9 @@ USER_EMAIL = auth.require_login()
 PRODUCTS = {"CO (2 e⁻)": ("co", RXN_CO), "Formate (2 e⁻)": ("formate", RXN_FORMATE),
             "Methanol (6 e⁻)": ("methanol", RXN_METHANOL)}
 D = GENERIC_DEFAULTS
+PROCESSES = {"Thermal hydrogenation": "thermal", "Electrolysis": "electrochemical"}
+H2_ONSITE, H2_BOUGHT = "Made on site (electrolysis)", "Purchased"
+JRC_SRC = "JRC EUR 27629 EN (2016) methanol plant"
 
 
 @st.cache_data(show_spinner=False, ttl=3600)
@@ -76,23 +83,113 @@ with st.sidebar:
 
     if base is None:
         st.caption("Your hypotheses. Each lever is an assumption, not a measurement.")
-        product_name = st.selectbox(
-            "Product the cell makes", list(PRODUCTS),
-            help="Fixes the stoichiometry: electrons per molecule, molar mass, "
-                 "kg CO₂ consumed per kg of product.")
-        rkey, rxn = PRODUCTS[product_name]
-        fe = st.slider("Faradaic efficiency (fraction)", 0.05, 1.0, 0.60, 0.01,
-                       help="Share of the current that makes the target product. "
-                            "Energy scales as 1/FE.")
-        vcell = st.slider("Cell voltage (V)", 1.5, 5.0, 3.0, 0.1,
-                          help="Full-cell operating voltage. Energy scales linearly with it.")
+        process = st.segmented_control(
+            "Process", list(PROCESSES), default="Thermal hydrogenation", key="process",
+            help="Thermal: CO₂ and H₂ over a solid catalyst, the usual route for "
+                 "oxides. Electrolysis: CO₂ reduced in an electrochemical cell.",
+        ) or "Thermal hydrogenation"
+        thermal = PROCESSES[process] == "thermal"
+        if thermal:
+            route = get_route("methanol_thermal")
+            rkey, rxn, product_name = route.product, route.reaction, route.label
+            st.caption(f"Product: **methanol**, CO₂ + 3 H₂ → CH₃OH + H₂O. Slider "
+                       f"starting values for the catalyst and the loop are those "
+                       f"of the {JRC_SRC}; see *Methods and limits*.")
+            x_conv = st.slider(
+                "CO₂ conversion per pass (fraction)", 0.01, 0.60, JRC["co2_conv_per_pass"], 0.01,
+                help="Share of the CO₂ entering the reactor that reacts in one "
+                     "pass. Nothing checks it against thermodynamic equilibrium "
+                     "at your temperature and pressure.")
+            sel = st.slider(
+                "Selectivity to methanol (fraction)", 0.10, 1.00, 0.95, 0.01,
+                help="Share of the converted CO₂ that becomes methanol; the rest "
+                     "is CO. CO is recycled in this model, so a low selectivity "
+                     "costs recycle, not feed.")
+            sty = st.slider(
+                "Space-time yield (kg methanol / kg catalyst / h)", 0.05, 5.00,
+                round(jrc_derived()["space_time_yield"], 2), 0.01,
+                help="Sets how much catalyst the plant holds, and so the cost of "
+                     "replacing it.")
+            h2_mode = st.segmented_control(
+                "Hydrogen supply", [H2_ONSITE, H2_BOUGHT], default=H2_ONSITE,
+                key="h2_mode",
+                help="On site: the electrolyser's electricity is added to the "
+                     "plant's, at your electricity price and grid intensity; put "
+                     "the electrolyser in the CAPEX. Purchased: you give a price "
+                     "and a carbon intensity per kg of H₂.") or H2_ONSITE
+            if h2_mode == H2_ONSITE:
+                h2_kwh = st.slider(
+                    "Electrolysis electricity (kWh/kg H₂)", 40.0, 75.0,
+                    round(jrc_derived()["electrolysis_kwh_per_kg_h2"], 1), 0.1,
+                    help=f"Starting value derived from the {JRC_SRC}: electricity "
+                         f"with and without the electrolyser, and the O₂ it releases.")
+                c_h2, h2_ci = 0.0, 0.0
+            else:
+                h2_kwh = 0.0
+                c_h2 = st.slider("Hydrogen price ($/kg H₂)", 0.5, 12.0,
+                                 float(D["c_h2"].value), 0.1,
+                                 help=f"Starting value: {D['c_h2'].source}.")
+                h2_ci = st.slider(
+                    "Hydrogen carbon intensity (kg CO₂e/kg H₂)", 0.0, 25.0, 0.0, 0.1,
+                    help="Emissions of making and delivering the H₂ you buy. The "
+                         "starting value of 0 is an assumption of fully renewable "
+                         "hydrogen, not a datum: enter your supplier's figure.")
+        else:
+            product_name = st.selectbox(
+                "Product the cell makes", list(PRODUCTS),
+                help="Fixes the stoichiometry: electrons per molecule, molar mass, "
+                     "kg CO₂ consumed per kg of product.")
+            rkey, rxn = PRODUCTS[product_name]
+            fe = st.slider("Faradaic efficiency (fraction)", 0.05, 1.0, 0.60, 0.01,
+                           help="Share of the current that makes the target product. "
+                                "Energy scales as 1/FE.")
+            vcell = st.slider("Cell voltage (V)", 1.5, 5.0, 3.0, 0.1,
+                              help="Full-cell operating voltage. Energy scales linearly with it.")
         c_elec = st.slider("Electricity price ($/kWh)", 0.01, 0.20, 0.06, 0.005,
                            format="%.3f")
         capex = st.slider("Total plant CAPEX (M$)", 10.0, 200.0, 50.0, 5.0,
-                          help="An estimate unless you have a costed design.") * 1e6
+                          help="An estimate unless you have a costed design. "
+                               "Include the electrolyser if hydrogen is made on "
+                               "site.") * 1e6
         phi = st.slider("End-of-life release φ (fraction)", 0.0, 1.0, 0.10, 0.05,
                         help="Share of the product's carbon re-emitted later. "
                              "0 = durable material, 1 = fuel that is burned.")
+        if thermal:
+            with st.expander("Loop and catalyst assumptions"):
+                purge = st.number_input(
+                    "Purge (fraction of the recycle gas)", 0.0, 1.0,
+                    JRC["purge_fraction"], 0.005, format="%.3f",
+                    help="Sets the overall yield together with the per-pass "
+                         "conversion. One purge only: a real plant loses more.")
+                p_loop = st.number_input("Loop pressure (bar)", 1.0, 500.0,
+                                         JRC["p_loop_bar"], 1.0)
+                p_co2 = st.number_input("CO₂ delivery pressure (bar)", 0.1, 500.0,
+                                        JRC["p_co2_feed_bar"], 0.5)
+                p_h2 = st.number_input("H₂ delivery pressure (bar)", 0.1, 500.0,
+                                       JRC["p_h2_feed_bar"], 1.0)
+                dp = st.number_input(
+                    "Loop pressure drop (bar)", 0.0, 100.0, 0.0, 0.5,
+                    help="What the recycle compressor makes up. 0 means recycle "
+                         "compression is not counted: enter your value.")
+                eta_c = st.number_input(
+                    "Compressor efficiency (isothermal, fraction)", 0.05, 1.0, 1.0, 0.05,
+                    help="1 gives the ideal minimum work, a lower bound. Enter "
+                         "your compressor's value.")
+                t_comp = st.number_input("Compression temperature (K)", 250.0, 500.0,
+                                         round(JRC["t_intercool_k"], 0), 1.0)
+                e_other = st.number_input(
+                    "Other plant electricity (kWh/kg product)", 0.0, 10.0, 0.0, 0.01,
+                    help="Pumps, utilities: anything not modelled here.")
+                c_cat = st.number_input(
+                    "Catalyst price ($/kg)", 0.0, 1e6, JRC["price_catalyst_kg"], 1.0,
+                    help=f"Starting value is the Cu/ZnO/Al₂O₃ price of the "
+                         f"{JRC_SRC}, in EUR 2014, not converted.")
+                cat_life = st.number_input(
+                    "Catalyst lifetime (h on stream)", 100.0, 200000.0,
+                    JRC["hours_per_yr"], 500.0,
+                    help="Starting value: renewed once a year in the same report.")
+                st.caption("Compression is ideal-gas and gross: heat integration "
+                           "is not modelled. Distillation heat is not modelled.")
         with st.expander("Market and plant assumptions"):
             cq = CONVENTIONAL_PRICE[rkey]
             lcop_conv = st.number_input(
@@ -120,6 +217,8 @@ with st.sidebar:
             st.caption("Defaults are generic placeholders with the sources shown "
                        "in the tooltips. Replace them with your own.")
         grid_default = 0.05
+    else:
+        thermal = route_of(base) == "thermal"
     region_names = list_regions()
     region_opts = ["Custom value"] + list(region_names.values())
     region_pick = st.selectbox(
@@ -133,7 +232,19 @@ with st.sidebar:
                          format="%.3f", disabled=region_code is not None,
                          help="Carbon intensity of the electricity used. It "
                               "decides whether the route removes CO₂ at all.")
-        base = Scenario(
+        base = ThermalScenario(
+            molar_mass_prod=rxn.molar_mass_prod, m_co2=rxn.kg_co2_per_kg_prod,
+            m_h2=rxn.kg_h2_per_kg_prod, h2_per_carbon=route.h2_per_carbon,
+            co2_conversion=x_conv, selectivity=sel, space_time_yield=sty,
+            catalyst_lifetime_h=cat_life, purge_fraction=purge, pressure_bar=p_loop,
+            p_feed_co2_bar=p_co2, p_feed_h2_bar=p_h2, loop_pressure_drop_bar=dp,
+            compression_temperature_k=t_comp, compressor_efficiency=eta_c,
+            e_elec_other=e_other, h2_elec_kwh_per_kg=h2_kwh, capex_total=capex,
+            annual_production_kg=annual_kt * 1e6, opex_fix_per_yr=opex_fix,
+            disc_rate=disc, lifetime_yr=life, c_co2=c_co2, c_elec=c_elec, c_h2=c_h2,
+            c_catalyst=c_cat, lcop_conventional=lcop_conv, grid_intensity=grid,
+            h2_carbon_intensity=h2_ci, e_capture=e_cap, e_process=e_proc,
+            release_fraction=phi) if thermal else Scenario(
             n_electrons=rxn.n_electrons, molar_mass_prod=rxn.molar_mass_prod,
             m_co2=rxn.kg_co2_per_kg_prod, m_h2=0.0,
             faradaic_efficiency=fe, cell_voltage=vcell, capex_total=capex,
@@ -158,18 +269,28 @@ with st.sidebar:
     carbon_price = carbon_price_t / 1000.0
 
     st.subheader("3 · Your data, optional", divider="gray")
-    ud_csv = st.file_uploader(
-        "Measured catalysts (.csv)", type=["csv"], key="ud_csv",
-        help="One row per catalyst: FE, cell voltage, current density. Used on "
-             "the Compare page.")
-    dft_up = st.file_uploader(
-        "DFT workbook (.xlsx)", type=["xlsx"], key="dft",
-        help="One sheet per adsorbed intermediate (*CO, *CHO, *COOH); each row "
-             "a site configuration and its adsorption energy. Used on the "
-             "Catalyst discovery page.")
+    ud_csv = desc_up = dft_up = None
+    if not thermal:
+        ud_csv = st.file_uploader(
+            "Measured catalysts (.csv)", type=["csv"], key="ud_csv",
+            help="One row per catalyst: FE, cell voltage, current density. Used on "
+                 "the Compare page.")
+    if thermal:
+        desc_up = st.file_uploader(
+            "Oxide surface descriptors (.csv)", type=["csv"], key="desc",
+            help="One row per surface and descriptor (oxygen-vacancy formation, "
+                 "adsorption of H, CO, OH), each with its method and source. "
+                 "Used on the Oxide screening page, which has the template.")
+    else:
+        dft_up = st.file_uploader(
+            "DFT workbook (.xlsx)", type=["xlsx"], key="dft",
+            help="One sheet per adsorbed intermediate (*CO, *CHO, *COOH); each row "
+                 "a site configuration and its adsorption energy. Used on the "
+                 "Catalyst discovery page.")
     st.caption("Files are processed in memory for this session and are not "
                "stored by the app.")
-    for role, up in (("measurements", ud_csv), ("DFT workbook", dft_up)):
+    for role, up in (("measurements", ud_csv), ("DFT workbook", dft_up),
+                     ("oxide descriptors", desc_up)):
         if up is not None:
             b = up.getvalue()
             files.append({"role": role, "name": up.name,
@@ -180,8 +301,10 @@ auth.account_box(USER_EMAIL)
 # ----------------------------------------------- model-derived cell voltage
 # Set on the Catalyst discovery page. The origin of each performance input is
 # tracked so an assumed value can never be presented as a predicted one.
-kpi_origin = {"faradaic_efficiency": "assumed", "cell_voltage": "assumed"}
-chain_v = st.session_state.get("chain_v_cell")
+kpi_origin = ({"co2_conversion": "assumed", "selectivity": "assumed",
+               "space_time_yield": "assumed"} if thermal else
+              {"faradaic_efficiency": "assumed", "cell_voltage": "assumed"})
+chain_v = None if thermal else st.session_state.get("chain_v_cell")
 if chain_v is not None:
     base = dataclasses.replace(base, cell_voltage=float(chain_v))
     kpi_origin["cell_voltage"] = "DFT"
@@ -200,7 +323,8 @@ st.session_state["ctx"] = {
     "carbon_price": carbon_price, "label": scenario_label,
     "kpi_origin": kpi_origin, "chain_label": st.session_state.get("chain_label", ""),
     "chain_unsourced": chain_unsourced, "files": files, "warnings": warnings,
-    "csv": ud_csv, "dft": dft_up, "revision": _revision(),
+    "csv": ud_csv, "dft": dft_up, "descriptors": desc_up, "thermal": thermal,
+    "revision": _revision(),
 }
 
 # ================================================================= navigation
@@ -211,7 +335,8 @@ page = st.navigation([
             icon=":material/query_stats:"),
     st.Page("app_pages/compare.py", title="Compare options",
             icon=":material/compare_arrows:"),
-    st.Page("app_pages/discovery.py", title="Catalyst discovery",
+    st.Page("app_pages/discovery.py",
+            title="Oxide screening" if thermal else "Catalyst discovery",
             icon=":material/science:"),
     st.Page("app_pages/report.py", title="Report and export",
             icon=":material/download:"),

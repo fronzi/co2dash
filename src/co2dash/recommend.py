@@ -26,6 +26,16 @@ _LEVERS = {
     "grid_intensity":      (-1, lambda s: np.linspace(s.grid_intensity, 0.0, 60)),
     "c_elec":              (-1, lambda s: np.linspace(s.c_elec, 0.0, 60)),
     "capex_total":         (-1, lambda s: np.linspace(s.capex_total, s.capex_total * 0.2, 60)),
+    # --- thermal route (thermal.ThermalScenario). The sweep ends are search
+    # bounds, not physical limits: in particular nothing here knows the
+    # equilibrium conversion or the thermodynamic minimum of electrolysis.
+    "co2_conversion":      (+1, lambda s: np.linspace(s.co2_conversion, 1.0, 60)),
+    "selectivity":         (+1, lambda s: np.linspace(s.selectivity, 1.0, 60)),
+    "space_time_yield":    (+1, lambda s: np.linspace(s.space_time_yield, s.space_time_yield * 10.0, 60)),
+    "catalyst_lifetime_h": (+1, lambda s: np.linspace(s.catalyst_lifetime_h, s.catalyst_lifetime_h * 10.0, 60)),
+    "purge_fraction":      (-1, lambda s: np.linspace(s.purge_fraction, 0.0, 60)),
+    "h2_elec_kwh_per_kg":  (-1, lambda s: np.linspace(s.h2_elec_kwh_per_kg, s.h2_elec_kwh_per_kg * 0.5, 60)),
+    "c_h2":                (-1, lambda s: np.linspace(s.c_h2, 0.0, 60)),
 }
 _LABEL = {"faradaic_efficiency": "faradaic efficiency", "cell_voltage": "cell voltage (V)",
           "grid_intensity": "grid intensity (kgCO₂/kWh)", "c_elec": "electricity price ($/kWh)",
@@ -34,7 +44,13 @@ _LABEL = {"faradaic_efficiency": "faradaic efficiency", "cell_voltage": "cell vo
           # the variance (and so be worth measuring) without being engineerable
           "lcop_conventional": "conventional product price ($/kg)",
           "c_co2": "CO₂ feedstock cost ($/kg)",
-          "c_h2": "H₂ cost ($/kg)"}
+          "c_h2": "H₂ price ($/kg)",
+          "co2_conversion": "CO₂ conversion per pass",
+          "selectivity": "selectivity to product",
+          "space_time_yield": "space-time yield (kg/kg cat/h)",
+          "catalyst_lifetime_h": "catalyst lifetime (h)",
+          "purge_fraction": "purge fraction",
+          "h2_elec_kwh_per_kg": "electrolysis electricity (kWh/kg H₂)"}
 
 
 @dataclass
@@ -107,6 +123,11 @@ _FIELD_CLIPS = {
     "c_elec": (0.0, None),
     "capex_total": (0.0, None),
     "c_co2": (0.0, None),
+    "co2_conversion": (1e-3, 1.0),
+    "selectivity": (1e-3, 1.0),
+    "space_time_yield": (1e-6, None),
+    "h2_elec_kwh_per_kg": (0.0, None),
+    "c_h2": (0.0, None),
 }
 
 
@@ -181,8 +202,12 @@ def recommend(base: Scenario, carbon_price_usd_per_kg: float,
     # uncertainty distributions
     fields = ["faradaic_efficiency", "cell_voltage", "c_elec", "capex_total",
               "grid_intensity", "lcop_conventional"]
+    thermal = getattr(base, "ROUTE", "") == "thermal"
     if distributions is not None:
         dists = dict(distributions)
+    elif thermal:
+        from .decision import distributions_for
+        dists = distributions_for(base, registry)
     elif registry is not None:
         dists = _recenter(registry.mc_distributions(fields), base)
     else:

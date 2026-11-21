@@ -3,11 +3,14 @@ import streamlit as st
 
 from co2dash.decision import P_FEASIBLE, P_MARGINAL, P_NET_GATE
 from co2dash.energy import COUNTRY_PROFILES
-from co2dash.report import METHOD_LIMITS
+from co2dash.report import method_limits
+from co2dash.validation_thermal import SOURCE as JRC_SOURCE, validate_jrc2016
 from co2dash.schema import TIER_REL_STD_FLOOR
 import ui_common as ui
 
 st.title("Methods and limits")
+THERMAL = ui.ctx()["thermal"]
+METHOD_LIMITS = method_limits(ui.ctx()["base"])
 st.caption("Read this before quoting a number from the tool. Full derivations: "
            "`docs/METHODS.md`; validation evidence: `docs/VALIDATION.md` and "
            "`docs/CHAIN_VALIDATION.md`.")
@@ -46,6 +49,28 @@ with t_what:
         st.markdown(f"- {m}")
 
 with t_eq:
+    if THERMAL:
+        st.markdown(
+            "**Thermal hydrogenation loop.** *X* per-pass CO₂ conversion, *S* "
+            "selectivity, ξ purge fraction of the recycle, ν mol H₂ per mol CO₂ "
+            "fed (3 for methanol), *M* molar mass, *R* the gas constant.")
+        st.latex(r"x=XS\qquad Y=\frac{x}{x+\xi(1-x)}\qquad "
+                 r"m_i^\mathrm{feed}=\frac{m_i^\mathrm{stoich}}{Y}\qquad "
+                 r"n_\mathrm{rec}=\frac{(1+\nu)(1-x)(1-\xi)}{x}")
+        st.latex(r"E_\mathrm{el}=\frac{RT}{\eta M}\Big[\frac{1}{Y}\Big(\ln\frac{P}{p_{\mathrm{CO_2}}}"
+                 r"+\nu\ln\frac{P}{p_{\mathrm{H_2}}}\Big)+n_\mathrm{rec}\ln\frac{P}{P-\Delta P}\Big]"
+                 r"+E_\mathrm{other}+\varepsilon_\mathrm{elys}\,m_{\mathrm{H_2}}^\mathrm{feed}")
+        st.latex(r"\mathrm{LCOP}=\frac{\mathrm{CAPEX}\cdot\mathrm{CRF}+\mathrm{OPEX_{fix}}}{\dot m}"
+                 r"+c_{\mathrm{CO_2}}m_{\mathrm{CO_2}}^\mathrm{feed}+c_\mathrm{el}E_\mathrm{el}"
+                 r"+c_{\mathrm{H_2}}m_{\mathrm{H_2}}^\mathrm{feed}"
+                 r"+\frac{c_\mathrm{cat}}{\mathrm{STY}\cdot\tau_\mathrm{cat}}+c_\mathrm{other}")
+        st.latex(r"\mathrm{net}=(1-\varphi)\,m_{\mathrm{CO_2}}^\mathrm{stoich}-I_\mathrm{grid}E_\mathrm{el}"
+                 r"-\epsilon_{\mathrm{H_2}}m_{\mathrm{H_2}}^\mathrm{feed}-e_\mathrm{capture}-e_\mathrm{process}")
+        st.caption("CO from the reverse water-gas shift is treated as recycled, "
+                   "unconverted carbon. Compression is ideal-gas and isothermal, "
+                   "divided by an efficiency, and gross. The yield is an upper "
+                   "bound (one purge). The electrochemical equations below "
+                   "apply to the electrolysis process only.")
     st.markdown("All quantities per kg of product. *n* electrons per molecule, "
                 "*F* = 96 485 C/mol, *M* molar mass, FE faradaic efficiency, "
                 "η rectifier efficiency.")
@@ -79,6 +104,23 @@ with t_eq:
         "the draws. Sensitivity uses variance-based Sobol indices.")
 
 with t_evid:
+    if THERMAL:
+        st.markdown(f"**Thermal engine against one published plant.** {JRC_SOURCE}. "
+                    "Recomputed now from the published inputs.")
+        st.dataframe([{"kind": r["kind"], "quantity": r["quantity"], "unit": r["unit"],
+                       "published": f"{r['published']:.4g}", "model": f"{r['model']:.4g}",
+                       "difference": f"{r['rel_diff']:+.2%}"}
+                      for r in validate_jrc2016()], hide_index=True, width="stretch")
+        st.caption("*prediction*: nothing fitted. *validation*: computed from the "
+                   "published inputs after setting ONE parameter, the purge, so "
+                   "that the overall yield equals the published 94%. "
+                   "*consistency*: equal by construction, listed for "
+                   "completeness. *comparison*: two different quantities, shown "
+                   "side by side and not judged. The reference is a process "
+                   "simulation, not a measured plant; prices are EUR 2014. "
+                   "Details: `docs/VALIDATION_THERMAL.md`. No link from surface "
+                   "descriptors to conversion or selectivity has been built or "
+                   "validated. The rows below concern the electrolysis engine.")
     st.markdown("What has been checked, and against what. These are the project's "
                 "documented results; the app does not re-run them.")
     st.dataframe([

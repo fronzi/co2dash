@@ -26,7 +26,7 @@ from typing import Dict, List, Optional
 
 import numpy as np
 
-from .techno_economic import (Scenario, capital_recovery_factor,
+from .techno_economic import (Scenario, capital_recovery_factor,  # noqa: F401
                               specific_electricity_kwh_per_kg)
 from .uncertainty import propagate_mc
 
@@ -64,6 +64,43 @@ def classify(p_net_positive: float, p_feasible: float) -> str:
 # ---------------------------------------------------------------- distributions
 UNCERTAIN_FIELDS = ("faradaic_efficiency", "cell_voltage", "c_elec",
                     "capex_total", "grid_intensity", "lcop_conventional")
+THERMAL_UNCERTAIN_FIELDS = ("co2_conversion", "selectivity", "space_time_yield",
+                            "h2_elec_kwh_per_kg", "c_h2", "c_elec", "capex_total",
+                            "grid_intensity", "lcop_conventional")
+
+
+def route_of(base) -> str:
+    """'electrochemical' or 'thermal': which process model a scenario uses."""
+    return getattr(base, "ROUTE", "electrochemical")
+
+
+def uncertain_fields(base) -> tuple:
+    return THERMAL_UNCERTAIN_FIELDS if route_of(base) == "thermal" else UNCERTAIN_FIELDS
+
+
+def _thermal_distributions(base) -> Dict[str, tuple]:
+    """Generic what-if spreads for a thermal scenario. MODELLING CHOICES, not
+    measured uncertainties: per-pass conversion +/-0.03 and selectivity +/-0.05
+    (normal, absolute), space-time yield lognormal with geometric sd 1.3,
+    electricity price, H2 price and CAPEX lognormal with geometric sd 1.4, 1.4
+    and 1.5, electrolysis electricity +/-5 % (normal), grid intensity +/-0.03
+    kg/kWh (uniform). A term that is zero (H2 not purchased, or not made on
+    site) is not sampled."""
+    d = {
+        "co2_conversion": ("normal", base.co2_conversion, 0.03),
+        "selectivity": ("normal", base.selectivity, 0.05),
+        "space_time_yield": ("lognormal", base.space_time_yield, 1.3),
+        "c_elec": ("lognormal", base.c_elec, 1.4),
+        "capex_total": ("lognormal", base.capex_total, 1.5),
+        "grid_intensity": ("uniform", max(0.0, base.grid_intensity - 0.03),
+                           base.grid_intensity + 0.03),
+    }
+    if base.c_h2 > 0:
+        d["c_h2"] = ("lognormal", base.c_h2, 1.4)
+    if base.h2_elec_kwh_per_kg > 0:
+        d["h2_elec_kwh_per_kg"] = ("normal", base.h2_elec_kwh_per_kg,
+                                   0.05 * base.h2_elec_kwh_per_kg)
+    return d
 
 
 def generic_distributions(base: Scenario) -> Dict[str, tuple]:
@@ -73,7 +110,10 @@ def generic_distributions(base: Scenario) -> Dict[str, tuple]:
     uncertainties: FE +/-0.10 and V +/-0.3 V (normal), electricity price and
     CAPEX lognormal with geometric sd 1.4 and 1.5, grid intensity +/-0.03
     kg/kWh (uniform). A loaded scenario replaces them with tier-derived ones.
+    A thermal scenario has its own set: see `_thermal_distributions`.
     """
+    if route_of(base) == "thermal":
+        return _thermal_distributions(base)
     return {
         "faradaic_efficiency": ("normal", base.faradaic_efficiency, 0.10),
         "cell_voltage": ("normal", base.cell_voltage, 0.3),
@@ -95,12 +135,14 @@ def distributions_for(base: Scenario, registry=None) -> Dict[str, tuple]:
     if registry is None:
         return generic_distributions(base)
     from .recommend import _recenter
-    return _recenter(registry.mc_distributions(list(UNCERTAIN_FIELDS)), base)
+    return _recenter(registry.mc_distributions(list(uncertain_fields(base))), base)
 
 
 # ------------------------------------------------------------- deterministic
 def cost_breakdown(s: Scenario) -> Dict[str, float]:
     """The terms of the LCOP sum, USD per kg of product. They add up to LCOP."""
+    if hasattr(s, "cost_terms"):            # a route with its own model
+        return s.cost_terms()
     e_elec = float(specific_electricity_kwh_per_kg(
         s.n_electrons, s.cell_voltage, s.molar_mass_prod,
         s.faradaic_efficiency, s.rectifier_eff))
@@ -163,7 +205,8 @@ def plant_scale(s: Scenario) -> Dict[str, float]:
     elec_kwh = ev["e_elec_kwh_per_kg"] * q
     return {
         "product_t_per_yr": q / 1e3,
-        "co2_feed_t_per_yr": s.m_co2 * q / 1e3,
+        "co2_feed_t_per_yr": (s.co2_feed_per_kg() if hasattr(s, "co2_feed_per_kg")
+                              else s.m_co2) * q / 1e3,
         "net_abatement_t_per_yr": ev["net_abatement_kg_per_kg"] * q / 1e3,
         "electricity_GWh_per_yr": elec_kwh / 1e6,
         "mean_power_MW": elec_kwh / 8760.0 / 1e3,
@@ -196,6 +239,8 @@ def lever_targets(s: Scenario, carbon_price_usd_per_kg: float) -> List[LeverTarg
                       and ev["mac_usd_per_kg_co2"] < carbon_price_usd_per_kg)
     out = []
     for f in _LEVERS:
+        if not hasattr(s, f):               # lever of another route
+            continue
         val, ok = _target_value(s, f, carbon_price_usd_per_kg)
         out.append(LeverTarget(field=f, label=_LABEL.get(f, f),
                                current=float(getattr(s, f)),

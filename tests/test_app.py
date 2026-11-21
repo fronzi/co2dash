@@ -18,17 +18,28 @@ APP = os.path.join(REPO_ROOT, "app", "streamlit_app.py")
 PAGES = ["decision", "economics", "compare", "discovery", "report", "methods"]
 
 
-def _run(page=None):
-    at = AppTest.from_file(APP, default_timeout=60)
+def _fresh(process="Electrolysis", timeout=90):
+    """A started app on the given process. The app opens on thermal
+    hydrogenation; the electrolysis tests switch explicitly."""
+    at = AppTest.from_file(APP, default_timeout=timeout)
     at.run()
+    if process != "Thermal hydrogenation":
+        next(g for g in at.sidebar.button_group if g.label == "Process"
+             ).set_value(process).run()
+    return at
+
+
+def _run(page=None, process="Electrolysis"):
+    at = _fresh(process)
     if page:
         at.switch_page(os.path.join("app_pages", f"{page}.py")).run()
     return at
 
 
+@pytest.mark.parametrize("process", ["Thermal hydrogenation", "Electrolysis"])
 @pytest.mark.parametrize("page", PAGES)
-def test_every_page_renders_on_the_default_levers(page):
-    at = _run(page)
+def test_every_page_renders_on_the_default_levers(page, process):
+    at = _run(page, process)
     assert not at.exception, [e.value for e in at.exception]
     assert len(at.title) == 1
 
@@ -89,9 +100,8 @@ def _example(*parts):
 
 @pytest.mark.parametrize("page", PAGES)
 def test_every_page_renders_with_all_three_inputs_loaded(page):
-    at = AppTest.from_file(APP, default_timeout=90)
-    at.run()
-    _upload(at, "yaml_up", _example("example_SCENARIO_CO2-to-CO.yaml"))
+    at = _fresh()
+    _upload(at, "yaml_up", _example("example_SCENARIO_CO2-to-CO.yaml")).run()
     _upload(at, "ud_csv", _example("test_kit", "measurements_edge_cases.csv"))
     _upload(at, "dft", _example("test_kit", "SYNTHETIC_HEA_workbook.xlsx"))
     at.run()
@@ -107,8 +117,7 @@ def test_every_page_renders_with_all_three_inputs_loaded(page):
 
 def test_loaded_scenario_matches_the_loader():
     from co2dash import load_scenario
-    at = AppTest.from_file(APP, default_timeout=60)
-    at.run()
+    at = _fresh()
     path = _example("example_SCENARIO_CO2-to-CO.yaml")
     _upload(at, "yaml_up", path).run()
     assert at.session_state["ctx"]["base"] == load_scenario(path)[0]
@@ -117,8 +126,7 @@ def test_loaded_scenario_matches_the_loader():
 def test_a_broken_scenario_file_is_rejected_loudly_and_not_used(tmp_path):
     bad = tmp_path / "bad.yaml"
     bad.write_text("reaction: co\nfaradaic_efficiency: 0.9\n")
-    at = AppTest.from_file(APP, default_timeout=60)
-    at.run()
+    at = _fresh()
     _upload(at, "yaml_up", str(bad)).run()
     assert not at.exception
     assert any("was not used" in e.value for e in at.sidebar.error)
@@ -128,8 +136,7 @@ def test_a_broken_scenario_file_is_rejected_loudly_and_not_used(tmp_path):
 
 
 def test_synthetic_workbook_is_labelled_synthetic():
-    at = AppTest.from_file(APP, default_timeout=90)
-    at.run()
+    at = _fresh()
     _upload(at, "dft", _example("test_kit", "SYNTHETIC_HEA_workbook.xlsx")).run()
     at.switch_page(os.path.join("app_pages", "discovery.py")).run()
     assert not at.exception
@@ -137,8 +144,7 @@ def test_synthetic_workbook_is_labelled_synthetic():
 
 
 def test_measured_rows_with_errors_are_excluded_not_repaired():
-    at = AppTest.from_file(APP, default_timeout=90)
-    at.run()
+    at = _fresh()
     _upload(at, "ud_csv", _example("test_kit", "measurements_edge_cases.csv")).run()
     at.switch_page(os.path.join("app_pages", "compare.py")).run()
     assert not at.exception
@@ -148,8 +154,7 @@ def test_measured_rows_with_errors_are_excluded_not_repaired():
 
 
 def _discovery():
-    at = AppTest.from_file(APP, default_timeout=120)
-    at.run()
+    at = _fresh()
     _upload(at, "dft", _example("test_kit", "SYNTHETIC_HEA_workbook.xlsx")).run()
     at.switch_page(os.path.join("app_pages", "discovery.py")).run()
     return at
@@ -192,3 +197,66 @@ def test_absolute_mode_refuses_placeholder_zero_energies():
     assert not at.exception
     assert any("Not computed" in e.value for e in at.error)
     assert "chain_v_cell" not in at.session_state
+
+
+# ------------------------------------------------------- thermal hydrogenation
+def test_the_app_opens_on_thermal_hydrogenation_and_shows_the_core_numbers():
+    from co2dash import assess
+    from co2dash.thermal import ThermalScenario
+    at = _fresh("Thermal hydrogenation")
+    c = at.session_state["ctx"]
+    assert c["thermal"] and isinstance(c["base"], ThermalScenario)
+    a = assess(c["base"], c["carbon_price"], label=c["label"])
+    assert c["assessment"].to_dict() == a.to_dict()
+    shown = {m.label: m.value for m in at.metric}
+    assert shown["Overall yield"] == f"{a.kpis['overall_yield']:.1%}"
+    assert shown["H₂ fed (kg/kg)"] == f"{a.kpis['h2_feed_kg_per_kg']:.3f}"
+    assert set(c["kpi_origin"].values()) == {"assumed"}
+    assert not any(u.key in ("dft", "ud_csv") for u in at.sidebar.file_uploader)
+
+
+def test_purchased_hydrogen_removes_the_electrolysis_electricity():
+    at = _fresh("Thermal hydrogenation")
+    onsite = at.session_state["ctx"]["assessment"].kpis["e_elec_kwh_per_kg"]
+    next(g for g in at.sidebar.button_group if g.label == "Hydrogen supply"
+         ).set_value("Purchased").run()
+    assert not at.exception
+    c = at.session_state["ctx"]
+    assert c["base"].h2_elec_kwh_per_kg == 0 and c["base"].c_h2 > 0
+    assert c["assessment"].kpis["e_elec_kwh_per_kg"] < 0.1 * onsite
+    assert c["assessment"].costs["hydrogen"] > 0
+
+
+def test_thermal_scenario_file_is_loaded_and_reported(tmp_path):
+    from co2dash import load_scenario
+    path = _example("example_SCENARIO_methanol_thermal_JRC2016.yaml")
+    at = _fresh("Thermal hydrogenation")
+    _upload(at, "yaml_up", path).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.session_state["ctx"]["base"] == load_scenario(path)[0]
+    at.switch_page(os.path.join("app_pages", "report.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert "Catalyst replacement" in " ".join(m.value for m in at.markdown)
+
+
+def test_oxide_screening_reads_a_table_and_labels_synthetic_data():
+    at = _fresh("Thermal hydrogenation")
+    _upload(at, "desc", _example("test_kit", "SYNTHETIC_oxide_descriptors.csv")).run()
+    at.switch_page(os.path.join("app_pages", "discovery.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.title[0].value == "Oxide screening"
+    assert any("Synthetic test data" in w.value for w in at.warning)
+    shown = {m.label: m.value for m in at.metric}
+    assert shown["Surfaces"] == "3"
+    assert shown["Values that are extrapolations"] == "1"
+    assert {f["role"] for f in at.session_state["ctx"]["files"]} == {"oxide descriptors"}
+
+
+def test_a_broken_descriptor_table_is_rejected_with_a_reason(tmp_path):
+    bad = tmp_path / "bad.csv"
+    bad.write_text("material_id,formula\nx,AO\n")
+    at = _fresh("Thermal hydrogenation")
+    _upload(at, "desc", str(bad)).run()
+    at.switch_page(os.path.join("app_pages", "discovery.py")).run()
+    assert not at.exception
+    assert any("was not used" in e.value and "missing column" in e.value for e in at.error)

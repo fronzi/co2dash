@@ -27,6 +27,14 @@ def assessment_row(a: Assessment, base: Scenario) -> Dict[str, object]:
     """One comparison-table row for an assessed scenario."""
     k = a.kpis
     mac = k["mac_usd_per_tonne_co2"]
+    if getattr(base, "ROUTE", "") == "thermal":
+        perf = {"conversion per pass": round(base.co2_conversion, 3),
+                "selectivity": round(base.selectivity, 3),
+                "overall yield": round(k["overall_yield"], 3),
+                "H2 feed (kg/kg)": round(k["h2_feed_kg_per_kg"], 4)}
+    else:
+        perf = {"FE": round(base.faradaic_efficiency, 3),
+                "cell voltage (V)": round(base.cell_voltage, 2)}
     return {
         "option": a.label,
         "verdict": a.verdict,
@@ -38,8 +46,7 @@ def assessment_row(a: Assessment, base: Scenario) -> Dict[str, object]:
         "net abatement (kg CO2/kg)": round(k["net_abatement_kg_per_kg"], 3),
         "energy (kWh/kg)": round(k["e_elec_kwh_per_kg"], 2),
         "net abatement (t CO2/yr)": round(a.plant["net_abatement_t_per_yr"], 0),
-        "FE": round(base.faradaic_efficiency, 3),
-        "cell voltage (V)": round(base.cell_voltage, 2),
+        **perf,
         "electricity ($/kWh)": round(base.c_elec, 4),
         "grid (kg CO2/kWh)": round(base.grid_intensity, 4),
         "uncertainty basis": a.distribution_basis,

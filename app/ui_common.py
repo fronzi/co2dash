@@ -51,6 +51,14 @@ def verdict_badge(verdict: str) -> None:
 
 def provenance_note(c: dict) -> None:
     """Which performance inputs are model-derived and which are assumed."""
+    if c.get("thermal"):
+        st.caption("Origin of the performance inputs — **all assumed by you** "
+                   "(levers or scenario file): conversion, selectivity, "
+                   "space-time yield and catalyst lifetime. No number on this "
+                   "page comes from a catalyst model; the *Oxide screening* page "
+                   "shows surface descriptors but does not turn them into "
+                   "performance.")
+        return
     origin = c["kpi_origin"]
     dft = sorted(k for k, v in origin.items() if v == "DFT")
     assumed = sorted(k for k, v in origin.items() if v != "DFT")

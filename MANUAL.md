@@ -29,130 +29,130 @@ bars — not to certify a final price.
 
 ## 2. Opening the app
 
-Open the URL (or run `streamlit run app/streamlit_app.py` locally). The screen has
-three regions:
+Open the URL (or run `streamlit run app/streamlit_app.py` locally).
 
-1. **Left sidebar** — the inputs (a scenario). You either move sliders or load a
-   tier-tagged YAML scenario.
-2. **Top of the main area** — the **verdict banner** and **KPI cards**: the
-   headline answer.
-3. **Tabs** — seven analysis views, grouped by which input drives them (Cost breakdown, Viability map, What matters most,
-   Your measurements, Predict from composition, Next DFT to run, Model reliability).
+- **Sidebar — inputs**, in three steps: (1) the scenario, (2) the carbon price
+  it is judged against, (3) your own data files, optional.
+- **Top bar — six pages.** A status line under it repeats the verdict and the
+  scenario on every page.
 
-Everything recomputes live as you change an input (the Monte-Carlo runs ~40,000
-samples in ~30 ms; heavier views take ~1 s).
+Everything recomputes when an input changes (40,000 Monte-Carlo draws, seed 0).
 
 ---
 
-## 3. The control panel (sidebar) — every input
+## 3. The inputs (sidebar)
 
-| Control | Units | Range | Engine variable | What it does |
-|---|---|---|---|---|
-| **Product** | — | CO / formate / methanol | reaction stoichiometry | Sets electrons per molecule (n), molar mass, and CO₂ consumed per kg. Higher-n products need far more energy per kg. |
-| **Faradaic efficiency** | fraction | 0.05–1.0 | `faradaic_efficiency` | Fraction of current going to the target product. Enters energy as **1/FE** — small FE inflates energy cost sharply. |
-| **Cell voltage** | V | 1.5–5.0 | `cell_voltage` | Full-cell operating voltage. Energy per kg scales **linearly** with it. |
-| **Electricity price** | $/kWh | 0.01–0.20 | `c_elec` | Price of electricity; multiplies the energy intensity in LCOP. |
-| **Grid region** | — | Custom / country list | overrides `grid_intensity` | Pick a sourced 2024 grid carbon intensity (AU, JP, US, EU, …, or dedicated renewable). Overrides the slider and shows the source. |
-| **Grid intensity** | kgCO₂/kWh | 0.0–0.8 | `grid_intensity` | Carbon intensity of the electricity. **Drives the climate result.** Disabled when a Grid region is selected. |
-| **End-of-life release φ** | fraction | 0.0–1.0 | `release_fraction` | Fraction of the product's carbon re-released later (e.g. fuels ≈1; durable chemicals lower). Reduces the abatement credit. |
-| **CAPEX total** | $M | 10–200 | `capex_total` | Total plant capital. The **dominant source of MAC uncertainty** (an estimate). |
-| **Carbon price** | $/kg CO₂ | 0.0–3.0 | comparison threshold | The price against which feasibility is judged (MAC < carbon price → economically feasible). $0.30/kg = $300/t. |
-| **Load tier-tagged scenario (YAML)** | file | — | full scenario | Upload a sourced scenario (every value with a data tier + citation). **Overrides the sliders** and enables tier-based uncertainty. |
+### 3.1 Scenario
 
-**Sliders vs YAML.** Sliders are for "what-if" exploration and give a generic
-uncertainty band. A YAML scenario (e.g. `examples/example_SCENARIO_CO2-to-CO.yaml`) is for a
-defensible analysis: each field carries a *data tier* (computed / lab-validated /
-literature / estimated) that sets the Monte-Carlo noise, and a source string.
+Either **levers** (what-if exploration) or a **scenario file** (defensible
+analysis). A loaded file hides the levers.
 
----
+| Lever | Units | Engine variable | Note |
+|---|---|---|---|
+| Product | — | stoichiometry | CO, formate (2 e⁻) or methanol (6 e⁻) |
+| Faradaic efficiency | fraction | `faradaic_efficiency` | energy scales as 1/FE |
+| Cell voltage | V | `cell_voltage` | energy scales linearly |
+| Electricity price | $/kWh | `c_elec` | |
+| Total plant CAPEX | M$ | `capex_total` | an estimate unless costed |
+| End-of-life release φ | fraction | `release_fraction` | 0 durable, 1 fuel |
+| Region / grid intensity | kg CO₂/kWh | `grid_intensity` | static sourced 2024 averages, or custom |
 
-## 4. Reading the headline (verdict banner + KPI cards)
+*Market and plant assumptions* (expander): conventional product price (default
+per product, with its source), annual production, fixed O&M, CO₂ feed cost,
+discount rate, lifetime, capture and process emissions.
 
-### Verdict banner
-One of four states, plus three statistics:
+A **scenario file** is YAML in which each value may carry
+`{value, std, tier, source}`. The tier sets a floor on the uncertainty. The
+file must be complete; an unknown, missing or mistyped field is rejected with a
+message, and the levers are used instead — visibly.
 
-- **Feasible** — climate-positive with high probability *and* likely cheaper than
-  the carbon price.
-- **Marginal** — climate-positive, but not yet economic at the chosen carbon price.
-- **Not feasible at this price** — climate-positive but MAC above the carbon price.
-- **Not climate-positive** — emits more CO₂ than it stores; economics are moot.
+### 3.2 Decision threshold
 
-The three statistics:
-- **P(net > 0)** — probability the route actually removes CO₂. *Check this first.*
-- **P(MAC < price)** — probability it's cheap enough at your carbon price.
-- **MAC (median)** — the typical cost per tonne of CO₂ avoided.
+**Carbon price ($/t CO₂)** — the value of a tonne avoided that the route is
+judged against. It is your input; the tool assumes no market value.
 
-**Decision rule:** trust the route only when **P(net>0) is high**; then judge
-economics by **P(MAC<price)** and the MAC distribution (§5.1).
+### 3.3 Your data
 
-### KPI cards
-| Card | Meaning | How to read |
-|---|---|---|
-| **LCOP ($/kg)** | Levelized product cost | Compare to the conventional product price; above it means the route costs more than fossil but may still abate. |
-| **Energy intensity (kWh/kg)** | Electricity per kg product | Sanity check against literature (CO ≈ 5–7 kWh/kg). |
-| **Net abatement (kg/kg)** | CO₂ removed per kg product | Must be green (+). Red (−) = emits more than it stores; nothing else matters. |
-| **MAC ($/t CO₂)** | Marginal abatement cost | Compare directly to the carbon price. "∞" = not climate-positive. |
-| **Breakeven grid (kg/kWh)** | Grid intensity above which the route stops abating | Your grid intensity must stay **below** this number. |
+A measurements CSV (Compare page) and a DFT workbook (Catalyst discovery page).
+Files are processed in memory and not stored.
 
 ---
 
-## 5. The tabs
+## 4. Decision page
 
-### 5.1 Cost breakdown
-- **Cost waterfall** — where each dollar of LCOP comes from (CO₂ feedstock,
-  electricity, capital, fixed O&M, H₂ if applicable). Identifies the cost driver.
-- **MAC distribution** — the *full* Monte-Carlo histogram of the MAC, with the
-  carbon-price line and the shaded feasible region. **Read the spread, not just the
-  median:** a wide P05–P95 means the verdict is uncertain (usually CAPEX-driven).
+**Verdict**, assigned from two Monte-Carlo probabilities:
 
-### 5.2 Viability map
-Pick two levers (X and Y axes: FE, cell voltage, electricity price, grid intensity,
-CAPEX). The map shows, over that 2-D space, where the route becomes viable, with a
-white boundary line. **Use it to read a target:** e.g. "at this grid intensity, FE
-must reach ≈0.8 to cross into the viable region." Turns "make it better" into a
-concrete number.
+| verdict | rule |
+|---|---|
+| Not climate-positive | P(net > 0) < 50% |
+| Feasible | otherwise, P(MAC < price) ≥ 50% |
+| Marginal | otherwise, P(MAC < price) ≥ 15% |
+| Not feasible at this price | otherwise |
 
-### 5.3 What matters most
-A Sobol **tornado** ranks which input most changes the MAC (total-effect index ST).
-**Use it to decide what to work on:** if FE tops the bar, invest in selectivity; if
-grid intensity tops it, the bottleneck is your energy source, not the chemistry —
-no catalyst work will fix it.
+The MAC median and range are taken over the draws with positive net abatement
+only; the excluded share is printed next to them.
 
-### 5.4 Next DFT to run
-Given a set of candidate materials (descriptors), the table ranks **which to
-compute/test next** by an acquisition score that balances how promising and how
-uncertain each is. The top row is the most informative next DFT run — it maximises
-what you learn about viability per calculation. (In the demo, candidates are
-generated; with real descriptors, load them via the data pipeline.)
+**At the central inputs** — levelised cost, electricity use, net abatement,
+abatement cost, break-even grid intensity.
 
-### 5.5 Model reliability
-Checks whether the surrogate's **uncertainty is trustworthy**. The reliability
-diagram plots nominal vs empirical coverage against the diagonal; points **below**
-the line = over-confident. The **temperature s** rescales the model's error bars
-(s>1 widens an over-confident model). *Why it matters:* only a calibrated model
-produces honest probabilities downstream. The demo lets you slide a model's
-reported spread to see the diagram bend away from the diagonal and the fix pull it
-back.
+**Research targets** — the value each lever must reach, moved alone, for net
+removal with MAC below the carbon price. A central-estimate crossing (about a
+50% chance), on a 60-point sweep.
 
-### 5.6 Your measurements
-Upload a CSV of your own measurements (columns like material, product, FE or %,
-cell voltage in V or mV, current density). The tool:
-- matches your column names by alias and shows what it recognised,
-- fixes obvious unit slips (FE as %, voltage in mV),
-- fills unmeasured economic inputs from **sourced defaults** (shown with
-  provenance: "user" vs "default: <source>"),
-- gives a per-row net abatement, MAC, and a recommendation.
-It never silently accepts bad data — out-of-range values are flagged.
+**Economic thresholds** — carbon price for break-even (= MAC), electricity
+price for that carbon price and for cost parity, cost premium over the
+conventional product. Closed-form; see `docs/METHODS.md`.
+
+**At plant scale** — net CO₂ abated, CO₂ fed, electricity (GWh/yr; annual mean
+MW, not nameplate), cost premium per year.
+
+**Recommended next steps** — adds a Sobol analysis and separates what to
+engineer from what to measure. It uses the same distributions as the verdict.
 
 ---
 
-## 6. Recommended next steps panel
+## 5. The other pages
 
-Below the KPIs, **"Generate recommendation"** runs the MC verdict, Sobol, breakeven
-and a target search, then states in plain language: the verdict, whether
-electricity carbon is the binding constraint, the single dominant lever and the
-**value it must reach** to become viable, and which candidate to compute next. It
-ends with an honesty note that CAPEX dominates the MAC uncertainty.
+### 5.1 Cost and climate
+- **Cost and uncertainty** — cost build-up and the MAC histogram ($/t).
+- **Viability map** — two levers swept on fixed display ranges; white line =
+  MAC equals the carbon price; blank = no net abatement.
+- **What drives the answer** — Sobol indices over the central 90% of the same
+  distributions the Monte-Carlo uses. If the first-order indices explain less
+  than half the variance the page says so; use "Viable or not" then.
+- **Inputs and sources** — the provenance table of a loaded scenario.
+
+### 5.2 Compare options
+- **Saved scenarios** — save the current sidebar state under a name, change
+  it, save again; ranked table, CSV export. Session-only.
+- **Grid regions** — the current scenario on each sourced grid profile. Only
+  the carbon intensity changes, not the electricity price.
+- **Measured catalysts** — your CSV, one row per catalyst. Unit slips are
+  fixed and reported; impossible values exclude the row; unmeasured inputs come
+  from the loaded scenario file or from sourced defaults, labelled.
+
+### 5.3 Catalyst discovery
+Needs a DFT workbook. **Predict from composition** derives a cell voltage only
+with an anchored or absolute energy reference, and pushes it to the decision
+with its origin recorded. An anchor without a citation marks every absolute
+number as not quotable. **Next calculation** and **Model reliability** work on
+one intermediate at a time.
+
+### 5.4 Report and export
+One .zip: `decision_brief.md`, `manifest.json` (inputs with tier and source,
+distributions, seed, versions, code revision, limits), `scenario.yaml`
+(reloadable), `mc_percentiles.csv`, comparison tables, `SHA256SUMS.txt`.
+
+### 5.5 Methods and limits
+Equations, verdict convention, evidence status, built-in data with sources.
+
+---
+
+## 6. Which input drives the spread
+
+It is computed per scenario, not assumed. In some scenarios it is CAPEX; in
+others FE or the grid. Check the sensitivity tab before deciding what to
+measure.
 
 ---
 
@@ -165,7 +165,7 @@ pushed through the TEA/LCA/MAC engine ~40,000 times. So:
 - **P(net>0) = 0.91** means: across the plausible range of inputs, the route
   removes CO₂ in 91% of cases.
 - A **wide MAC distribution** is information, not a defect — it says the answer is
-  genuinely uncertain given what's known (usually because CAPEX is an estimate).
+  genuinely uncertain given what's known (because some inputs are estimates).
 - **Calibration** (§5.5) is what makes these probabilities honest for a *learned*
   surrogate: an over-confident model would make P(...) look more certain than it is.
 
@@ -198,8 +198,8 @@ when data is poor, rather than produce a confident single number.
    cash-flow with tax/depreciation. It matches published *cost-of-production*
    figures, not end-of-life NPV. (Validated against Jouny 2018 and Osorio-Tejada
    2024 — see `VALIDATION.md`.)
-3. **CAPEX dominates MAC uncertainty.** It is an *estimated* input, not predicted.
-   Treat the MAC spread as real; tighten CAPEX with a costed design before quoting.
+3. **CAPEX is an estimated input, not predicted.** Whether it dominates the MAC
+   spread depends on the scenario and is computed, not assumed.
 4. **Descriptor→activity is solid; descriptor→FE is aspirational.** Predicting
    *activity* from DFT descriptors rests on established physics; predicting
    *faradaic efficiency* (selectivity) from descriptors is much harder and is not a

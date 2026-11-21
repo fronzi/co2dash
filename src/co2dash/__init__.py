@@ -9,6 +9,8 @@ Architecture (data flows top to bottom, decisions flow back up):
     uncertainty -> vectorised MC propagation + Sobol global sensitivity (piece 2)
     active_learning -> EVOI: which candidate to compute next
 """
+__version__ = "0.2.0"
+
 from .schema import (Quantity, DataTier, Reaction, Candidate,
                      REACTIONS, RXN_METHANOL, RXN_FORMATE, RXN_CO)
 from .techno_economic import (Scenario, evaluate_array,
@@ -17,7 +19,8 @@ from .techno_economic import (Scenario, evaluate_array,
 from .surrogate import BayesianLinearSurrogate, cv_noise_precision
 from .uncertainty import propagate_mc, sobol_indices
 from .active_learning import rank_candidates
-from .config import load_scenario, ProvenanceRegistry
+from .config import (load_scenario, load_scenario_text, ScenarioError,
+                     ProvenanceRegistry)
 from .calibration import (coverage_report, miscalibration_area,
                           TemperatureScaler, SplitConformal, CalibratedSurrogate)
 
@@ -141,3 +144,17 @@ __all__ += ["ChainProvenance", "ChainResult", "EnsemblePrediction",
             "validate_pathway", "PathwayValidation", "PublishedBand",
             "HEA_CO2RR_BAND", "check_against_published_band",
             "VASP_PBE_GAS_REFERENCE", "VASP_PBE_CO_GAS", "DFT", "ASSUMED"]
+
+# decision / portfolio / export layers (what the application shows and exports)
+from .decision import (Assessment, LeverTarget, assess, classify,          # noqa: E402
+                       cost_breakdown, breakevens, plant_scale, lever_targets,
+                       distributions_for, generic_distributions, VERDICTS)
+from .portfolio import compare, region_sweep, assessment_row              # noqa: E402
+from .report import (build_manifest, decision_brief, export_bundle,       # noqa: E402
+                     scenario_to_yaml, METHOD_LIMITS)
+__all__ += ["__version__", "load_scenario_text", "ScenarioError",
+            "Assessment", "LeverTarget", "assess", "classify", "cost_breakdown",
+            "breakevens", "plant_scale", "lever_targets", "distributions_for",
+            "generic_distributions", "VERDICTS", "compare", "region_sweep",
+            "assessment_row", "build_manifest", "decision_brief",
+            "export_bundle", "scenario_to_yaml", "METHOD_LIMITS"]

@@ -39,7 +39,7 @@ _LABEL = {"faradaic_efficiency": "faradaic efficiency", "cell_voltage": "cell vo
 
 @dataclass
 class Recommendation:
-    verdict: str                    # 'Feasible' | 'Marginal' | 'Not climate-positive'
+    verdict: str                    # one of decision.VERDICTS
     p_net_positive: float
     p_feasible: float
     mac_median: float               # $/t CO2
@@ -165,10 +165,14 @@ def _target_value(base: Scenario, field_name: str, carbon_price: float):
 def recommend(base: Scenario, carbon_price_usd_per_kg: float,
               registry=None, next_candidate: Optional[str] = None,
               n_mc: int = 40_000, seed: int = 0,
-              subject: str = "") -> Recommendation:
+              subject: str = "",
+              distributions: Optional[Dict[str, tuple]] = None) -> Recommendation:
     """Produce a Recommendation for a scenario.
     `registry` (a ProvenanceRegistry) is used, if given, to derive MC
-    distributions from data tiers; otherwise a generic ±spread is used."""
+    distributions from data tiers; otherwise a generic ±spread is used.
+    `distributions`, if given, overrides both: pass the ones that produced the
+    verdict on screen so the recommendation and the verdict share one
+    Monte-Carlo instead of two slightly different ones."""
     ev = base.evaluate()
     net = ev["net_abatement_kg_per_kg"]
     bg = ev.get("breakeven_grid_intensity", float("nan"))
@@ -177,7 +181,9 @@ def recommend(base: Scenario, carbon_price_usd_per_kg: float,
     # uncertainty distributions
     fields = ["faradaic_efficiency", "cell_voltage", "c_elec", "capex_total",
               "grid_intensity", "lcop_conventional"]
-    if registry is not None:
+    if distributions is not None:
+        dists = dict(distributions)
+    elif registry is not None:
         dists = _recenter(registry.mc_distributions(fields), base)
     else:
         dists = {
@@ -191,8 +197,8 @@ def recommend(base: Scenario, carbon_price_usd_per_kg: float,
     mc = propagate_mc(base, dists, carbon_price_usd_per_kg, n=n_mc, seed=seed)
 
     p_net, p_feas = mc["p_net_positive"], mc["p_mac_below_carbon_price"]
-    verdict = ("Not climate-positive" if p_net < 0.5
-               else "Feasible" if p_feas >= 0.5 else "Marginal")
+    from .decision import classify      # one definition of the verdict labels
+    verdict = classify(p_net, p_feas)
 
     # dominant controllable lever via Sobol (only if climate-positive enough to matter)
     dominant, dom_ST = None, 0.0

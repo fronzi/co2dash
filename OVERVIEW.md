@@ -107,7 +107,7 @@ range, putting the true best configuration 3rd.
 
 ```
 pip install -e ".[ui]"                      # install (add ,connectors for fetches)
-pytest                                      # 80+ tests
+pytest                                      # core + headless app tests
 streamlit run app/streamlit_app.py          # dashboard
 
 python examples/validate_tea_jouny2018.py           # TEA validation anchors

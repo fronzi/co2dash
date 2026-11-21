@@ -8,3 +8,9 @@ font = "sans serif"
 
 [server]
 runOnSave = true
+# Uploads are scenario files, CSVs and DFT workbooks: megabytes at most. A low
+# cap bounds memory per session on a shared host.
+maxUploadSize = 20
+
+[browser]
+gatherUsageStats = false

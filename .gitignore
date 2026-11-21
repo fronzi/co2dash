@@ -26,3 +26,6 @@ check.py
 check.py
 Thumbs.db
 *.pyc
+
+# credentials for a hosted instance: never committed
+.streamlit/secrets.toml

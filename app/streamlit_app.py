@@ -24,10 +24,15 @@ from co2dash import (RXN_CO, RXN_FORMATE, RXN_METHANOL, Scenario, ScenarioError,
 from co2dash.defaults import CONVENTIONAL_PRICE, GENERIC_DEFAULTS
 from co2dash.energy import apply_to_scenario, get_energy, list_regions
 from co2dash.report import code_revision, sha256_bytes
+import auth
 import ui_common as ui
 
 st.set_page_config(page_title="co2dash — CO₂ utilisation decision support",
                    layout="wide", page_icon=":material/hub:")
+
+# Sign-in gate. Open when no identity provider is configured (local use);
+# otherwise nothing below this line runs for a visitor who is not invited.
+USER_EMAIL = auth.require_login()
 
 # CO first, deliberately: methanol needs 6 electrons per molecule, so at the
 # default levers its net abatement is negative and the app would open on "Not
@@ -169,6 +174,8 @@ with st.sidebar:
             b = up.getvalue()
             files.append({"role": role, "name": up.name,
                           "sha256": sha256_bytes(b), "bytes": len(b)})
+
+auth.account_box(USER_EMAIL)
 
 # ----------------------------------------------- model-derived cell voltage
 # Set on the Catalyst discovery page. The origin of each performance input is

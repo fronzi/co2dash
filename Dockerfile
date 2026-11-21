@@ -12,7 +12,7 @@ COPY .streamlit ./.streamlit
 COPY docs ./docs
 COPY examples ./examples
 
-RUN pip install --no-cache-dir -e ".[ui,connectors]"
+RUN pip install --no-cache-dir -e ".[ui,auth,connectors]"
 
 # Run as an unprivileged user: the app parses uploaded files.
 RUN useradd --create-home --uid 10001 co2dash && chown -R co2dash /app

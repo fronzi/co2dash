@@ -35,6 +35,11 @@ From a single-screen dashboard to a decision workspace with auditable exports.
 - Multipage app (`app/app_pages/`), plant and market assumptions exposed as
   inputs, carbon price in $/t, per-page caveats, headless app tests.
 
+- Optional sign-in gate (`app/auth.py`): OpenID Connect via `st.login` plus an
+  e-mail allow-list, configured in secrets. Open when unconfigured; fails
+  closed when configured without a list; `CO2DASH_REQUIRE_AUTH=1` refuses to
+  serve an instance that would otherwise come up open.
+
 ### Fixed
 
 - A stale DFT workbook could stay cached in the session after uploading a
@@ -46,8 +51,8 @@ From a single-screen dashboard to a decision workspace with auditable exports.
 
 ### Not done / not verified
 
-- No authentication, user accounts, persistence or multi-tenancy.
-- No licence file; third-party data licences not reviewed.
+- No user accounts, persistence or multi-tenancy (sign-in gate: see below).
+- Third-party data licences not reviewed.
 - Not load-tested; accessibility not audited against WCAG 2.2 AA.
 - `tests/test_calibration_harness.py::test_literature_seed_dataset_wellformed`
   fails against the working tree: it expects 7 rows in the literature CSV and

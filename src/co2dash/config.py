@@ -15,6 +15,7 @@ The loader returns (Scenario, ProvenanceRegistry). The registry can:
 """
 from __future__ import annotations
 from dataclasses import dataclass, field
+import dataclasses
 from typing import Dict, List, Tuple, Optional
 import yaml
 
@@ -84,10 +85,33 @@ def _as_quantity(name: str, raw, unit: str = "") -> Tuple[float, Quantity]:
                                 source="literal-in-config")
 
 
+class ScenarioError(ValueError):
+    """A scenario file that cannot be turned into a Scenario. The message is
+    written for the person who made the file, not for a developer."""
+
+
 def load_scenario(path: str) -> Tuple[Scenario, ProvenanceRegistry]:
     """Load a Scenario + ProvenanceRegistry from a YAML file."""
     with open(path, "r") as fh:
-        cfg = yaml.safe_load(fh)
+        return load_scenario_text(fh.read())
+
+
+def load_scenario_text(text: str) -> Tuple[Scenario, ProvenanceRegistry]:
+    """Load a Scenario + ProvenanceRegistry from YAML text.
+
+    Raises ScenarioError naming the offending field when the file is not a
+    mapping, has an unknown or missing field, an unknown tier, or a value that
+    is not a number. Nothing is defaulted: an incomplete scenario is rejected
+    rather than silently completed.
+    """
+    try:
+        cfg = yaml.safe_load(text)
+    except yaml.YAMLError as exc:
+        raise ScenarioError(f"not valid YAML: {exc}") from exc
+    if not isinstance(cfg, dict):
+        raise ScenarioError("a scenario must be a YAML mapping of "
+                            "`field: value` lines; this file is not.")
+    cfg = dict(cfg)
 
     reg = ProvenanceRegistry()
     kwargs: Dict[str, float] = {}
@@ -100,18 +124,42 @@ def load_scenario(path: str) -> Tuple[Scenario, ProvenanceRegistry]:
         if rxn is None:  # fall back to substring match against canonical names
             rxn = next((r for k, r in REACTIONS.items() if key in k.lower()), None)
         if rxn is None:
-            raise ValueError(f"Unknown reaction '{rxn_key}'. "
-                             f"Aliases: {sorted(_REACTION_ALIASES)}")
+            raise ScenarioError(f"Unknown reaction '{rxn_key}'. "
+                                f"Aliases: {sorted(_REACTION_ALIASES)}")
         kwargs.update(n_electrons=rxn.n_electrons,
                       molar_mass_prod=rxn.molar_mass_prod,
                       m_co2=rxn.kg_co2_per_kg_prod)
 
     # 2) remaining fields ------------------------------------------------------
+    known = {f.name for f in dataclasses.fields(Scenario)}
+    unknown = sorted(set(map(str, cfg)) - known)
+    if unknown:
+        raise ScenarioError(f"unknown field(s): {', '.join(unknown)}. "
+                            f"Allowed: reaction, {', '.join(sorted(known))}")
     for name, raw in cfg.items():
         if name in _REACTION_DERIVED and name in kwargs:
             continue  # already set by the reaction
-        value, q = _as_quantity(name, raw)
+        try:
+            value, q = _as_quantity(name, raw)
+        except KeyError as exc:
+            raise ScenarioError(
+                f"{name}: {exc.args[0]!r} is missing or not recognised. A tagged "
+                f"field needs `value` and a tier in "
+                f"{[t.name for t in DataTier]}.") from exc
+        except (TypeError, ValueError) as exc:
+            raise ScenarioError(f"{name}: could not read {raw!r} as a number "
+                                f"({exc})") from exc
         kwargs[name] = value
         reg.add(name, q)
 
+    required = {f.name for f in dataclasses.fields(Scenario)
+                if f.default is dataclasses.MISSING}
+    missing = sorted(required - set(kwargs))
+    if missing:
+        raise ScenarioError(
+            f"missing required field(s): {', '.join(missing)}. A scenario file "
+            f"must be complete; nothing is defaulted silently."
+            + ("" if rxn_key is not None else
+               " (`reaction: co|formate|methanol` sets n_electrons, "
+               "molar_mass_prod and m_co2.)"))
     return Scenario(**kwargs), reg

@@ -8,9 +8,15 @@ WORKDIR /app
 COPY pyproject.toml README.md ./
 COPY src ./src
 COPY app ./app
+COPY .streamlit ./.streamlit
+COPY docs ./docs
 COPY examples ./examples
 
 RUN pip install --no-cache-dir -e ".[ui,connectors]"
+
+# Run as an unprivileged user: the app parses uploaded files.
+RUN useradd --create-home --uid 10001 co2dash && chown -R co2dash /app
+USER co2dash
 
 EXPOSE 8501
 ENV STREAMLIT_SERVER_HEADLESS=true \

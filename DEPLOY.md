@@ -45,7 +45,10 @@ partner demo (path A) is the low-risk first step.
 
 ## Readiness checklist
 
-- [x] Package installs, 80+ tests pass, engine validated (see docs/VALIDATION.md)
+- [x] Package installs, core and headless app tests pass, engine validated (see docs/VALIDATION.md)
+- [x] Exports carry a run manifest; uploads capped at 20 MB; container runs non-root
+- [ ] Authentication / per-user isolation (none: every visitor has the same access)
+- [ ] Licence file and third-party data licence review
 - [x] Container + deploy paths documented
 - [ ] Hosted instance stood up and load-tested (never done yet)
 - [ ] Secrets configured on the host

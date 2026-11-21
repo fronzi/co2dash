@@ -25,6 +25,25 @@ Every performance field records its origin, and the verdict strip states which
 KPIs are model-driven and which are assumed. With nothing loaded it says
 *"no KPI is DFT-driven"* rather than implying otherwise.
 
+## The application
+
+Six pages over one shared scenario (sidebar: scenario → decision threshold →
+your data):
+
+| page | question it answers |
+|---|---|
+| **Decision** | Should this route be pursued? Verdict, probabilities, break-even thresholds, the value each lever must reach, plant-scale totals, next steps |
+| **Cost and climate** | Where does the cost come from, how wide is the answer, where is the viable region, which uncertain input drives it |
+| **Compare options** | Saved scenarios, the same route on each grid region, and your measured catalysts — ranked under one carbon price |
+| **Catalyst discovery** | DFT workbook → adsorption energies → cell voltage; next calculation; reliability of the model's error bars |
+| **Report and export** | Decision brief (Markdown), run manifest (JSON), reloadable scenario (YAML), plotted data, SHA-256 list — one .zip |
+| **Methods and limits** | Equations, verdict convention, evidence status, built-in data and their sources |
+
+Every export carries its inputs with tier and source, the sampled
+distributions, the seed, software versions, the code revision, and the limits
+of the method. See [`CHANGELOG.md`](CHANGELOG.md) for what changed in 0.2.0,
+including two corrections that move numbers.
+
 ## Architecture
 
 ```
@@ -39,8 +58,12 @@ composition.py       alloy composition -> sampled site occupations -> descriptor
 chain.py             composition -> E_ads -> U_L -> V_cell -> Scenario, with provenance
 proxy.py             CHE limiting potential AND the desorption limit
 intake.py            user CSV -> validated Scenario, with sourced defaults flagged
-recommend.py         verdict + dominant lever + what to measure next
-app/streamlit_app.py thin UI over the core (no business logic in the GUI)
+recommend.py         dominant lever + what to measure next
+decision.py          ONE verdict definition, break-evens, lever targets, plant-scale totals
+portfolio.py         options side by side: saved scenarios, grid-region sweep
+report.py            run manifest, decision brief, reloadable scenario, export bundle
+app/streamlit_app.py entry point: inputs -> one Assessment -> shared by all pages
+app/app_pages/       the six pages (draw only; no scientific logic)
 ```
 
 ## Key design decisions
@@ -111,7 +134,7 @@ ceiling is the **descriptor set**, not the regressor.
 
 ```bash
 pip install -e ".[ui]"                      # add ,connectors for the fetch scripts
-pytest                                      # 221 tests
+pytest                                      # core + headless app tests
 streamlit run app/streamlit_app.py          # the dashboard
 ```
 

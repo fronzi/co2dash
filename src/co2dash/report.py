@@ -57,12 +57,14 @@ FIELD_UNITS: Dict[str, str] = {
     "compressor_efficiency": "fraction (isothermal)", "e_elec_other": "kWh/kg product",
     "h2_elec_kwh_per_kg": "kWh/kg H2", "c_catalyst": "USD/kg catalyst",
     "h2_carbon_intensity": "kg CO2e/kg H2", "other_variable_cost": "USD/kg product",
+    "heat_kwh_per_kg": "kWh(th)/kg product", "c_heat": "USD/kWh(th)",
+    "heat_carbon_intensity": "kg CO2/kWh(th)",
 }
 
 COST_TERM_LABELS: Dict[str, str] = {
     "capital": "Annualised capital", "fixed_om": "Fixed O&M", "co2_feed": "CO₂ feed",
     "electricity": "Electricity", "hydrogen": "Hydrogen (purchased)",
-    "catalyst": "Catalyst replacement",
+    "catalyst": "Catalyst replacement", "heat": "Process heat (external)",
     "other_variable": "Other variable costs and credits",
 }
 
@@ -80,7 +82,8 @@ THERMAL_METHOD_LIMITS: List[str] = [
     "an input.",
     "Compression electricity is ideal-gas, isothermal, divided by an efficiency, "
     "and gross: heat integration and power recovered from reaction heat or purge "
-    "gas are not modelled. Distillation heat and cooling are not modelled.",
+    "gas are not modelled. Process heat is not derived: external heat is an "
+    "input, zero unless you enter it. Cooling is not modelled.",
     "Conversion, selectivity, space-time yield and catalyst lifetime are inputs. "
     "They are never predicted from surface descriptors.",
     "Net abatement is a gate-to-gate balance: stored CO2 (reduced by the "

@@ -1,0 +1,113 @@
+W1121 23:59:28.022000 19125 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+WARNING:root:UMA Nitro cannot serve this request: nitro mode requires a CUDA device.
+WARNING:root:Now running with nitro=False (FP32).
+WARNING:root:Model is being compiled. This might take a while the first time.
+WARNING:root:Running (6e05fe2) with inference settings: multigpu
+W1121 23:59:40.548000 19125 torch/_logging/_internal.py:1345] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+dyld[19139]: Library not loaded: @rpath/libffi.7.dylib
+  Referenced from: <7F8683BC-E85D-3EB9-AB7F-DABDD5BDB01C> /Users/marco/miniconda/envs/spyder3.10/lib/libLLVM-14.dylib
+  Reason: tried: '/Users/marco/miniconda/envs/spyder3.10/lib/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/usr/local/lib/libffi.7.dylib' (no such file), '/usr/lib/libffi.7.dylib' (no such file, not in dyld cache)
+/Users/marco/projects/co2dash/.venv-uma/lib/python3.11/site-packages/pymatgen/io/cif.py:1904: UserWarning: Issues encountered while parsing CIF: 2 fractional coordinates rounded to ideal values to avoid issues with finite precision.
+  return parser.parse_structures(primitive=primitive)[0]
+  ZrO2 slab (-1, 1, 1) term0: gamma 0.4911 eV/A2 conv=False stoich=False
+  ZrO2 slab (-1, 1, 1) term1: gamma 0.3400 eV/A2 conv=True stoich=False
+  ZrO2 slab (-1, 1, 1) term2: gamma 0.3354 eV/A2 conv=True stoich=False
+  ZrO2 slab (-1, 1, 1) term3: gamma 0.1887 eV/A2 conv=True stoich=False
+  ZrO2 slab (1, 1, 1) term0: gamma 0.5807 eV/A2 conv=True stoich=False
+  ZrO2 slab (1, 1, 1) term1: gamma 0.4142 eV/A2 conv=False stoich=False
+  ZrO2 slab (1, 1, 1) term2: gamma 0.3178 eV/A2 conv=True stoich=False
+  ZrO2 slab (1, 1, 1) term3: gamma 0.1907 eV/A2 conv=True stoich=False
+WARNING:root:The UMA fast path (merge_mole + compile) is only available for fixed composition, task, charge, and spin. This is optimized for MD applications. Falling back to a less optimized version for subsequent evaluations. Reason: 'Compositions differ from merged model'.
+Use inference_settings='batch' for heterogeneous batched evaluations.
+WARNING:root:Now running with merge_mole=False, compile=False (FP32).
+  ZrO2 slab-ns (-1, 1, 1) term0: gamma 0.1165 eV/A2 conv=True (faces may differ)
+  ZrO2 slab-ns (-1, 1, 1) term1: gamma 0.1858 eV/A2 conv=True (faces may differ)
+  ZrO2 slab-ns (-1, 1, 1) term2: gamma 0.1287 eV/A2 conv=True (faces may differ)
+  ZrO2 slab-ns (-1, 1, 1) term3: gamma 0.2724 eV/A2 conv=True (faces may differ)
+  ZrO2 slab-ns (1, 1, 1) term0: gamma 0.1033 eV/A2 conv=True (faces may differ)
+  ZrO2 slab-ns (1, 1, 1) term1: gamma 0.1072 eV/A2 conv=True (faces may differ)
+  ZrO2 slab-ns (1, 1, 1) term2: gamma 0.0697 eV/A2 conv=True (faces may differ)
+  ZrO2 slab-ns (1, 1, 1) term3: gamma 0.1681 eV/A2 conv=False (faces may differ)
+  ZrO2 dE_H on O40: -3.333 eV conv=True bound=True
+  ZrO2 dE_H on O46: -3.093 eV conv=True bound=True
+  ZrO2 dE_H on O42: -2.959 eV conv=True bound=True
+  ZrO2 dE_H on Zr36: -1.184 eV conv=True bound=True
+  ZrO2 dE_H on Zr38: -1.274 eV conv=False bound=True
+  ZrO2 dE_H on Zr37: -1.367 eV conv=False bound=True
+  ZrO2 dE_H on Zr39: -2.956 eV conv=True bound=True
+  ZrO2 dE_OH on Zr36: -9.039 eV conv=True bound=True
+  ZrO2 dE_OH on Zr38: -9.134 eV conv=True bound=True
+  ZrO2 dE_OH on Zr37: -9.211 eV conv=True bound=True
+  ZrO2 dE_OH on Zr39: -9.321 eV conv=True bound=True
+  ZrO2 dE_CO on Zr36: -15.040 eV conv=True bound=True
+  ZrO2 dE_CO on Zr38: -15.065 eV conv=True bound=True
+  ZrO2 dE_CO on Zr37: -15.140 eV conv=True bound=True
+  ZrO2 dE_CO on Zr39: -15.168 eV conv=True bound=True
+  ZrO2 dE_vacO on O40: +10.564 eV conv=True bound=True
+  ZrO2 dE_vacO on O46: +10.706 eV conv=True bound=True
+  ZrO2 dE_vacO on O42: +10.908 eV conv=True bound=True
+ZrO2: done in 1772 s, slab slab-ns (1, 1, 1) term2
+  In2O3 slab (1, 1, 1) term0: gamma 0.1464 eV/A2 conv=False stoich=False
+  In2O3 slab (1, 1, 1) term1: gamma 0.1341 eV/A2 conv=True stoich=False
+  In2O3 slab (1, 1, 1) term2: gamma 0.0883 eV/A2 conv=True stoich=False
+  In2O3 slab (1, 1, 1) term3: gamma 0.1200 eV/A2 conv=True stoich=False
+  In2O3 slab (1, 1, 0) term0: gamma 0.1092 eV/A2 conv=True stoich=False
+  In2O3 slab (1, 1, 0) term1: gamma 0.0999 eV/A2 conv=False stoich=False
+  In2O3 slab (1, 1, 0) term2: gamma 0.0892 eV/A2 conv=True stoich=False
+  In2O3 slab (1, 1, 0) term3: gamma 0.0936 eV/A2 conv=True stoich=False
+  In2O3 slab-ns (1, 1, 1) term0: gamma 0.0496 eV/A2 conv=True (faces may differ)
+  In2O3 slab-ns (1, 1, 1) term1: gamma 0.0782 eV/A2 conv=True (faces may differ)
+  In2O3 slab-ns (1, 1, 1) term2: gamma 0.1054 eV/A2 conv=False (faces may differ)
+  In2O3 slab-ns (1, 1, 1) term3: gamma 0.1816 eV/A2 conv=False (faces may differ)
+  In2O3 slab-ns (1, 1, 0) term0: gamma 0.1081 eV/A2 conv=True (faces may differ)
+  In2O3 slab-ns (1, 1, 0) term1: gamma 0.0936 eV/A2 conv=True (faces may differ)
+  In2O3 slab-ns (1, 1, 0) term2: gamma 0.0916 eV/A2 conv=True (faces may differ)
+  In2O3 slab-ns (1, 1, 0) term3: gamma 0.0986 eV/A2 conv=True (faces may differ)
+  In2O3 dE_H on O137: -4.975 eV conv=True bound=True
+  In2O3 dE_H on O152: -4.660 eV conv=True bound=True
+  In2O3 dE_H on O151: -4.266 eV conv=True bound=True
+  In2O3 dE_H on O156: -3.959 eV conv=True bound=True
+  In2O3 dE_H on In126: -1.400 eV conv=False bound=True
+  In2O3 dE_H on In124: -4.971 eV conv=True bound=True
+  In2O3 dE_H on In123: -1.593 eV conv=True bound=True
+  In2O3 dE_H on In127: -1.638 eV conv=True bound=True
+  In2O3 dE_OH on In126: -8.861 eV conv=True bound=True
+  In2O3 dE_OH on In124: -9.637 eV conv=True bound=True
+  In2O3 dE_OH on In123: -9.713 eV conv=True bound=True
+  In2O3 dE_OH on In127: -9.408 eV conv=True bound=True
+  In2O3 dE_CO on In126: -14.925 eV conv=True bound=True
+  In2O3 dE_CO on In124: -14.981 eV conv=True bound=True
+  In2O3 dE_CO on In123: -14.987 eV conv=True bound=True
+  In2O3 dE_CO on In127: -14.958 eV conv=True bound=True
+  In2O3 dE_vacO on O137: +6.854 eV conv=True bound=True
+  In2O3 dE_vacO on O152: +7.142 eV conv=True bound=True
+  In2O3 dE_vacO on O151: +7.859 eV conv=True bound=True
+  In2O3 dE_vacO on O156: +7.964 eV conv=True bound=True
+In2O3: done in 2849 s, slab slab-ns (1, 1, 1) term0
+  Fe3O4 slab (0, 0, 1) term0: gamma 0.1535 eV/A2 conv=True stoich=False
+  Fe3O4 slab (0, 0, 1) term1: gamma 0.1840 eV/A2 conv=True stoich=False
+  Fe3O4 slab (0, 0, 1) term2: gamma 0.0506 eV/A2 conv=True stoich=False
+  Fe3O4 slab (0, 0, 1) term3: gamma 0.0857 eV/A2 conv=True stoich=False
+  Fe3O4 slab (1, 1, 1) term0: gamma 0.1837 eV/A2 conv=True stoich=False
+  Fe3O4 slab (1, 1, 1) term1: gamma 0.1534 eV/A2 conv=True stoich=False
+  Fe3O4 slab (1, 1, 1) term2: gamma 0.0548 eV/A2 conv=True stoich=False
+  Fe3O4 slab (1, 1, 1) term3: gamma 0.0836 eV/A2 conv=True stoich=False
+  Fe3O4 slab-ns (0, 0, 1) term0: gamma 0.0689 eV/A2 conv=True (faces may differ)
+  Fe3O4 slab-ns (0, 0, 1) term1: gamma 0.0981 eV/A2 conv=True (faces may differ)
+  Fe3O4 slab-ns (0, 0, 1) term2: gamma 0.1203 eV/A2 conv=True (faces may differ)
+  Fe3O4 slab-ns (1, 1, 1) term0: gamma 0.1230 eV/A2 conv=True (faces may differ)
+  Fe3O4 slab-ns (1, 1, 1) term1: gamma 0.1477 eV/A2 conv=True (faces may differ)
+  Fe3O4 slab-ns (1, 1, 1) term2: gamma 0.0690 eV/A2 conv=True (faces may differ)
+  Fe3O4 dE_H on O37: -4.468 eV conv=True bound=True
+  Fe3O4 dE_H on O39: -4.168 eV conv=True bound=True
+  Fe3O4 dE_H on O40: -4.261 eV conv=True bound=True
+  Fe3O4 dE_H on Fe33: -3.813 eV conv=True bound=True
+  Fe3O4 dE_H on Fe28: -3.048 eV conv=True bound=True
+  Fe3O4 dE_OH on Fe33: -11.763 eV conv=True bound=True
+  Fe3O4 dE_OH on Fe28: -11.310 eV conv=True bound=True
+  Fe3O4 dE_CO on Fe33: -16.236 eV conv=True bound=True
+  Fe3O4 dE_CO on Fe28: -15.330 eV conv=True bound=True
+  Fe3O4 dE_vacO on O37: +7.956 eV conv=True bound=True
+  Fe3O4 dE_vacO on O39: +8.107 eV conv=True bound=True
+  Fe3O4 dE_vacO on O40: +7.065 eV conv=True bound=True
+Fe3O4: done in 1475 s, slab slab-ns (0, 0, 1) term0

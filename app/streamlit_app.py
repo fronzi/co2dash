@@ -188,8 +188,18 @@ with st.sidebar:
                     "Catalyst lifetime (h on stream)", 100.0, 200000.0,
                     JRC["hours_per_yr"], 500.0,
                     help="Starting value: renewed once a year in the same report.")
+                q_heat = st.number_input(
+                    "External process heat (kWh th/kg product)", 0.0, 20.0, 0.0, 0.05,
+                    help="Heat bought from outside for distillation and "
+                         f"preheating. 0 assumes the plant covers its own needs "
+                         f"with reaction heat, as the {JRC_SRC} does; that plant's "
+                         f"gross heating need is 0.44 kWh/kg.")
+                c_heat = st.number_input("Heat price ($/kWh th)", 0.0, 1.0, 0.0, 0.005,
+                                         format="%.3f")
+                heat_ci = st.number_input("Heat carbon intensity (kg CO₂/kWh th)",
+                                          0.0, 1.0, 0.0, 0.01)
                 st.caption("Compression is ideal-gas and gross: heat integration "
-                           "is not modelled. Distillation heat is not modelled.")
+                           "is not modelled. Heat demand is your input, not derived.")
         with st.expander("Market and plant assumptions"):
             cq = CONVENTIONAL_PRICE[rkey]
             lcop_conv = st.number_input(
@@ -244,7 +254,8 @@ with st.sidebar:
             disc_rate=disc, lifetime_yr=life, c_co2=c_co2, c_elec=c_elec, c_h2=c_h2,
             c_catalyst=c_cat, lcop_conventional=lcop_conv, grid_intensity=grid,
             h2_carbon_intensity=h2_ci, e_capture=e_cap, e_process=e_proc,
-            release_fraction=phi) if thermal else Scenario(
+            release_fraction=phi, heat_kwh_per_kg=q_heat, c_heat=c_heat,
+            heat_carbon_intensity=heat_ci) if thermal else Scenario(
             n_electrons=rxn.n_electrons, molar_mass_prod=rxn.molar_mass_prod,
             m_co2=rxn.kg_co2_per_kg_prod, m_h2=0.0,
             faradaic_efficiency=fe, cell_voltage=vcell, capex_total=capex,
@@ -338,6 +349,8 @@ page = st.navigation([
     st.Page("app_pages/discovery.py",
             title="Oxide screening" if thermal else "Catalyst discovery",
             icon=":material/science:"),
+    *([st.Page("app_pages/yield_model.py", title="Literature yield model",
+               icon=":material/library_books:")] if thermal else []),
     st.Page("app_pages/report.py", title="Report and export",
             icon=":material/download:"),
     st.Page("app_pages/methods.py", title="Methods and limits",

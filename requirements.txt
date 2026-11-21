@@ -7,6 +7,8 @@ SALib>=1.4
 pyyaml>=6.0
 pandas>=2.0
 openpyxl>=3.1
+# literature yield model on the Oxide screening page (performance.py)
+scikit-learn>=1.3
 # >=1.61.1 for TWO independent reasons, both of which break Community Cloud
 # while the app still runs locally:
 #   1. width="stretch"/"content" (June 2025) replaced use_container_width; on an

@@ -18,21 +18,29 @@ base = c["base"]
 dft_up = c["dft"]
 
 if c["thermal"]:
-    from co2dash.descriptors import (DescriptorError, TEMPLATE_CSV, by_surface,
-                                     coverage, load_descriptor_table, window_rank)
+    from co2dash.descriptors import (DescriptorError, TEMPLATE_CSV, builtin_table_path,
+                                     by_surface, coverage, load_descriptor_table,
+                                     window_rank)
     from co2dash.reactions import get_route
 
     REQUIRED = get_route("methanol_thermal").descriptors
-    NAMES = {"E_vac_O": "oxygen-vacancy formation", "E_ads_H": "H adsorption",
-             "E_ads_CO": "CO adsorption", "E_ads_OH": "OH adsorption"}
+    NAMES = {"dE_vacO": "removing one surface O", "dE_H": "adding H",
+             "dE_OH": "adding OH", "dE_CO": "adding CO"}
     FLAG = {True: "inside", False: "extrapolation", None: "not assessed"}
 
     st.title("Oxide screening")
     st.caption("Surface descriptors of oxide catalysts, with where each value "
                "came from and whether a model was inside its training domain. "
-               "The values are yours: nothing is computed or pre-loaded here.")
+               "Nothing is computed while you use this page: the values come from "
+               "the built-in table or from the file you upload.")
     up = c["descriptors"]
+    use_builtin = False
     if up is None:
+        use_builtin = st.toggle(
+            "Show the built-in table: 9 oxides computed with a public model",
+            value=True, key="desc_builtin",
+            help="Upload your own table in the sidebar (section 3) to replace it.")
+    if up is None and not use_builtin:
         st.info("Upload a descriptor table (.csv) in the sidebar (section 3).",
                 icon=":material/upload_file:")
         st.markdown(
@@ -45,21 +53,35 @@ if c["thermal"]:
         st.download_button("Download empty template (.csv)", TEMPLATE_CSV,
                            "oxide_descriptors_template.csv", "text/csv",
                            icon=":material/download:", on_click="ignore")
-        st.caption("Values predicted by a model on the OC22 task are marked as "
-                   "extrapolations when the adsorbate is not one of the nine in "
-                   "OC22 (H, O, N, C, OH, OOH, H₂O, CO, O₂; Tran et al., ACS "
-                   "Catal. 2023). That is a condition on the adsorbate only, "
-                   "not a guarantee for a given oxide or facet.")
         st.stop()
     try:
-        records, warns = load_descriptor_table(up.getvalue().decode("utf-8-sig"))
-    except (DescriptorError, UnicodeDecodeError) as exc:
+        if up is not None:
+            text, name = up.getvalue().decode("utf-8-sig"), up.name
+        else:
+            with open(builtin_table_path(), encoding="utf-8") as fh:
+                text, name = fh.read(), "built-in table"
+        records, warns = load_descriptor_table(text)
+    except (DescriptorError, UnicodeDecodeError, OSError) as exc:
         st.error(f"**The descriptor table was not used.** {exc}",
                  icon=":material/error:")
         st.stop()
+    if up is None:
+        st.warning(
+            "**Computed with a machine-learned potential, not with DFT, and not "
+            "adsorption energies.** UMA-S-1.2.1 (task oc22), one clean facet per "
+            "oxide. Each column is a total-energy difference with no gas-phase "
+            "reference, so it is offset by an unknown constant: compare values "
+            "down a column, never across columns, and never quote one as an "
+            "adsorption or vacancy-formation energy. On OC22 materials the model "
+            "had not seen, its error for these adsorbates is 0.14–0.23 eV on "
+            "average with larger outliers (the `std` column). Removing an oxygen "
+            "atom was not benchmarked at all. Adding these descriptors to the "
+            "literature yield model did **not** improve it by the criteria fixed "
+            "in advance. Details: `docs/OXIDE_DESCRIPTORS.md`.",
+            icon=":material/warning:")
     for w in warns:
         st.warning(w, icon=":material/warning:")
-    if "SYNTHETIC" in up.name.upper() or any("SYNTHETIC" in r.source.upper()
+    if "SYNTHETIC" in name.upper() or any("SYNTHETIC" in r.source.upper()
                                              for r in records):
         st.warning("**Synthetic test data.** This table exercises the software "
                    "and says nothing about any real surface.",
@@ -85,10 +107,11 @@ if c["thermal"]:
                        "method": r.method, "source": r.source} for r in records],
                      hide_index=True, width="stretch")
         st.caption("A blank std means none was supplied; none is invented. "
-                   "“not assessed” means no rule here can decide: for "
-                   "oxygen-vacancy energies on the OC22 task this is the "
-                   "default, because the presence of oxygen-deficient slabs in "
-                   "OC22 was not verified.")
+                   "“inside” is a statement about the adsorbate only (it is one "
+                   "of the nine in OC22), not about this oxide or facet. “not "
+                   "assessed” means no rule here can decide: that is the case "
+                   "for removing an oxygen atom, which the benchmark does not "
+                   "cover.")
     with t_cov:
         st.dataframe(cov, hide_index=True, width="stretch")
     with t_rank:

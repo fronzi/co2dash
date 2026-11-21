@@ -1,0 +1,51 @@
+mace-mpa-0: 0 done, 778 to do
+/Users/marco/projects/co2dash/.venv-mace/lib/python3.11/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/Users/marco/projects/co2dash/.venv-mace/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Users/marco/projects/co2dash/.venv-mace/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/Users/marco/projects/co2dash/.venv-mace/lib/python3.11/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/Users/marco/projects/co2dash/.venv-mace/lib/python3.11/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/Users/marco/projects/co2dash/.venv-mace/lib/python3.11/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/Users/marco/projects/co2dash/.venv-mace/lib/python3.11/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using medium MPA-0 model as default MACE-MP model, to use previous (before 3.10) default model please specify 'medium' as model argument
+Using Materials Project MACE for MACECalculator with /Users/marco/.cache/mace/macempa0mediummodel
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+  25/778  14 s
+  50/778  28 s
+  75/778  42 s
+  100/778  56 s
+  125/778  68 s
+  150/778  82 s
+  175/778  94 s
+  200/778  106 s
+  225/778  119 s
+  250/778  131 s
+  275/778  145 s
+  300/778  159 s
+  325/778  175 s
+  350/778  190 s
+  375/778  206 s
+  400/778  220 s
+  425/778  237 s
+  450/778  253 s
+  475/778  268 s
+  500/778  285 s
+  525/778  302 s
+  550/778  317 s
+  575/778  330 s
+  600/778  350 s
+  625/778  375 s
+  650/778  398 s
+  675/778  420 s
+  700/778  445 s
+  725/778  467 s
+  750/778  488 s
+  775/778  499 s
+finished in 499 s

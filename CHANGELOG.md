@@ -1,5 +1,50 @@
 # Changelog
 
+## 0.5.0 — 2026-11-22
+
+### Added
+- **Benchmark of two public models on OC22** (400 adsorbate/slab pairs).
+  UMA-S-1.2.1 (task oc22): centred error 0.14–0.23 eV on unseen materials, with
+  outliers. MACE-MPA-0: 0.42–0.60 eV. Only UMA passes the gate fixed in advance.
+- **Descriptor table for nine oxides**, computed with UMA and shown on the
+  *Oxide screening* page with its warnings. The values are unreferenced
+  total-energy differences, not adsorption energies.
+- **Pre-registered experiment**: adding the descriptors to the yield model does
+  not improve it (R² 0.203 → 0.215 on unseen publications; 5 of 9 on unseen
+  oxides; both below the thresholds). See `docs/OXIDE_DESCRIPTORS.md`.
+- `pipelines/`: scripts for the benchmark, the descriptors and the experiment.
+
+### Changed
+- The thermal route's descriptors are named `dE_*` to mark them as
+  unreferenced.
+
+## 0.4.0 — 2026-11-21
+
+### Added
+- **Literature yield model** (`co2dash.performance`, page *Literature yield
+  model*): methanol space-time yield from catalyst description and test
+  conditions, trained on 1234 public measurements (Suvarna et al. 2022,
+  CC BY 4.0, shipped in `data/public/`). Evaluated three ways. On unseen
+  publications R² is 0.27 and the 90% interval is a factor of 8.7; on an unseen
+  catalyst family it has no skill. The 0.87 of a random split is reported as
+  what it is. See `docs/PERFORMANCE_MODEL.md`.
+- External process heat as an input of the thermal model (zero by default).
+- `THIRD_PARTY_NOTICES.md`: licences of libraries, data and models, including
+  the text of the UMA weights licence, and the open questions.
+
+### Changed
+- **Licence: proprietary, all rights reserved.** The 0.1.x public release stays
+  MIT.
+- Deployment documents are hosting-neutral.
+- The literature seed test follows the data as shipped (6 studies).
+- New dependency: scikit-learn.
+
+### Not done
+- No surface descriptor values: UMA needs the account holder to accept its
+  licence on Hugging Face. No relation from surface descriptors to performance.
+- No equilibrium check in the thermal model: no cited thermodynamic data for
+  methanol were brought into the project. Compression is still not validated.
+
 ## 0.3.0 — 2026-11-21
 
 Oxides and thermal hydrogenation.

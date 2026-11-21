@@ -62,6 +62,8 @@ show that either describes a real plant.
 - The compression sub-model against a real compressor train. No published
   figure for gross compression power, loop pressure drop or efficiency was used.
 - Capital cost. CAPEX is an input.
+- Process heat. External heat is an input, zero in this check: the reference
+  plant covers its own heating need (0.439 MWh/t MeOH) with reaction heat.
 - Any second reference. One simulated plant is not a validation set.
 - Any link from surface descriptors to conversion, selectivity or space-time
   yield. None is built.

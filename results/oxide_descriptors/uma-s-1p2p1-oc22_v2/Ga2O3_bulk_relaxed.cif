@@ -1,0 +1,36 @@
+# generated using pymatgen
+data_Ga2O3
+_symmetry_space_group_name_H-M   'P 1'
+_cell_length_a   3.08950448
+_cell_length_b   5.89048126
+_cell_length_c   6.41261855
+_cell_angle_alpha   103.30378071
+_cell_angle_beta   103.93921983
+_cell_angle_gamma   90.00000232
+_symmetry_Int_Tables_number   1
+_chemical_formula_structural   Ga2O3
+_chemical_formula_sum   'Ga4 O6'
+_cell_volume   110.03488343
+_cell_formula_units_Z   2
+loop_
+ _symmetry_equiv_pos_site_id
+ _symmetry_equiv_pos_as_xyz
+  1  'x, y, z'
+loop_
+ _atom_site_type_symbol
+ _atom_site_label
+ _atom_site_symmetry_multiplicity
+ _atom_site_fract_x
+ _atom_site_fract_y
+ _atom_site_fract_z
+ _atom_site_occupancy
+  Ga  Ga0  1  0.65852072  0.31323626  0.31699435  1
+  Ga  Ga1  1  0.34152629  0.68676373  0.68300566  1
+  Ga  Ga2  1  0.09025137  0.79488970  0.18048393  1
+  Ga  Ga3  1  0.90976668  0.20511029  0.81951602  1
+  O  O4  1  0.49565245  0.25451142  0.99132340  1
+  O  O5  1  0.50432780  0.74548860  0.00867666  1
+  O  O6  1  0.17326834  0.56302106  0.34659145  1
+  O  O7  1  0.82667692  0.43697894  0.65340853  1
+  O  O8  1  0.83564689  0.89094893  0.67128411  1
+  O  O9  1  0.16436254  0.10905107  0.32871589  1

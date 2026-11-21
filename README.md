@@ -200,4 +200,4 @@ core on that narrow slice. A narrow, honest slice beats a broad, unvalidated one
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Proprietary, all rights reserved. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The earlier public release (0.1.x, github.com/fronzi/co2dash) remains under the MIT License.

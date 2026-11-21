@@ -153,3 +153,15 @@ def test_thermal_yaml_rejects_electrochemical_fields():
     from co2dash import ScenarioError
     with pytest.raises(ScenarioError):
         load_scenario_text("reaction: methanol_thermal\nfaradaic_efficiency: 0.5\n")
+
+
+def test_external_heat_adds_cost_and_emissions_and_is_zero_by_default():
+    s = base()
+    assert s.cost_terms()["heat"] == 0.0
+    h = dataclasses.replace(s, heat_kwh_per_kg=0.5, c_heat=0.04, heat_carbon_intensity=0.2)
+    assert h.cost_terms()["heat"] == pytest.approx(0.02)
+    assert (h.evaluate()["lcop_usd_per_kg"] - s.evaluate()["lcop_usd_per_kg"]
+            == pytest.approx(0.02))
+    assert (s.evaluate()["net_abatement_kg_per_kg"] - h.evaluate()["net_abatement_kg_per_kg"]
+            == pytest.approx(0.1))
+    assert sum(h.cost_terms().values()) == pytest.approx(h.evaluate()["lcop_usd_per_kg"])

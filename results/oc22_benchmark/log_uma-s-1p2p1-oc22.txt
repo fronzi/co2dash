@@ -1,0 +1,58 @@
+uma-s-1p2p1-oc22: 0 done, 778 to do
+W1121 20:57:02.128000 7007 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+uma-s-1p2p1-oc22: 0 done, 778 to do
+W1121 21:16:45.211000 10454 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+WARNING:root:UMA Nitro cannot serve this request: nitro mode requires a CUDA device.
+WARNING:root:Now running with nitro=False (FP32).
+WARNING:root:Model is being compiled. This might take a while the first time.
+WARNING:root:Running (6e05fe2) with inference settings: multigpu
+W1121 21:16:59.658000 10454 torch/_logging/_internal.py:1345] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+dyld[10475]: Library not loaded: @rpath/libffi.7.dylib
+  Referenced from: <7F8683BC-E85D-3EB9-AB7F-DABDD5BDB01C> /Users/marco/miniconda/envs/spyder3.10/lib/libLLVM-14.dylib
+  Reason: tried: '/Users/marco/miniconda/envs/spyder3.10/lib/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/usr/local/lib/libffi.7.dylib' (no such file), '/usr/lib/libffi.7.dylib' (no such file, not in dyld cache)
+WARNING:root:The UMA fast path (merge_mole + compile) is only available for fixed composition, task, charge, and spin. This is optimized for MD applications. Falling back to a less optimized version for subsequent evaluations. Reason: 'Compositions differ from merged model'.
+Use inference_settings='batch' for heterogeneous batched evaluations.
+WARNING:root:Now running with merge_mole=False, compile=False (FP32).
+  25/778  49 s
+  50/778  78 s
+  75/778  108 s
+  100/778  138 s
+  125/778  165 s
+  150/778  195 s
+  175/778  222 s
+  200/778  246 s
+  225/778  271 s
+  250/778  296 s
+  275/778  322 s
+  300/778  2367 s
+  325/778  2409 s
+  350/778  2444 s
+  375/778  2475 s
+  400/778  2502 s
+  425/778  2532 s
+  450/778  2565 s
+  475/778  2596 s
+  500/778  2628 s
+  525/778  2664 s
+  550/778  2691 s
+  575/778  2716 s
+  600/778  2758 s
+  625/778  2805 s
+  650/778  2856 s
+  675/778  2901 s
+  700/778  2951 s
+  725/778  2996 s
+  750/778  3034 s
+  775/778  3055 s
+finished in 3057 s
+uma-s-1p2p1-oc22: 777 done, 1 to do
+W1121 22:08:14.332000 12231 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+WARNING:root:UMA Nitro cannot serve this request: nitro mode requires a CUDA device.
+WARNING:root:Now running with nitro=False (FP32).
+WARNING:root:Model is being compiled. This might take a while the first time.
+WARNING:root:Running (6e05fe2) with inference settings: multigpu
+W1121 22:08:24.601000 12231 torch/_logging/_internal.py:1345] [0/0] Profiler record function <class 'torch.autograd.profiler.record_function'> will be ignored
+dyld[12240]: Library not loaded: @rpath/libffi.7.dylib
+  Referenced from: <7F8683BC-E85D-3EB9-AB7F-DABDD5BDB01C> /Users/marco/miniconda/envs/spyder3.10/lib/libLLVM-14.dylib
+  Reason: tried: '/Users/marco/miniconda/envs/spyder3.10/lib/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/Users/marco/miniconda/envs/spyder3.10/bin/../lib/libffi.7.dylib' (no such file), '/usr/local/lib/libffi.7.dylib' (no such file), '/usr/lib/libffi.7.dylib' (no such file, not in dyld cache)
+finished in 5 s

@@ -43,12 +43,16 @@ ASSUMPTIONS, each of which can be wrong
     the loop pressure drop). It is GROSS electricity: heat integration, steam
     turbines driven by reaction heat and power recovered from the purge are not
     modelled, and they can remove most of it in an integrated plant.
-  * NOT MODELLED: distillation heat, cooling water, water by-product disposal,
-    catalyst deactivation kinetics (lifetime is a number you enter).
+  * PROCESS HEAT is not derived. Distillation and feed preheating need heat,
+    and the reaction releases heat; whether the plant is a net importer depends
+    on heat integration, which is not modelled. External heat is an input
+    (heat_kwh_per_kg, with its price and carbon intensity), zero by default.
+  * NOT MODELLED: cooling water, water by-product disposal, catalyst
+    deactivation kinetics (lifetime is a number you enter).
 
 CLIMATE BALANCE
   net = (1 - phi) m_CO2,stoich - I_grid * e_elec - eps_H2 * m_H2,feed
-        - e_capture - e_process
+        - I_heat * q_heat - e_capture - e_process
 Carbon lost in the purge returns to the atmosphere as the CO2 it was; it earns
 no credit and is not counted as an extra emission.
 
@@ -155,6 +159,9 @@ class ThermalScenario:
     e_process: float                # kg CO2/kg product
     release_fraction: float         # phi
     other_variable_cost: float = 0.0   # per kg product; negative = by-product credit
+    heat_kwh_per_kg: float = 0.0       # external process heat, kWh(th)/kg product
+    c_heat: float = 0.0                # per kWh(th)
+    heat_carbon_intensity: float = 0.0  # kg CO2 per kWh(th)
 
     ROUTE = "thermal"
 
@@ -187,10 +194,12 @@ class ThermalScenario:
             "electricity": g("c_elec") * e_elec,
             "hydrogen": g("c_h2") * m_h2_feed,
             "catalyst": g("c_catalyst") / (sty * life),
+            "heat": g("c_heat") * g("heat_kwh_per_kg") + 0.0 * y,
             "other_variable": g("other_variable_cost") + 0.0 * y,
         }
         cost = sum(terms.values())
         fixed_emissions = (g("h2_carbon_intensity") * m_h2_feed
+                           + g("heat_carbon_intensity") * g("heat_kwh_per_kg")
                            + g("e_capture") + g("e_process"))
         stored = (1.0 - g("release_fraction")) * g("m_co2")
         net = stored - g("grid_intensity") * e_elec - fixed_emissions

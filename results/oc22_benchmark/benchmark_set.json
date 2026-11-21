@@ -1,0 +1,7234 @@
+{
+ "source": "OC22 IS2RE-total, Tran et al., ACS Catal. 13, 3066 (2023), CC BY 4.0",
+ "archive_md5": "b35dc24e99ef3aeaee6c5c949903de94",
+ "selection": {
+  "adsorbates": {
+   "H": 1,
+   "O": 1,
+   "OH": 2,
+   "CO": 2,
+   "H2O": 3
+  },
+  "n_per_group": 40,
+  "seed": 0
+ },
+ "counts": {
+  "single-adsorbate candidates": 1261,
+  "with usable clean slab": 1172,
+  "chosen": 400,
+  "available per group": {
+   "val_id/CO": 137,
+   "val_id/H": 71,
+   "val_id/H2O": 159,
+   "val_id/O": 56,
+   "val_id/OH": 97,
+   "val_ood/CO": 168,
+   "val_ood/H": 75,
+   "val_ood/H2O": 206,
+   "val_ood/O": 75,
+   "val_ood/OH": 128
+  }
+ },
+ "pairs": [
+  {
+   "sid": 44512,
+   "slab_sid": 43453,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "GeRhO4-rutile",
+   "bulk_symbols": "Ge1Rh1O4",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 98,
+   "e_dft": -613.43114676,
+   "slab_split": "train",
+   "slab_e_dft": -598.63093665,
+   "de_dft": -14.80021011000008
+  },
+  {
+   "sid": 69475,
+   "slab_sid": 76907,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-777454",
+   "bulk_symbols": "V10Fe2O24",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 74,
+   "e_dft": -545.87892034,
+   "slab_split": "train",
+   "slab_e_dft": -530.23490104,
+   "de_dft": -15.644019300000082
+  },
+  {
+   "sid": 4779,
+   "slab_sid": 28709,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-546111",
+   "bulk_symbols": "Cr6Ag2O16",
+   "miller_index": [
+    0,
+    2,
+    1
+   ],
+   "natoms": 63,
+   "e_dft": -408.96672843,
+   "slab_split": "train",
+   "slab_e_dft": -391.08141685,
+   "de_dft": -17.885311580000007
+  },
+  {
+   "sid": 28329,
+   "slab_sid": 16700,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-28918",
+   "bulk_symbols": "Sb4W2O12",
+   "miller_index": [
+    1,
+    0,
+    -2
+   ],
+   "natoms": 94,
+   "e_dft": -597.22491742,
+   "slab_split": "train",
+   "slab_e_dft": -582.52842092,
+   "de_dft": -14.696496499999967
+  },
+  {
+   "sid": 81541,
+   "slab_sid": 81615,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-4471",
+   "bulk_symbols": "Sc4Al4O12",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 76,
+   "e_dft": -615.33822482,
+   "slab_split": "train",
+   "slab_e_dft": -599.20687506,
+   "de_dft": -16.131349760000035
+  },
+  {
+   "sid": 76765,
+   "slab_sid": 71210,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-757064",
+   "bulk_symbols": "Ti2Mn10O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 110,
+   "e_dft": -797.56130692,
+   "slab_split": "train",
+   "slab_e_dft": -782.74024526,
+   "de_dft": -14.821061659999941
+  },
+  {
+   "sid": 45551,
+   "slab_sid": 41418,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "GeRuO4-rutile",
+   "bulk_symbols": "Ge1Ru1O4",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 100,
+   "e_dft": -667.67259206,
+   "slab_split": "train",
+   "slab_e_dft": -651.7051374,
+   "de_dft": -15.967454660000044
+  },
+  {
+   "sid": 33561,
+   "slab_sid": 3467,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1190911",
+   "bulk_symbols": "Rb3V5O14",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 44,
+   "e_dft": -301.53272029,
+   "slab_split": "train",
+   "slab_e_dft": -286.63622773,
+   "de_dft": -14.896492560000013
+  },
+  {
+   "sid": 76456,
+   "slab_sid": 68471,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-18315",
+   "bulk_symbols": "Cs12Si4O14",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 110,
+   "e_dft": -622.19926925,
+   "slab_split": "train",
+   "slab_e_dft": -607.3010481,
+   "de_dft": -14.89822115000004
+  },
+  {
+   "sid": 39484,
+   "slab_sid": 3453,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-29524",
+   "bulk_symbols": "K24Bi8O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 110,
+   "e_dft": -482.80138845,
+   "slab_split": "train",
+   "slab_e_dft": -467.23492961,
+   "de_dft": -15.566458839999996
+  },
+  {
+   "sid": 32415,
+   "slab_sid": 20085,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-556198",
+   "bulk_symbols": "Na8Si12O28",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 94,
+   "e_dft": -641.8796417,
+   "slab_split": "train",
+   "slab_e_dft": -624.2151011,
+   "de_dft": -17.66454060000001
+  },
+  {
+   "sid": 72291,
+   "slab_sid": 69345,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-752538",
+   "bulk_symbols": "K4Sn4O8",
+   "miller_index": [
+    1,
+    -1,
+    -2
+   ],
+   "natoms": 94,
+   "e_dft": -484.3036545,
+   "slab_split": "train",
+   "slab_e_dft": -469.16803772,
+   "de_dft": -15.13561678000002
+  },
+  {
+   "sid": 72531,
+   "slab_sid": 69767,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1076534",
+   "bulk_symbols": "Rb1Ta1O3",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 74,
+   "e_dft": -572.62568894,
+   "slab_split": "train",
+   "slab_e_dft": -557.3901193,
+   "de_dft": -15.235569639999994
+  },
+  {
+   "sid": 12691,
+   "slab_sid": 30329,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1183044",
+   "bulk_symbols": "Zr1Tl1O3",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 88,
+   "e_dft": -645.7069522,
+   "slab_split": "train",
+   "slab_e_dft": -630.62581466,
+   "de_dft": -15.0811375400001
+  },
+  {
+   "sid": 27491,
+   "slab_sid": 6288,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "GaAsO4-rutile",
+   "bulk_symbols": "Ga1As1O4",
+   "miller_index": [
+    2,
+    1,
+    3
+   ],
+   "natoms": 66,
+   "e_dft": -382.3516058,
+   "slab_split": "train",
+   "slab_e_dft": -365.11435207,
+   "de_dft": -17.23725373000002
+  },
+  {
+   "sid": 8016,
+   "slab_sid": 12395,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-2311",
+   "bulk_symbols": "Nb3O3",
+   "miller_index": [
+    2,
+    1,
+    1
+   ],
+   "natoms": 74,
+   "e_dft": -674.80115103,
+   "slab_split": "train",
+   "slab_e_dft": -657.55469171,
+   "de_dft": -17.246459319999985
+  },
+  {
+   "sid": 15440,
+   "slab_sid": 81111,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-19172",
+   "bulk_symbols": "K2V6O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 48,
+   "e_dft": -336.95891268,
+   "slab_split": "train",
+   "slab_e_dft": -322.10114558,
+   "de_dft": -14.857767100000046
+  },
+  {
+   "sid": 76195,
+   "slab_sid": 70604,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-622497",
+   "bulk_symbols": "V12O20",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 122,
+   "e_dft": -949.808519,
+   "slab_split": "train",
+   "slab_e_dft": -933.123404,
+   "de_dft": -16.685114999999996
+  },
+  {
+   "sid": 41302,
+   "slab_sid": 44343,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1099254",
+   "bulk_symbols": "Mg3Co1O4",
+   "miller_index": [
+    2,
+    2,
+    1
+   ],
+   "natoms": 114,
+   "e_dft": -627.49326142,
+   "slab_split": "val_id",
+   "slab_e_dft": -612.99245462,
+   "de_dft": -14.500806799999964
+  },
+  {
+   "sid": 6059,
+   "slab_sid": 33049,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-3338",
+   "bulk_symbols": "Na4Ga4O8",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 60,
+   "e_dft": -303.51944016,
+   "slab_split": "train",
+   "slab_e_dft": -288.20368098,
+   "de_dft": -15.315759179999986
+  },
+  {
+   "sid": 34498,
+   "slab_sid": 39217,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-19190",
+   "bulk_symbols": "Sr4Ni4O8",
+   "miller_index": [
+    1,
+    3,
+    3
+   ],
+   "natoms": 74,
+   "e_dft": -381.08571985,
+   "slab_split": "train",
+   "slab_e_dft": -366.61470502,
+   "de_dft": -14.471014830000001
+  },
+  {
+   "sid": 45514,
+   "slab_sid": 41669,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "GeSbO4-rutile",
+   "bulk_symbols": "Ge1Sb1O4",
+   "miller_index": [
+    2,
+    1,
+    1
+   ],
+   "natoms": 62,
+   "e_dft": -380.21877245,
+   "slab_split": "train",
+   "slab_e_dft": -363.12177548,
+   "de_dft": -17.09699697000002
+  },
+  {
+   "sid": 14479,
+   "slab_sid": 22677,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1262593",
+   "bulk_symbols": "Al2Cu14O24",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 82,
+   "e_dft": -423.50449357,
+   "slab_split": "train",
+   "slab_e_dft": -403.20931453,
+   "de_dft": -20.29517904000005
+  },
+  {
+   "sid": 30100,
+   "slab_sid": 27132,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mvc-10485",
+   "bulk_symbols": "Zn2Bi8O18",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 84,
+   "e_dft": -451.31021557,
+   "slab_split": "train",
+   "slab_e_dft": -436.34257147,
+   "de_dft": -14.96764410000003
+  },
+  {
+   "sid": 38654,
+   "slab_sid": 2639,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-545512",
+   "bulk_symbols": "Ca2O2",
+   "miller_index": [
+    3,
+    1,
+    1
+   ],
+   "natoms": 50,
+   "e_dft": -308.53628633,
+   "slab_split": "val_id",
+   "slab_e_dft": -293.66294674,
+   "de_dft": -14.87333959
+  },
+  {
+   "sid": 82815,
+   "slab_sid": 83064,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "PdRuO4-rutile",
+   "bulk_symbols": "Pd1Ru1O4",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 49,
+   "e_dft": -302.63579836,
+   "slab_split": "val_id",
+   "slab_e_dft": -287.60731285,
+   "de_dft": -15.028485509999996
+  },
+  {
+   "sid": 81524,
+   "slab_sid": 81583,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-22826",
+   "bulk_symbols": "K2Nb16O28",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 106,
+   "e_dft": -931.61898469,
+   "slab_split": "train",
+   "slab_e_dft": -916.91266147,
+   "de_dft": -14.706323220000058
+  },
+  {
+   "sid": 8245,
+   "slab_sid": 40527,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-5052",
+   "bulk_symbols": "Ti4Cd4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 70,
+   "e_dft": -463.5438641,
+   "slab_split": "train",
+   "slab_e_dft": -448.00845475,
+   "de_dft": -15.535409350000009
+  },
+  {
+   "sid": 17002,
+   "slab_sid": 20787,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1212158",
+   "bulk_symbols": "Hf6Ge2O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 82,
+   "e_dft": -740.42611521,
+   "slab_split": "train",
+   "slab_e_dft": -728.37460831,
+   "de_dft": -12.05150690000005
+  },
+  {
+   "sid": 73254,
+   "slab_sid": 77663,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-553374",
+   "bulk_symbols": "Cs8Sb4O10",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 42,
+   "e_dft": -191.17211024,
+   "slab_split": "train",
+   "slab_e_dft": -176.3494221,
+   "de_dft": -14.822688139999997
+  },
+  {
+   "sid": 39880,
+   "slab_sid": 40330,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-850283",
+   "bulk_symbols": "Hf4Nb4O16",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 64,
+   "e_dft": -593.8171287,
+   "slab_split": "train",
+   "slab_e_dft": -579.02530405,
+   "de_dft": -14.791824649999967
+  },
+  {
+   "sid": 4610,
+   "slab_sid": 8230,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-18313",
+   "bulk_symbols": "Sr6Si6O18",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 60,
+   "e_dft": -429.49841196,
+   "slab_split": "train",
+   "slab_e_dft": -414.66857303,
+   "de_dft": -14.829838929999994
+  },
+  {
+   "sid": 37663,
+   "slab_sid": 7512,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-5478",
+   "bulk_symbols": "Tl8Pd24O32",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 66,
+   "e_dft": -342.76671048,
+   "slab_split": "train",
+   "slab_e_dft": -327.84491335,
+   "de_dft": -14.921797129999959
+  },
+  {
+   "sid": 18263,
+   "slab_sid": 8848,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-752685",
+   "bulk_symbols": "Zr4Bi4O16",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 94,
+   "e_dft": -717.38695894,
+   "slab_split": "train",
+   "slab_e_dft": -698.47311554,
+   "de_dft": -18.91384340000002
+  },
+  {
+   "sid": 26420,
+   "slab_sid": 2966,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "CdIrO4-rutile",
+   "bulk_symbols": "Cd1Ir1O4",
+   "miller_index": [
+    2,
+    1,
+    3
+   ],
+   "natoms": 72,
+   "e_dft": -398.21842647,
+   "slab_split": "train",
+   "slab_e_dft": -382.34327389,
+   "de_dft": -15.87515258000002
+  },
+  {
+   "sid": 31719,
+   "slab_sid": 26139,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-675540",
+   "bulk_symbols": "Ni6Bi20O40",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 68,
+   "e_dft": -369.80774056,
+   "slab_split": "train",
+   "slab_e_dft": -352.23973257,
+   "de_dft": -17.568007990000012
+  },
+  {
+   "sid": 83696,
+   "slab_sid": 83565,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1223964",
+   "bulk_symbols": "In4Sn3O12",
+   "miller_index": [
+    1,
+    1,
+    -2
+   ],
+   "natoms": 47,
+   "e_dft": -258.14523593,
+   "slab_split": "train",
+   "slab_e_dft": -243.30258615,
+   "de_dft": -14.842649780000016
+  },
+  {
+   "sid": 19462,
+   "slab_sid": 17028,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-867920",
+   "bulk_symbols": "K2Rh2O5",
+   "miller_index": [
+    3,
+    1,
+    1
+   ],
+   "natoms": 109,
+   "e_dft": -598.90020067,
+   "slab_split": "train",
+   "slab_e_dft": -584.14938457,
+   "de_dft": -14.750816099999952
+  },
+  {
+   "sid": 23945,
+   "slab_sid": 2650,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "MoAuO4-rutile",
+   "bulk_symbols": "Mo1Au1O4",
+   "miller_index": [
+    2,
+    1,
+    3
+   ],
+   "natoms": 70,
+   "e_dft": -420.67242917,
+   "slab_split": "train",
+   "slab_e_dft": -405.84929056,
+   "de_dft": -14.82313861
+  },
+  {
+   "sid": 17489,
+   "slab_sid": 20872,
+   "split": "val_id",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1018032",
+   "bulk_symbols": "Sr1Cd1O2",
+   "miller_index": [
+    3,
+    1,
+    3
+   ],
+   "natoms": 56,
+   "e_dft": -276.99293682,
+   "slab_split": "train",
+   "slab_e_dft": -259.1888572,
+   "de_dft": -17.80407962000004
+  },
+  {
+   "sid": 23953,
+   "slab_sid": 13019,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-17161",
+   "bulk_symbols": "K12Cd2O8",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 43,
+   "e_dft": -141.27807268,
+   "slab_split": "train",
+   "slab_e_dft": -137.43363649,
+   "de_dft": -3.8444361900000104
+  },
+  {
+   "sid": 76602,
+   "slab_sid": 77451,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-553303",
+   "bulk_symbols": "Cs1Cu3O2",
+   "miller_index": [
+    1,
+    0,
+    3
+   ],
+   "natoms": 67,
+   "e_dft": -294.424407,
+   "slab_split": "train",
+   "slab_e_dft": -287.07939973,
+   "de_dft": -7.345007269999996
+  },
+  {
+   "sid": 73625,
+   "slab_sid": 72076,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-754152",
+   "bulk_symbols": "Y6Bi6O18",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 77,
+   "e_dft": -557.37283781,
+   "slab_split": "train",
+   "slab_e_dft": -554.32171251,
+   "de_dft": -3.051125299999967
+  },
+  {
+   "sid": 83095,
+   "slab_sid": 82407,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-5146",
+   "bulk_symbols": "Zn8Rh16O32",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 111,
+   "e_dft": -653.62968675,
+   "slab_split": "val_id",
+   "slab_e_dft": -651.03123535,
+   "de_dft": -2.5984514000000445
+  },
+  {
+   "sid": 27776,
+   "slab_sid": 13028,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1221877",
+   "bulk_symbols": "Mn9Zn3O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 69,
+   "e_dft": -456.48542252,
+   "slab_split": "train",
+   "slab_e_dft": -450.90604046,
+   "de_dft": -5.57938206
+  },
+  {
+   "sid": 7198,
+   "slab_sid": 29183,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1248282",
+   "bulk_symbols": "Al8Bi12O36",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 95,
+   "e_dft": -579.41707969,
+   "slab_split": "train",
+   "slab_e_dft": -577.50340642,
+   "de_dft": -1.9136732700000039
+  },
+  {
+   "sid": 3861,
+   "slab_sid": 15050,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-19405",
+   "bulk_symbols": "Ni3Ag6O6",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 73,
+   "e_dft": -263.45192954,
+   "slab_split": "train",
+   "slab_e_dft": -259.61155721,
+   "de_dft": -3.8403723299999797
+  },
+  {
+   "sid": 9753,
+   "slab_sid": 80462,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1003314",
+   "bulk_symbols": "K1Mn2O4",
+   "miller_index": [
+    1,
+    1,
+    -1
+   ],
+   "natoms": 77,
+   "e_dft": -497.25387717,
+   "slab_split": "train",
+   "slab_e_dft": -491.7986173,
+   "de_dft": -5.45525987000002
+  },
+  {
+   "sid": 40354,
+   "slab_sid": 28107,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "TlBiO4-rutile",
+   "bulk_symbols": "Tl1Bi1O4",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 45,
+   "e_dft": -221.98502074,
+   "slab_split": "train",
+   "slab_e_dft": -220.03975887,
+   "de_dft": -1.9452618700000244
+  },
+  {
+   "sid": 44752,
+   "slab_sid": 40911,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-755342",
+   "bulk_symbols": "Lu2Ga2O6",
+   "miller_index": [
+    3,
+    -1,
+    0
+   ],
+   "natoms": 85,
+   "e_dft": -586.04823613,
+   "slab_split": "train",
+   "slab_e_dft": -581.61464348,
+   "de_dft": -4.433592649999923
+  },
+  {
+   "sid": 23771,
+   "slab_sid": 79976,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-11019",
+   "bulk_symbols": "Ga2Cu2O4",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 119,
+   "e_dft": -606.87043828,
+   "slab_split": "train",
+   "slab_e_dft": -603.00763846,
+   "de_dft": -3.8627998200000775
+  },
+  {
+   "sid": 39364,
+   "slab_sid": 28585,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1221998",
+   "bulk_symbols": "Mg2Fe4O6",
+   "miller_index": [
+    0,
+    1,
+    3
+   ],
+   "natoms": 46,
+   "e_dft": -275.67997954,
+   "slab_split": "train",
+   "slab_e_dft": -271.83117893,
+   "de_dft": -3.848800609999955
+  },
+  {
+   "sid": 44394,
+   "slab_sid": 41934,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "IrRhO4-rutile",
+   "bulk_symbols": "Ir1Rh1O4",
+   "miller_index": [
+    3,
+    0,
+    2
+   ],
+   "natoms": 137,
+   "e_dft": -900.03174503,
+   "slab_split": "train",
+   "slab_e_dft": -896.06438333,
+   "de_dft": -3.9673616999999695
+  },
+  {
+   "sid": 43837,
+   "slab_sid": 41437,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-975384",
+   "bulk_symbols": "Rb1Bi1O3",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 55,
+   "e_dft": -272.59228993,
+   "slab_split": "train",
+   "slab_e_dft": -266.8697414,
+   "de_dft": -5.722548529999983
+  },
+  {
+   "sid": 38008,
+   "slab_sid": 2680,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "CdRuO4-rutile",
+   "bulk_symbols": "Cd1Ru1O4",
+   "miller_index": [
+    2,
+    1,
+    3
+   ],
+   "natoms": 69,
+   "e_dft": -395.76018072,
+   "slab_split": "train",
+   "slab_e_dft": -391.18254272,
+   "de_dft": -4.577637999999979
+  },
+  {
+   "sid": 36568,
+   "slab_sid": 32214,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-22479",
+   "bulk_symbols": "Zr64Pd32O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 113,
+   "e_dft": -910.19425755,
+   "slab_split": "train",
+   "slab_e_dft": -905.58063549,
+   "de_dft": -4.6136220600000115
+  },
+  {
+   "sid": 2774,
+   "slab_sid": 9731,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1096976",
+   "bulk_symbols": "Ga3Ag3O6",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 57,
+   "e_dft": -263.01659275,
+   "slab_split": "train",
+   "slab_e_dft": -257.81501691,
+   "de_dft": -5.201575839999975
+  },
+  {
+   "sid": 31010,
+   "slab_sid": 81044,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-677526",
+   "bulk_symbols": "Rb8Se4O16",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 88,
+   "e_dft": -432.47454943,
+   "slab_split": "train",
+   "slab_e_dft": -428.66180246,
+   "de_dft": -3.8127469700000347
+  },
+  {
+   "sid": 26602,
+   "slab_sid": 35210,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-545482",
+   "bulk_symbols": "Pd2Se2O6",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 71,
+   "e_dft": -360.58793153,
+   "slab_split": "train",
+   "slab_e_dft": -357.90152056,
+   "de_dft": -2.686410969999997
+  },
+  {
+   "sid": 19649,
+   "slab_sid": 39032,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1178219",
+   "bulk_symbols": "Hf4Ni4O12",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 57,
+   "e_dft": -433.67152219,
+   "slab_split": "train",
+   "slab_e_dft": -429.79585473,
+   "de_dft": -3.875667460000045
+  },
+  {
+   "sid": 15576,
+   "slab_sid": 33391,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "TlTeO4-rutile",
+   "bulk_symbols": "Tl1Te1O4",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 87,
+   "e_dft": -421.45373128,
+   "slab_split": "train",
+   "slab_e_dft": -419.51546689,
+   "de_dft": -1.938264389999972
+  },
+  {
+   "sid": 78824,
+   "slab_sid": 74389,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-770932",
+   "bulk_symbols": "Li4Sb4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 35,
+   "e_dft": -191.11105802,
+   "slab_split": "train",
+   "slab_e_dft": -187.87825056,
+   "de_dft": -3.2328074600000036
+  },
+  {
+   "sid": 19476,
+   "slab_sid": 13814,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-560561",
+   "bulk_symbols": "Cu8Se4O16",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 53,
+   "e_dft": -255.72043246,
+   "slab_split": "train",
+   "slab_e_dft": -251.9526379,
+   "de_dft": -3.7677945599999987
+  },
+  {
+   "sid": 75791,
+   "slab_sid": 76242,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-776431",
+   "bulk_symbols": "Be8Cr8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 49,
+   "e_dft": -317.24146649,
+   "slab_split": "train",
+   "slab_e_dft": -317.34925642,
+   "de_dft": 0.10778993000002401
+  },
+  {
+   "sid": 4693,
+   "slab_sid": 6516,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-767807",
+   "bulk_symbols": "Mn4Co8O16",
+   "miller_index": [
+    1,
+    -2,
+    -1
+   ],
+   "natoms": 81,
+   "e_dft": -512.56798469,
+   "slab_split": "train",
+   "slab_e_dft": -508.12188013,
+   "de_dft": -4.446104559999981
+  },
+  {
+   "sid": 11164,
+   "slab_sid": 37409,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1193907",
+   "bulk_symbols": "Sr12Ir12O36",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 119,
+   "e_dft": -774.1627317,
+   "slab_split": "train",
+   "slab_e_dft": -769.86427739,
+   "de_dft": -4.298454310000011
+  },
+  {
+   "sid": 29363,
+   "slab_sid": 27134,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-505819",
+   "bulk_symbols": "Tl4Fe4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 121,
+   "e_dft": -658.19858757,
+   "slab_split": "val_id",
+   "slab_e_dft": -652.85705108,
+   "de_dft": -5.341536489999953
+  },
+  {
+   "sid": 13074,
+   "slab_sid": 2568,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-18780",
+   "bulk_symbols": "K8W4O16",
+   "miller_index": [
+    0,
+    2,
+    1
+   ],
+   "natoms": 83,
+   "e_dft": -502.09063119,
+   "slab_split": "train",
+   "slab_e_dft": -500.08087965,
+   "de_dft": -2.0097515400000248
+  },
+  {
+   "sid": 73858,
+   "slab_sid": 80751,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-27767",
+   "bulk_symbols": "Li12Si4O14",
+   "miller_index": [
+    2,
+    0,
+    1
+   ],
+   "natoms": 167,
+   "e_dft": -1013.27850973,
+   "slab_split": "train",
+   "slab_e_dft": -1007.77689479,
+   "de_dft": -5.501614939999968
+  },
+  {
+   "sid": 8631,
+   "slab_sid": 8996,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-777413",
+   "bulk_symbols": "Ce4Sc4O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 53,
+   "e_dft": -450.50219898,
+   "slab_split": "train",
+   "slab_e_dft": -446.25535205,
+   "de_dft": -4.246846930000004
+  },
+  {
+   "sid": 27977,
+   "slab_sid": 37966,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "AgSnO4-rutile",
+   "bulk_symbols": "Ag1Sn1O4",
+   "miller_index": [
+    2,
+    1,
+    3
+   ],
+   "natoms": 69,
+   "e_dft": -331.30981971,
+   "slab_split": "train",
+   "slab_e_dft": -321.78488811,
+   "de_dft": -9.524931600000002
+  },
+  {
+   "sid": 24160,
+   "slab_sid": 19236,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-971",
+   "bulk_symbols": "K8O4",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 37,
+   "e_dft": -120.99155376,
+   "slab_split": "train",
+   "slab_e_dft": -119.87727356,
+   "de_dft": -1.114280199999996
+  },
+  {
+   "sid": 5660,
+   "slab_sid": 12083,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-29521",
+   "bulk_symbols": "Rb4Bi4O8",
+   "miller_index": [
+    2,
+    0,
+    -1
+   ],
+   "natoms": 65,
+   "e_dft": -321.27257483,
+   "slab_split": "train",
+   "slab_e_dft": -315.33786103,
+   "de_dft": -5.934713799999997
+  },
+  {
+   "sid": 30990,
+   "slab_sid": 28007,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1102898",
+   "bulk_symbols": "K6Ni2O4",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 47,
+   "e_dft": -154.50119854,
+   "slab_split": "train",
+   "slab_e_dft": -150.20139201,
+   "de_dft": -4.299806529999984
+  },
+  {
+   "sid": 41298,
+   "slab_sid": 42516,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-996",
+   "bulk_symbols": "Os2O4",
+   "miller_index": [
+    2,
+    0,
+    1
+   ],
+   "natoms": 69,
+   "e_dft": -523.92082153,
+   "slab_split": "train",
+   "slab_e_dft": -520.62912441,
+   "de_dft": -3.2916971199999807
+  },
+  {
+   "sid": 27178,
+   "slab_sid": 39109,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-755239",
+   "bulk_symbols": "Ga16Hg8O32",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 111,
+   "e_dft": -546.0942025,
+   "slab_split": "train",
+   "slab_e_dft": -539.84618411,
+   "de_dft": -6.248018390000084
+  },
+  {
+   "sid": 74876,
+   "slab_sid": 78922,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1193050",
+   "bulk_symbols": "Cs4Se4O16",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 79,
+   "e_dft": -388.4908536,
+   "slab_split": "train",
+   "slab_e_dft": -385.43912161,
+   "de_dft": -3.0517319900000075
+  },
+  {
+   "sid": 6626,
+   "slab_sid": 31594,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-3904",
+   "bulk_symbols": "Mg16Ge8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 113,
+   "e_dft": -687.24483707,
+   "slab_split": "val_id",
+   "slab_e_dft": -682.23552571,
+   "de_dft": -5.00931135999997
+  },
+  {
+   "sid": 18532,
+   "slab_sid": 29775,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-1147753",
+   "bulk_symbols": "Tl4Cu2O8",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 79,
+   "e_dft": -349.16607453,
+   "slab_split": "train",
+   "slab_e_dft": -345.14572299,
+   "de_dft": -4.020351539999979
+  },
+  {
+   "sid": 16752,
+   "slab_sid": 23886,
+   "split": "val_id",
+   "adsorbate": "H",
+   "bulk_id": "mp-19178",
+   "bulk_symbols": "Co2Ag2O4",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 89,
+   "e_dft": -426.44086722,
+   "slab_split": "train",
+   "slab_e_dft": -425.91609538,
+   "de_dft": -0.5247718399999712
+  },
+  {
+   "sid": 8825,
+   "slab_sid": 19516,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-753467",
+   "bulk_symbols": "Ta4Cr4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 97,
+   "e_dft": -854.07376011,
+   "slab_split": "val_id",
+   "slab_e_dft": -838.68357218,
+   "de_dft": -15.390187929999911
+  },
+  {
+   "sid": 74555,
+   "slab_sid": 69027,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-29160",
+   "bulk_symbols": "Ti8Ag16O24",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 51,
+   "e_dft": -308.79324494,
+   "slab_split": "val_id",
+   "slab_e_dft": -295.33258984,
+   "de_dft": -13.460655099999997
+  },
+  {
+   "sid": 28945,
+   "slab_sid": 5791,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1211178",
+   "bulk_symbols": "K2Ti8O16",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 105,
+   "e_dft": -861.78702258,
+   "slab_split": "train",
+   "slab_e_dft": -846.012263,
+   "de_dft": -15.774759580000023
+  },
+  {
+   "sid": 74335,
+   "slab_sid": 74040,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1183443",
+   "bulk_symbols": "Be1Sb1O3",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 132,
+   "e_dft": -820.01414853,
+   "slab_split": "train",
+   "slab_e_dft": -808.77707555,
+   "de_dft": -11.237072980000107
+  },
+  {
+   "sid": 14989,
+   "slab_sid": 1640,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-764074",
+   "bulk_symbols": "Na8Fe4O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 43,
+   "e_dft": -205.20799726,
+   "slab_split": "train",
+   "slab_e_dft": -190.91025321,
+   "de_dft": -14.297744050000006
+  },
+  {
+   "sid": 83378,
+   "slab_sid": 83310,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-20633",
+   "bulk_symbols": "Pb4O8",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 67,
+   "e_dft": -350.03326087,
+   "slab_split": "train",
+   "slab_e_dft": -335.97982162,
+   "de_dft": -14.053439249999997
+  },
+  {
+   "sid": 78737,
+   "slab_sid": 72974,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-3463",
+   "bulk_symbols": "Ca4Ti8O16",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 145,
+   "e_dft": -1181.30801557,
+   "slab_split": "train",
+   "slab_e_dft": -1166.43598796,
+   "de_dft": -14.872027610000032
+  },
+  {
+   "sid": 24964,
+   "slab_sid": 15098,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mvc-13995",
+   "bulk_symbols": "Y2Ti2O6",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 121,
+   "e_dft": -1067.83645007,
+   "slab_split": "train",
+   "slab_e_dft": -1053.34104753,
+   "de_dft": -14.495402539999986
+  },
+  {
+   "sid": 39102,
+   "slab_sid": 9192,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1192094",
+   "bulk_symbols": "Mn18Zn6O42",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 91,
+   "e_dft": -586.79848895,
+   "slab_split": "train",
+   "slab_e_dft": -571.47802017,
+   "de_dft": -15.320468779999942
+  },
+  {
+   "sid": 6929,
+   "slab_sid": 34159,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-755999",
+   "bulk_symbols": "Rb4Be4O6",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 55,
+   "e_dft": -277.9911381,
+   "slab_split": "train",
+   "slab_e_dft": -261.2488555,
+   "de_dft": -16.74228260000001
+  },
+  {
+   "sid": 34478,
+   "slab_sid": 27665,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mvc-14154",
+   "bulk_symbols": "Y4Mo4O12",
+   "miller_index": [
+    1,
+    2,
+    2
+   ],
+   "natoms": 103,
+   "e_dft": -820.38527969,
+   "slab_split": "train",
+   "slab_e_dft": -804.285612,
+   "de_dft": -16.099667689999933
+  },
+  {
+   "sid": 26423,
+   "slab_sid": 17855,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1216932",
+   "bulk_symbols": "Tl6Si2O7",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 55,
+   "e_dft": -294.74206043,
+   "slab_split": "train",
+   "slab_e_dft": -272.18038411,
+   "de_dft": -22.561676320000004
+  },
+  {
+   "sid": 20278,
+   "slab_sid": 11200,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-18881",
+   "bulk_symbols": "K2Cr8O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 81,
+   "e_dft": -557.76398983,
+   "slab_split": "train",
+   "slab_e_dft": -536.98113267,
+   "de_dft": -20.78285716000005
+  },
+  {
+   "sid": 25126,
+   "slab_sid": 14419,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-5594",
+   "bulk_symbols": "Sc4Si4O14",
+   "miller_index": [
+    2,
+    0,
+    -1
+   ],
+   "natoms": 81,
+   "e_dft": -645.84868192,
+   "slab_split": "train",
+   "slab_e_dft": -628.67338171,
+   "de_dft": -17.175300210000046
+  },
+  {
+   "sid": 13290,
+   "slab_sid": 7278,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-761842",
+   "bulk_symbols": "Hf3Sn1O8",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 105,
+   "e_dft": -928.81544105,
+   "slab_split": "train",
+   "slab_e_dft": -911.75896604,
+   "de_dft": -17.056475009999986
+  },
+  {
+   "sid": 13435,
+   "slab_sid": 33268,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-997055",
+   "bulk_symbols": "Cu4Bi4O8",
+   "miller_index": [
+    1,
+    2,
+    3
+   ],
+   "natoms": 95,
+   "e_dft": -482.83588231,
+   "slab_split": "train",
+   "slab_e_dft": -467.89391187,
+   "de_dft": -14.941970439999977
+  },
+  {
+   "sid": 76122,
+   "slab_sid": 69892,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-13675",
+   "bulk_symbols": "Cd2Pd6O8",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 101,
+   "e_dft": -488.35566723,
+   "slab_split": "train",
+   "slab_e_dft": -472.42076955,
+   "de_dft": -15.934897680000006
+  },
+  {
+   "sid": 2614,
+   "slab_sid": 18644,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-4359",
+   "bulk_symbols": "Sr4Pd2O6",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 73,
+   "e_dft": -417.04228779,
+   "slab_split": "train",
+   "slab_e_dft": -400.61976724,
+   "de_dft": -16.42252055
+  },
+  {
+   "sid": 22109,
+   "slab_sid": 16636,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1215778",
+   "bulk_symbols": "Zn4Ni2O6",
+   "miller_index": [
+    1,
+    0,
+    3
+   ],
+   "natoms": 99,
+   "e_dft": -436.21658201,
+   "slab_split": "train",
+   "slab_e_dft": -422.14077187,
+   "de_dft": -14.075810140000044
+  },
+  {
+   "sid": 43273,
+   "slab_sid": 45040,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-756134",
+   "bulk_symbols": "Zr2Se2O2",
+   "miller_index": [
+    2,
+    2,
+    3
+   ],
+   "natoms": 109,
+   "e_dft": -840.75070689,
+   "slab_split": "train",
+   "slab_e_dft": -825.60722535,
+   "de_dft": -15.143481539999925
+  },
+  {
+   "sid": 5485,
+   "slab_sid": 29089,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1209499",
+   "bulk_symbols": "Rb4Cd4O6",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 57,
+   "e_dft": -204.35569616,
+   "slab_split": "train",
+   "slab_e_dft": -189.61959659,
+   "de_dft": -14.736099570000022
+  },
+  {
+   "sid": 6914,
+   "slab_sid": 443,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mvc-8359",
+   "bulk_symbols": "Cr4Ge8O24",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 75,
+   "e_dft": -491.20015044,
+   "slab_split": "train",
+   "slab_e_dft": -476.50355904,
+   "de_dft": -14.696591399999988
+  },
+  {
+   "sid": 8968,
+   "slab_sid": 25626,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mvc-687",
+   "bulk_symbols": "Bi1W2O8",
+   "miller_index": [
+    2,
+    -2,
+    1
+   ],
+   "natoms": 67,
+   "e_dft": -457.33122331,
+   "slab_split": "train",
+   "slab_e_dft": -442.57765386,
+   "de_dft": -14.753569449999986
+  },
+  {
+   "sid": 11555,
+   "slab_sid": 662,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-705564",
+   "bulk_symbols": "Co23O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 85,
+   "e_dft": -493.1609532,
+   "slab_split": "train",
+   "slab_e_dft": -476.99724298,
+   "de_dft": -16.163710219999984
+  },
+  {
+   "sid": 2628,
+   "slab_sid": 12306,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-545999",
+   "bulk_symbols": "Ag6Sb6O18",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 97,
+   "e_dft": -506.69042999,
+   "slab_split": "train",
+   "slab_e_dft": -492.36560335,
+   "de_dft": -14.32482663999997
+  },
+  {
+   "sid": 6231,
+   "slab_sid": 35706,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-504539",
+   "bulk_symbols": "Ca4Lu8O16",
+   "miller_index": [
+    1,
+    0,
+    2
+   ],
+   "natoms": 113,
+   "e_dft": -849.80486337,
+   "slab_split": "train",
+   "slab_e_dft": -833.11231965,
+   "de_dft": -16.692543720000003
+  },
+  {
+   "sid": 35230,
+   "slab_sid": 79076,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-756162",
+   "bulk_symbols": "Cu4W4O14",
+   "miller_index": [
+    1,
+    -1,
+    1
+   ],
+   "natoms": 61,
+   "e_dft": -382.99718055,
+   "slab_split": "train",
+   "slab_e_dft": -368.32560359,
+   "de_dft": -14.671576959999982
+  },
+  {
+   "sid": 23651,
+   "slab_sid": 13041,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-996980",
+   "bulk_symbols": "Ag2Au2O4",
+   "miller_index": [
+    1,
+    3,
+    1
+   ],
+   "natoms": 63,
+   "e_dft": -258.07302094,
+   "slab_split": "train",
+   "slab_e_dft": -241.75155533,
+   "de_dft": -16.32146560999999
+  },
+  {
+   "sid": 19791,
+   "slab_sid": 40472,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-996973",
+   "bulk_symbols": "Cu2Hg2O4",
+   "miller_index": [
+    1,
+    2,
+    1
+   ],
+   "natoms": 65,
+   "e_dft": -243.48651931,
+   "slab_split": "train",
+   "slab_e_dft": -229.53918696,
+   "de_dft": -13.94733235000001
+  },
+  {
+   "sid": 18536,
+   "slab_sid": 7020,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-558781",
+   "bulk_symbols": "Sc2Ta2O8",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 99,
+   "e_dft": -903.4130394,
+   "slab_split": "train",
+   "slab_e_dft": -886.6133016,
+   "de_dft": -16.799737800000003
+  },
+  {
+   "sid": 37246,
+   "slab_sid": 26888,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-996954",
+   "bulk_symbols": "Cu1Pt1O2",
+   "miller_index": [
+    3,
+    1,
+    3
+   ],
+   "natoms": 56,
+   "e_dft": -294.31724075,
+   "slab_split": "train",
+   "slab_e_dft": -279.8965807,
+   "de_dft": -14.42066004999998
+  },
+  {
+   "sid": 71370,
+   "slab_sid": 75756,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-17986",
+   "bulk_symbols": "Ti4Tl8O12",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 43,
+   "e_dft": -277.40606338,
+   "slab_split": "train",
+   "slab_e_dft": -262.3580295,
+   "de_dft": -15.048033879999991
+  },
+  {
+   "sid": 19070,
+   "slab_sid": 14598,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1186893",
+   "bulk_symbols": "Rb1Sn1O3",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 57,
+   "e_dft": -284.66244127,
+   "slab_split": "val_id",
+   "slab_e_dft": -269.56179858,
+   "de_dft": -15.100642689999972
+  },
+  {
+   "sid": 20496,
+   "slab_sid": 39806,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-753132",
+   "bulk_symbols": "Ca2Mn14O16",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 97,
+   "e_dft": -707.80141053,
+   "slab_split": "train",
+   "slab_e_dft": -693.63048092,
+   "de_dft": -14.17092961000003
+  },
+  {
+   "sid": 28332,
+   "slab_sid": 31257,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-558751",
+   "bulk_symbols": "Ca16Bi32O64",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 115,
+   "e_dft": -664.34512693,
+   "slab_split": "train",
+   "slab_e_dft": -649.57517918,
+   "de_dft": -14.769947750000028
+  },
+  {
+   "sid": 26426,
+   "slab_sid": 32784,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-756103",
+   "bulk_symbols": "Y8Hg4O16",
+   "miller_index": [
+    1,
+    1,
+    -1
+   ],
+   "natoms": 41,
+   "e_dft": -288.52291235,
+   "slab_split": "train",
+   "slab_e_dft": -273.46146805,
+   "de_dft": -15.061444300000005
+  },
+  {
+   "sid": 29694,
+   "slab_sid": 14500,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1190360",
+   "bulk_symbols": "Ca4Se4O16",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 97,
+   "e_dft": -550.84487244,
+   "slab_split": "train",
+   "slab_e_dft": -536.63731096,
+   "de_dft": -14.207561479999981
+  },
+  {
+   "sid": 40976,
+   "slab_sid": 43094,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1099249",
+   "bulk_symbols": "Mg3Cu1O4",
+   "miller_index": [
+    2,
+    2,
+    1
+   ],
+   "natoms": 107,
+   "e_dft": -530.67716351,
+   "slab_split": "train",
+   "slab_e_dft": -512.95885838,
+   "de_dft": -17.718305129999976
+  },
+  {
+   "sid": 35935,
+   "slab_sid": 24566,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-555682",
+   "bulk_symbols": "Sn2Se4O12",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 55,
+   "e_dft": -299.00534601,
+   "slab_split": "train",
+   "slab_e_dft": -284.45660886,
+   "de_dft": -14.548737149999965
+  },
+  {
+   "sid": 13070,
+   "slab_sid": 39938,
+   "split": "val_id",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1206230",
+   "bulk_symbols": "Rb4Tl4O4",
+   "miller_index": [
+    0,
+    1,
+    2
+   ],
+   "natoms": 75,
+   "e_dft": -274.31425491,
+   "slab_split": "train",
+   "slab_e_dft": -258.56431268,
+   "de_dft": -15.749942229999988
+  },
+  {
+   "sid": 6242,
+   "slab_sid": 11621,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mvc-656",
+   "bulk_symbols": "Re2W4O16",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 43,
+   "e_dft": -327.31354998,
+   "slab_split": "train",
+   "slab_e_dft": -317.47210913,
+   "de_dft": -9.841440850000026
+  },
+  {
+   "sid": 23435,
+   "slab_sid": 37194,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-755853",
+   "bulk_symbols": "Hg2Bi4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 61,
+   "e_dft": -291.41656319,
+   "slab_split": "train",
+   "slab_e_dft": -285.95463835,
+   "de_dft": -5.461924839999995
+  },
+  {
+   "sid": 41065,
+   "slab_sid": 40933,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1099246",
+   "bulk_symbols": "Mg3Bi1O4",
+   "miller_index": [
+    3,
+    2,
+    0
+   ],
+   "natoms": 133,
+   "e_dft": -720.84733843,
+   "slab_split": "train",
+   "slab_e_dft": -714.98048343,
+   "de_dft": -5.866854999999987
+  },
+  {
+   "sid": 8963,
+   "slab_sid": 29415,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1101756",
+   "bulk_symbols": "Ti4Si4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 91,
+   "e_dft": -740.9443614,
+   "slab_split": "train",
+   "slab_e_dft": -730.95637612,
+   "de_dft": -9.987985280000089
+  },
+  {
+   "sid": 35130,
+   "slab_sid": 17840,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1221361",
+   "bulk_symbols": "Mn10Sn2O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 79,
+   "e_dft": -569.87123659,
+   "slab_split": "train",
+   "slab_e_dft": -563.0286074,
+   "de_dft": -6.842629189999911
+  },
+  {
+   "sid": 39915,
+   "slab_sid": 36116,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1295695",
+   "bulk_symbols": "Na2Co4O6",
+   "miller_index": [
+    1,
+    1,
+    -1
+   ],
+   "natoms": 91,
+   "e_dft": -484.96762023,
+   "slab_split": "train",
+   "slab_e_dft": -478.90930664,
+   "de_dft": -6.058313590000012
+  },
+  {
+   "sid": 41555,
+   "slab_sid": 41937,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-975106",
+   "bulk_symbols": "Rb2Bi2O5",
+   "miller_index": [
+    1,
+    0,
+    2
+   ],
+   "natoms": 57,
+   "e_dft": -278.99303569,
+   "slab_split": "val_id",
+   "slab_e_dft": -274.15503881,
+   "de_dft": -4.8379968799999915
+  },
+  {
+   "sid": 24354,
+   "slab_sid": 9629,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-772640",
+   "bulk_symbols": "Ga16W8O48",
+   "miller_index": [
+    2,
+    0,
+    -1
+   ],
+   "natoms": 99,
+   "e_dft": -627.89307544,
+   "slab_split": "train",
+   "slab_e_dft": -620.37115936,
+   "de_dft": -7.521916079999983
+  },
+  {
+   "sid": 15233,
+   "slab_sid": 15301,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-551470",
+   "bulk_symbols": "Tl8O4",
+   "miller_index": [
+    2,
+    0,
+    -1
+   ],
+   "natoms": 69,
+   "e_dft": -240.46750509,
+   "slab_split": "train",
+   "slab_e_dft": -235.99556749,
+   "de_dft": -4.47193759999999
+  },
+  {
+   "sid": 17430,
+   "slab_sid": 26154,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-758053",
+   "bulk_symbols": "Nb4Cr4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 91,
+   "e_dft": -768.86757803,
+   "slab_split": "train",
+   "slab_e_dft": -760.02206651,
+   "de_dft": -8.84551152000006
+  },
+  {
+   "sid": 1168,
+   "slab_sid": 32781,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1226583",
+   "bulk_symbols": "Co2Re4O12",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 67,
+   "e_dft": -525.20563632,
+   "slab_split": "train",
+   "slab_e_dft": -520.14437367,
+   "de_dft": -5.061262650000003
+  },
+  {
+   "sid": 21880,
+   "slab_sid": 28387,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-867628",
+   "bulk_symbols": "Y6Cu11O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 74,
+   "e_dft": -458.87822037,
+   "slab_split": "train",
+   "slab_e_dft": -451.67005283,
+   "de_dft": -7.208167540000034
+  },
+  {
+   "sid": 70715,
+   "slab_sid": 72400,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-7232",
+   "bulk_symbols": "Cs4Hg2O4",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 117,
+   "e_dft": -388.87924876,
+   "slab_split": "val_id",
+   "slab_e_dft": -384.46701078,
+   "de_dft": -4.412237979999986
+  },
+  {
+   "sid": 16076,
+   "slab_sid": 9868,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-754657",
+   "bulk_symbols": "Hf4Mn4O12",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 67,
+   "e_dft": -607.69454248,
+   "slab_split": "val_id",
+   "slab_e_dft": -601.072333,
+   "de_dft": -6.622209480000038
+  },
+  {
+   "sid": 28181,
+   "slab_sid": 29076,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-977389",
+   "bulk_symbols": "Ce1Cu1O3",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 29,
+   "e_dft": -192.26408662,
+   "slab_split": "train",
+   "slab_e_dft": -187.47276052,
+   "de_dft": -4.791326099999992
+  },
+  {
+   "sid": 12985,
+   "slab_sid": 7078,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-764995",
+   "bulk_symbols": "Sr12Mn6O23",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 73,
+   "e_dft": -465.36835671,
+   "slab_split": "train",
+   "slab_e_dft": -456.59734943,
+   "de_dft": -8.771007279999992
+  },
+  {
+   "sid": 45879,
+   "slab_sid": 81167,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "CoAsO4-rutile",
+   "bulk_symbols": "Co1As1O4",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 101,
+   "e_dft": -592.82108039,
+   "slab_split": "train",
+   "slab_e_dft": -586.57166078,
+   "de_dft": -6.249419610000018
+  },
+  {
+   "sid": 30732,
+   "slab_sid": 7678,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-753534",
+   "bulk_symbols": "Hf4Co4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 69,
+   "e_dft": -557.66401808,
+   "slab_split": "train",
+   "slab_e_dft": -548.51128323,
+   "de_dft": -9.152734850000002
+  },
+  {
+   "sid": 2434,
+   "slab_sid": 17755,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1227455",
+   "bulk_symbols": "Be2Ga4O8",
+   "miller_index": [
+    2,
+    1,
+    -1
+   ],
+   "natoms": 85,
+   "e_dft": -519.99356819,
+   "slab_split": "train",
+   "slab_e_dft": -516.30550389,
+   "de_dft": -3.6880643000000646
+  },
+  {
+   "sid": 7764,
+   "slab_sid": 30214,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1103953",
+   "bulk_symbols": "Nb2Cu3O8",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 45,
+   "e_dft": -313.14168194,
+   "slab_split": "train",
+   "slab_e_dft": -303.43640462,
+   "de_dft": -9.705277319999993
+  },
+  {
+   "sid": 9389,
+   "slab_sid": 38429,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-770372",
+   "bulk_symbols": "Ce4Hf4O16",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 97,
+   "e_dft": -881.00028308,
+   "slab_split": "train",
+   "slab_e_dft": -874.4013594,
+   "de_dft": -6.598923679999984
+  },
+  {
+   "sid": 42096,
+   "slab_sid": 45574,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "TiRuO4-rutile",
+   "bulk_symbols": "Ti1Ru1O4",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 85,
+   "e_dft": -633.43552438,
+   "slab_split": "train",
+   "slab_e_dft": -626.39196239,
+   "de_dft": -7.043561989999944
+  },
+  {
+   "sid": 1386,
+   "slab_sid": 14316,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-561490",
+   "bulk_symbols": "Pd4Se4O16",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 81,
+   "e_dft": -410.30187236,
+   "slab_split": "train",
+   "slab_e_dft": -403.942769,
+   "de_dft": -6.359103360000006
+  },
+  {
+   "sid": 2750,
+   "slab_sid": 28841,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-761390",
+   "bulk_symbols": "Ta4Fe4O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 97,
+   "e_dft": -804.58237624,
+   "slab_split": "train",
+   "slab_e_dft": -805.40048894,
+   "de_dft": 0.8181126999999151
+  },
+  {
+   "sid": 44854,
+   "slab_sid": 44372,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-9200",
+   "bulk_symbols": "K3Au1O1",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 25,
+   "e_dft": -73.1000731,
+   "slab_split": "train",
+   "slab_e_dft": -67.31128258,
+   "de_dft": -5.788790520000006
+  },
+  {
+   "sid": 69544,
+   "slab_sid": 76225,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-754403",
+   "bulk_symbols": "Zr4O8",
+   "miller_index": [
+    1,
+    0,
+    3
+   ],
+   "natoms": 97,
+   "e_dft": -913.82154633,
+   "slab_split": "train",
+   "slab_e_dft": -909.36221853,
+   "de_dft": -4.459327800000096
+  },
+  {
+   "sid": 76267,
+   "slab_sid": 79450,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-504974",
+   "bulk_symbols": "Fe4Mo6O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 75,
+   "e_dft": -522.79520062,
+   "slab_split": "train",
+   "slab_e_dft": -514.58998254,
+   "de_dft": -8.205218079999895
+  },
+  {
+   "sid": 39593,
+   "slab_sid": 26670,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-28891",
+   "bulk_symbols": "Li21Ta3O18",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 97,
+   "e_dft": -571.78758398,
+   "slab_split": "train",
+   "slab_e_dft": -566.84796433,
+   "de_dft": -4.939619650000054
+  },
+  {
+   "sid": 22884,
+   "slab_sid": 13295,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-555287",
+   "bulk_symbols": "Rb12Fe4O12",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 57,
+   "e_dft": -259.79566765,
+   "slab_split": "train",
+   "slab_e_dft": -254.37961389,
+   "de_dft": -5.416053759999983
+  },
+  {
+   "sid": 30261,
+   "slab_sid": 8168,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-1096798",
+   "bulk_symbols": "Sc3Ag3O6",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 57,
+   "e_dft": -376.88498734,
+   "slab_split": "train",
+   "slab_e_dft": -368.28088555,
+   "de_dft": -8.604101790000016
+  },
+  {
+   "sid": 22783,
+   "slab_sid": 16241,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-28365",
+   "bulk_symbols": "Na12Au4O8",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 93,
+   "e_dft": -345.94538628,
+   "slab_split": "train",
+   "slab_e_dft": -341.4166272,
+   "de_dft": -4.528759079999986
+  },
+  {
+   "sid": 33007,
+   "slab_sid": 7227,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-760220",
+   "bulk_symbols": "Ti1V15O24",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 99,
+   "e_dft": -771.25726739,
+   "slab_split": "train",
+   "slab_e_dft": -762.55674498,
+   "de_dft": -8.700522410000076
+  },
+  {
+   "sid": 45264,
+   "slab_sid": 79151,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-25279",
+   "bulk_symbols": "V4O10",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 67,
+   "e_dft": -502.95339968,
+   "slab_split": "train",
+   "slab_e_dft": -495.399592,
+   "de_dft": -7.553807680000034
+  },
+  {
+   "sid": 36040,
+   "slab_sid": 29282,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-29542",
+   "bulk_symbols": "K8Bi4O10",
+   "miller_index": [
+    2,
+    0,
+    -1
+   ],
+   "natoms": 83,
+   "e_dft": -367.94770066,
+   "slab_split": "train",
+   "slab_e_dft": -358.60038784,
+   "de_dft": -9.347312820000013
+  },
+  {
+   "sid": 14423,
+   "slab_sid": 29240,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-19509",
+   "bulk_symbols": "Sr4V40O60",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 105,
+   "e_dft": -798.2710676,
+   "slab_split": "train",
+   "slab_e_dft": -790.06759158,
+   "de_dft": -8.20347602000004
+  },
+  {
+   "sid": 29360,
+   "slab_sid": 28104,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-7601",
+   "bulk_symbols": "Nb4Ga4O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 63,
+   "e_dft": -467.72731147,
+   "slab_split": "train",
+   "slab_e_dft": -458.59078911,
+   "de_dft": -9.136522360000015
+  },
+  {
+   "sid": 70507,
+   "slab_sid": 69987,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-755794",
+   "bulk_symbols": "Rb12Lu4O12",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 85,
+   "e_dft": -423.72076116,
+   "slab_split": "train",
+   "slab_e_dft": -417.8858558,
+   "de_dft": -5.834905359999993
+  },
+  {
+   "sid": 436,
+   "slab_sid": 36479,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-765466",
+   "bulk_symbols": "Ga16Co8O32",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 57,
+   "e_dft": -329.68277406,
+   "slab_split": "train",
+   "slab_e_dft": -324.94143787,
+   "de_dft": -4.74133618999997
+  },
+  {
+   "sid": 31026,
+   "slab_sid": 35223,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-754964",
+   "bulk_symbols": "Hf4Zr4O16",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 77,
+   "e_dft": -718.91403094,
+   "slab_split": "train",
+   "slab_e_dft": -712.97829173,
+   "de_dft": -5.9357392099999515
+  },
+  {
+   "sid": 82714,
+   "slab_sid": 82297,
+   "split": "val_id",
+   "adsorbate": "O",
+   "bulk_id": "mp-3443",
+   "bulk_symbols": "Cd8Ga16O32",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 111,
+   "e_dft": -583.5709292,
+   "slab_split": "train",
+   "slab_e_dft": -577.06923382,
+   "de_dft": -6.501695380000001
+  },
+  {
+   "sid": 83175,
+   "slab_sid": 83357,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-22450",
+   "bulk_symbols": "Li8Pb4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 44,
+   "e_dft": -219.43828341,
+   "slab_split": "train",
+   "slab_e_dft": -209.32461735,
+   "de_dft": -10.113666059999986
+  },
+  {
+   "sid": 7747,
+   "slab_sid": 80426,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-14070",
+   "bulk_symbols": "Rb8Al8O16",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 98,
+   "e_dft": -593.45251267,
+   "slab_split": "train",
+   "slab_e_dft": -581.82257522,
+   "de_dft": -11.629937450000057
+  },
+  {
+   "sid": 36179,
+   "slab_sid": 4212,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1214826",
+   "bulk_symbols": "Al10Sb6O32",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 56,
+   "e_dft": -359.92083528,
+   "slab_split": "val_id",
+   "slab_e_dft": -349.520511,
+   "de_dft": -10.400324280000007
+  },
+  {
+   "sid": 14562,
+   "slab_sid": 38385,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mvc-253",
+   "bulk_symbols": "Mg1Mo4O8",
+   "miller_index": [
+    2,
+    1,
+    -1
+   ],
+   "natoms": 57,
+   "e_dft": -379.35705393,
+   "slab_split": "train",
+   "slab_e_dft": -369.11314738,
+   "de_dft": -10.24390655000002
+  },
+  {
+   "sid": 4898,
+   "slab_sid": 81044,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-677526",
+   "bulk_symbols": "Rb8Se4O16",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 89,
+   "e_dft": -439.32337472,
+   "slab_split": "train",
+   "slab_e_dft": -428.66180246,
+   "de_dft": -10.661572260000014
+  },
+  {
+   "sid": 76529,
+   "slab_sid": 76559,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1252778",
+   "bulk_symbols": "Al20Co12O48",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 162,
+   "e_dft": -1101.68070324,
+   "slab_split": "train",
+   "slab_e_dft": -1092.27480351,
+   "de_dft": -9.405899729999874
+  },
+  {
+   "sid": 1564,
+   "slab_sid": 16150,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "CoRuO4-rutile",
+   "bulk_symbols": "Co1Ru1O4",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 73,
+   "e_dft": -466.98171272,
+   "slab_split": "train",
+   "slab_e_dft": -458.49851214,
+   "de_dft": -8.483200580000016
+  },
+  {
+   "sid": 39660,
+   "slab_sid": 23607,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-8076",
+   "bulk_symbols": "Na24Sb8O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 104,
+   "e_dft": -464.14622202,
+   "slab_split": "train",
+   "slab_e_dft": -452.35010056,
+   "de_dft": -11.796121459999995
+  },
+  {
+   "sid": 29902,
+   "slab_sid": 32082,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-756282",
+   "bulk_symbols": "V4Bi4O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 78,
+   "e_dft": -517.16510087,
+   "slab_split": "train",
+   "slab_e_dft": -504.26609495,
+   "de_dft": -12.899005919999922
+  },
+  {
+   "sid": 71028,
+   "slab_sid": 73854,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-778485",
+   "bulk_symbols": "Ba8Ga24O44",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 122,
+   "e_dft": -729.20408091,
+   "slab_split": "train",
+   "slab_e_dft": -718.093431,
+   "de_dft": -11.110649910000006
+  },
+  {
+   "sid": 6254,
+   "slab_sid": 17228,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-18224",
+   "bulk_symbols": "Rb12Ge4O14",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 60,
+   "e_dft": -286.38763592,
+   "slab_split": "train",
+   "slab_e_dft": -275.35875943,
+   "de_dft": -11.02887648999996
+  },
+  {
+   "sid": 18052,
+   "slab_sid": 16224,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-7914",
+   "bulk_symbols": "Na3Sc3O6",
+   "miller_index": [
+    1,
+    0,
+    -2
+   ],
+   "natoms": 48,
+   "e_dft": -328.78629446,
+   "slab_split": "train",
+   "slab_e_dft": -315.58816222,
+   "de_dft": -13.198132240000007
+  },
+  {
+   "sid": 5173,
+   "slab_sid": 32268,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-551407",
+   "bulk_symbols": "Co4Se4O16",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 82,
+   "e_dft": -433.94845145,
+   "slab_split": "train",
+   "slab_e_dft": -423.71409397,
+   "de_dft": -10.234357479999971
+  },
+  {
+   "sid": 15397,
+   "slab_sid": 11079,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mvc-15303",
+   "bulk_symbols": "Re2Sb2O12",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 96,
+   "e_dft": -674.91562401,
+   "slab_split": "train",
+   "slab_e_dft": -665.55590238,
+   "de_dft": -9.359721629999967
+  },
+  {
+   "sid": 5185,
+   "slab_sid": 28807,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-505802",
+   "bulk_symbols": "Sn2Mo8O12",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 88,
+   "e_dft": -578.22693161,
+   "slab_split": "train",
+   "slab_e_dft": -565.68485181,
+   "de_dft": -12.542079799999897
+  },
+  {
+   "sid": 21996,
+   "slab_sid": 16989,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-867719",
+   "bulk_symbols": "Fe2Pt2O4",
+   "miller_index": [
+    0,
+    1,
+    2
+   ],
+   "natoms": 48,
+   "e_dft": -292.62653622,
+   "slab_split": "val_id",
+   "slab_e_dft": -281.23365373,
+   "de_dft": -11.392882489999977
+  },
+  {
+   "sid": 24069,
+   "slab_sid": 35680,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1213810",
+   "bulk_symbols": "Ce4Lu4O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 40,
+   "e_dft": -326.26446428,
+   "slab_split": "train",
+   "slab_e_dft": -312.45243467,
+   "de_dft": -13.812029610000025
+  },
+  {
+   "sid": 30833,
+   "slab_sid": 24610,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-766437",
+   "bulk_symbols": "Mg2Ti10O20",
+   "miller_index": [
+    1,
+    0,
+    2
+   ],
+   "natoms": 112,
+   "e_dft": -913.57949388,
+   "slab_split": "train",
+   "slab_e_dft": -901.00213616,
+   "de_dft": -12.577357720000009
+  },
+  {
+   "sid": 12778,
+   "slab_sid": 79621,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-28144",
+   "bulk_symbols": "Si4Bi8O20",
+   "miller_index": [
+    1,
+    2,
+    2
+   ],
+   "natoms": 105,
+   "e_dft": -665.6032475,
+   "slab_split": "train",
+   "slab_e_dft": -658.94794277,
+   "de_dft": -6.655304729999898
+  },
+  {
+   "sid": 83276,
+   "slab_sid": 83291,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-20725",
+   "bulk_symbols": "Pb2O4",
+   "miller_index": [
+    2,
+    1,
+    3
+   ],
+   "natoms": 74,
+   "e_dft": -378.91398369,
+   "slab_split": "train",
+   "slab_e_dft": -369.85879223,
+   "de_dft": -9.055191460000003
+  },
+  {
+   "sid": 36822,
+   "slab_sid": 1147,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1142713",
+   "bulk_symbols": "Mn4Si8O24",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 74,
+   "e_dft": -536.60547114,
+   "slab_split": "train",
+   "slab_e_dft": -526.1349785,
+   "de_dft": -10.470492639999975
+  },
+  {
+   "sid": 33736,
+   "slab_sid": 32766,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1099255",
+   "bulk_symbols": "Mg3Cd1O4",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 114,
+   "e_dft": -579.65870353,
+   "slab_split": "train",
+   "slab_e_dft": -568.67888954,
+   "de_dft": -10.979813990000025
+  },
+  {
+   "sid": 3081,
+   "slab_sid": 28248,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1077107",
+   "bulk_symbols": "Hg3O3",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 24,
+   "e_dft": -65.82623558,
+   "slab_split": "train",
+   "slab_e_dft": -56.50462599,
+   "de_dft": -9.321609590000001
+  },
+  {
+   "sid": 83703,
+   "slab_sid": 83344,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-19845",
+   "bulk_symbols": "Ti1Pb1O3",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 29,
+   "e_dft": -206.03695802,
+   "slab_split": "train",
+   "slab_e_dft": -196.45910585,
+   "de_dft": -9.57785217
+  },
+  {
+   "sid": 27889,
+   "slab_sid": 34025,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-29188",
+   "bulk_symbols": "V2Hg2O6",
+   "miller_index": [
+    1,
+    1,
+    -1
+   ],
+   "natoms": 40,
+   "e_dft": -225.82981681,
+   "slab_split": "train",
+   "slab_e_dft": -217.65844974,
+   "de_dft": -8.171367070000002
+  },
+  {
+   "sid": 14210,
+   "slab_sid": 2758,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mvc-784",
+   "bulk_symbols": "Y2W6O16",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 46,
+   "e_dft": -345.45225576,
+   "slab_split": "train",
+   "slab_e_dft": -331.68298647,
+   "de_dft": -13.769269290000011
+  },
+  {
+   "sid": 75285,
+   "slab_sid": 71387,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-18994",
+   "bulk_symbols": "Cs4Mn4O16",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 46,
+   "e_dft": -260.19276947,
+   "slab_split": "train",
+   "slab_e_dft": -251.23207357,
+   "de_dft": -8.960695899999962
+  },
+  {
+   "sid": 25512,
+   "slab_sid": 25419,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-17275",
+   "bulk_symbols": "Sr4Y8O16",
+   "miller_index": [
+    1,
+    2,
+    0
+   ],
+   "natoms": 108,
+   "e_dft": -851.62309527,
+   "slab_split": "train",
+   "slab_e_dft": -838.32146386,
+   "de_dft": -13.301631410000027
+  },
+  {
+   "sid": 34905,
+   "slab_sid": 8648,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-753157",
+   "bulk_symbols": "Ti4Fe8O20",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 58,
+   "e_dft": -422.66694472,
+   "slab_split": "train",
+   "slab_e_dft": -408.32413974,
+   "de_dft": -14.342804979999983
+  },
+  {
+   "sid": 9973,
+   "slab_sid": 79235,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-769271",
+   "bulk_symbols": "Sr8Ta4O18",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 102,
+   "e_dft": -741.35287536,
+   "slab_split": "train",
+   "slab_e_dft": -727.38815553,
+   "de_dft": -13.964719830000035
+  },
+  {
+   "sid": 83352,
+   "slab_sid": 83219,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-630329",
+   "bulk_symbols": "Pb8Se8O24",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 66,
+   "e_dft": -344.24248873,
+   "slab_split": "train",
+   "slab_e_dft": -334.34072058,
+   "de_dft": -9.90176815000001
+  },
+  {
+   "sid": 69585,
+   "slab_sid": 73304,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-22194",
+   "bulk_symbols": "Nb2Fe2O8",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 92,
+   "e_dft": -700.68427939,
+   "slab_split": "train",
+   "slab_e_dft": -694.45181145,
+   "de_dft": -6.232467939999992
+  },
+  {
+   "sid": 8944,
+   "slab_sid": 15761,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-768873",
+   "bulk_symbols": "Y8Ge4O20",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 96,
+   "e_dft": -768.87878962,
+   "slab_split": "train",
+   "slab_e_dft": -759.65325226,
+   "de_dft": -9.225537359999976
+  },
+  {
+   "sid": 42617,
+   "slab_sid": 43475,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1187143",
+   "bulk_symbols": "Sr1Be1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 48,
+   "e_dft": -284.59779593,
+   "slab_split": "train",
+   "slab_e_dft": -265.06232778,
+   "de_dft": -19.535468150000042
+  },
+  {
+   "sid": 39277,
+   "slab_sid": 33651,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "GaRhO4-rutile",
+   "bulk_symbols": "Ga1Rh1O4",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 90,
+   "e_dft": -528.42874024,
+   "slab_split": "train",
+   "slab_e_dft": -517.95403477,
+   "de_dft": -10.474705470000004
+  },
+  {
+   "sid": 39746,
+   "slab_sid": 38698,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-754239",
+   "bulk_symbols": "Sc4Ga4O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 72,
+   "e_dft": -508.7241372,
+   "slab_split": "train",
+   "slab_e_dft": -495.35870277,
+   "de_dft": -13.365434429999993
+  },
+  {
+   "sid": 7777,
+   "slab_sid": 15839,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-772779",
+   "bulk_symbols": "Ca4Se8O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 72,
+   "e_dft": -391.43051094,
+   "slab_split": "train",
+   "slab_e_dft": -380.07805331,
+   "de_dft": -11.352457630000004
+  },
+  {
+   "sid": 37196,
+   "slab_sid": 29395,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1063607",
+   "bulk_symbols": "Cr2Pd2O4",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 92,
+   "e_dft": -612.1239149,
+   "slab_split": "train",
+   "slab_e_dft": -601.93401127,
+   "de_dft": -10.189903630000003
+  },
+  {
+   "sid": 72220,
+   "slab_sid": 70858,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1178475",
+   "bulk_symbols": "Cs20Y4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 104,
+   "e_dft": -479.67846185,
+   "slab_split": "train",
+   "slab_e_dft": -467.11927336,
+   "de_dft": -12.559188489999997
+  },
+  {
+   "sid": 72726,
+   "slab_sid": 77426,
+   "split": "val_id",
+   "adsorbate": "OH",
+   "bulk_id": "mp-752538",
+   "bulk_symbols": "K4Sn4O8",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 122,
+   "e_dft": -633.50022323,
+   "slab_split": "val_id",
+   "slab_e_dft": -624.28770001,
+   "de_dft": -9.21252321999998
+  },
+  {
+   "sid": 13220,
+   "slab_sid": 14788,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-29193",
+   "bulk_symbols": "Nb4Se8O26",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 50,
+   "e_dft": -308.99927109,
+   "slab_split": "val_ood",
+   "slab_e_dft": -291.10887507,
+   "de_dft": -17.89039601999997
+  },
+  {
+   "sid": 1212,
+   "slab_sid": 22051,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-505271",
+   "bulk_symbols": "Ni2Sb4O12",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 72,
+   "e_dft": -414.68356917,
+   "slab_split": "val_ood",
+   "slab_e_dft": -400.38617177,
+   "de_dft": -14.297397400000023
+  },
+  {
+   "sid": 36186,
+   "slab_sid": 377,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1235708",
+   "bulk_symbols": "Li1O8",
+   "miller_index": [
+    1,
+    2,
+    -2
+   ],
+   "natoms": 40,
+   "e_dft": -202.62596753,
+   "slab_split": "val_ood",
+   "slab_e_dft": -183.65897688,
+   "de_dft": -18.966990649999985
+  },
+  {
+   "sid": 32867,
+   "slab_sid": 16568,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-31065",
+   "bulk_symbols": "Sc4Se6O18",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 52,
+   "e_dft": -338.53332834,
+   "slab_split": "val_ood",
+   "slab_e_dft": -320.46093414,
+   "de_dft": -18.07239420000002
+  },
+  {
+   "sid": 69302,
+   "slab_sid": 77406,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-18449",
+   "bulk_symbols": "K8Zr4O12",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 76,
+   "e_dft": -495.74606935,
+   "slab_split": "val_ood",
+   "slab_e_dft": -479.50478271,
+   "de_dft": -16.241286640000055
+  },
+  {
+   "sid": 39144,
+   "slab_sid": 32599,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-760402",
+   "bulk_symbols": "Ta4Rh4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 96,
+   "e_dft": -798.07166909,
+   "slab_split": "val_ood",
+   "slab_e_dft": -783.22851748,
+   "de_dft": -14.84315160999995
+  },
+  {
+   "sid": 24819,
+   "slab_sid": 31740,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-865631",
+   "bulk_symbols": "Li2Ni2O4",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 76,
+   "e_dft": -354.61050161,
+   "slab_split": "val_ood",
+   "slab_e_dft": -340.3238714,
+   "de_dft": -14.286630209999998
+  },
+  {
+   "sid": 28488,
+   "slab_sid": 33118,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-29104",
+   "bulk_symbols": "Ti12Zn8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 104,
+   "e_dft": -777.81320706,
+   "slab_split": "val_ood",
+   "slab_e_dft": -762.80062688,
+   "de_dft": -15.012580179999986
+  },
+  {
+   "sid": 31682,
+   "slab_sid": 3322,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1194798",
+   "bulk_symbols": "Sc8Se12O40",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 112,
+   "e_dft": -717.85282596,
+   "slab_split": "val_ood",
+   "slab_e_dft": -701.68525248,
+   "de_dft": -16.167573479999987
+  },
+  {
+   "sid": 20060,
+   "slab_sid": 10057,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1183393",
+   "bulk_symbols": "Ba1Tl1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 62,
+   "e_dft": -320.87924143,
+   "slab_split": "val_ood",
+   "slab_e_dft": -306.56512756,
+   "de_dft": -14.314113869999971
+  },
+  {
+   "sid": 12102,
+   "slab_sid": 1771,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-774155",
+   "bulk_symbols": "Li4Fe2O6",
+   "miller_index": [
+    2,
+    -1,
+    1
+   ],
+   "natoms": 98,
+   "e_dft": -553.8925279,
+   "slab_split": "val_ood",
+   "slab_e_dft": -536.50134591,
+   "de_dft": -17.39118198999995
+  },
+  {
+   "sid": 45745,
+   "slab_sid": 41036,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1184950",
+   "bulk_symbols": "K1Zr1O3",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 76,
+   "e_dft": -559.70997937,
+   "slab_split": "val_ood",
+   "slab_e_dft": -544.84846602,
+   "de_dft": -14.861513349999996
+  },
+  {
+   "sid": 78779,
+   "slab_sid": 81040,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1291590",
+   "bulk_symbols": "Li2Mn6O8",
+   "miller_index": [
+    2,
+    1,
+    -2
+   ],
+   "natoms": 148,
+   "e_dft": -1051.01418595,
+   "slab_split": "val_ood",
+   "slab_e_dft": -1036.08945808,
+   "de_dft": -14.92472786999997
+  },
+  {
+   "sid": 35534,
+   "slab_sid": 22838,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-841",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 80,
+   "e_dft": -389.94682729,
+   "slab_split": "val_ood",
+   "slab_e_dft": -375.09531431,
+   "de_dft": -14.851512979999995
+  },
+  {
+   "sid": 6201,
+   "slab_sid": 16084,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-768291",
+   "bulk_symbols": "Hg2Sb4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 98,
+   "e_dft": -513.309844,
+   "slab_split": "val_ood",
+   "slab_e_dft": -498.50393485,
+   "de_dft": -14.80590914999999
+  },
+  {
+   "sid": 26512,
+   "slab_sid": 29152,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mvc-5889",
+   "bulk_symbols": "Ir2W2O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 60,
+   "e_dft": -414.44581664,
+   "slab_split": "val_ood",
+   "slab_e_dft": -401.48631049,
+   "de_dft": -12.959506149999982
+  },
+  {
+   "sid": 4118,
+   "slab_sid": 11331,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-31065",
+   "bulk_symbols": "Sc4Se6O18",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 52,
+   "e_dft": -338.98053659,
+   "slab_split": "val_ood",
+   "slab_e_dft": -323.79341332,
+   "de_dft": -15.187123269999972
+  },
+  {
+   "sid": 43717,
+   "slab_sid": 43156,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-981376",
+   "bulk_symbols": "Sc1Sn1O3",
+   "miller_index": [
+    2,
+    1,
+    1
+   ],
+   "natoms": 54,
+   "e_dft": -388.72597564,
+   "slab_split": "val_ood",
+   "slab_e_dft": -374.96705848,
+   "de_dft": -13.75891716000001
+  },
+  {
+   "sid": 22423,
+   "slab_sid": 28941,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-756546",
+   "bulk_symbols": "Sc4V4O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 80,
+   "e_dft": -658.63830332,
+   "slab_split": "val_ood",
+   "slab_e_dft": -643.64614737,
+   "de_dft": -14.992155949999983
+  },
+  {
+   "sid": 10909,
+   "slab_sid": 21244,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "TiMoO4-rutile",
+   "bulk_symbols": "Ti1Mo1O4",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 96,
+   "e_dft": -769.2075234,
+   "slab_split": "val_ood",
+   "slab_e_dft": -751.85536283,
+   "de_dft": -17.352160570000024
+  },
+  {
+   "sid": 18997,
+   "slab_sid": 33146,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-19215",
+   "bulk_symbols": "Ca4Cr4O16",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 50,
+   "e_dft": -327.31293702,
+   "slab_split": "val_ood",
+   "slab_e_dft": -312.49464114,
+   "de_dft": -14.818295879999994
+  },
+  {
+   "sid": 36979,
+   "slab_sid": 26908,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1235796",
+   "bulk_symbols": "Li2O16",
+   "miller_index": [
+    2,
+    0,
+    -1
+   ],
+   "natoms": 54,
+   "e_dft": -270.29667869,
+   "slab_split": "val_ood",
+   "slab_e_dft": -252.53525794,
+   "de_dft": -17.761420750000013
+  },
+  {
+   "sid": 28473,
+   "slab_sid": 36671,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1184960",
+   "bulk_symbols": "K1Mg1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 62,
+   "e_dft": -288.54859199,
+   "slab_split": "val_ood",
+   "slab_e_dft": -266.00564563,
+   "de_dft": -22.542946359999974
+  },
+  {
+   "sid": 22706,
+   "slab_sid": 13007,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-753662",
+   "bulk_symbols": "K4Mg4O6",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 54,
+   "e_dft": -243.1507858,
+   "slab_split": "val_ood",
+   "slab_e_dft": -228.02112343,
+   "de_dft": -15.129662370000005
+  },
+  {
+   "sid": 76299,
+   "slab_sid": 78055,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-774753",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 158,
+   "e_dft": -788.08492591,
+   "slab_split": "val_ood",
+   "slab_e_dft": -773.97049403,
+   "de_dft": -14.114431879999984
+  },
+  {
+   "sid": 10592,
+   "slab_sid": 38645,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-21275",
+   "bulk_symbols": "Ni4Sb8O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 54,
+   "e_dft": -293.39599636,
+   "slab_split": "val_ood",
+   "slab_e_dft": -278.04624212,
+   "de_dft": -15.349754240000038
+  },
+  {
+   "sid": 76414,
+   "slab_sid": 80376,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-4657",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 146,
+   "e_dft": -741.76546147,
+   "slab_split": "val_ood",
+   "slab_e_dft": -726.95661117,
+   "de_dft": -14.808850300000017
+  },
+  {
+   "sid": 76084,
+   "slab_sid": 72587,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-556550",
+   "bulk_symbols": "Li8Ni4O12",
+   "miller_index": [
+    1,
+    0,
+    2
+   ],
+   "natoms": 140,
+   "e_dft": -673.30225445,
+   "slab_split": "val_ood",
+   "slab_e_dft": -653.13804392,
+   "de_dft": -20.16421052999999
+  },
+  {
+   "sid": 33281,
+   "slab_sid": 9620,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1183980",
+   "bulk_symbols": "Ga1Ge1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 62,
+   "e_dft": -367.88877253,
+   "slab_split": "val_ood",
+   "slab_e_dft": -355.1203405,
+   "de_dft": -12.768432029999985
+  },
+  {
+   "sid": 72072,
+   "slab_sid": 77579,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-558312",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 130,
+   "e_dft": -622.53810968,
+   "slab_split": "val_ood",
+   "slab_e_dft": -596.56017878,
+   "de_dft": -25.977930900000047
+  },
+  {
+   "sid": 122,
+   "slab_sid": 3089,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-531523",
+   "bulk_symbols": "Li2Ga10O16",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 88,
+   "e_dft": -509.03900195,
+   "slab_split": "val_ood",
+   "slab_e_dft": -494.03300634,
+   "de_dft": -15.005995610000014
+  },
+  {
+   "sid": 15551,
+   "slab_sid": 79223,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-1235708",
+   "bulk_symbols": "Li1O8",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 69,
+   "e_dft": -342.38170661,
+   "slab_split": "val_ood",
+   "slab_e_dft": -325.90670105,
+   "de_dft": -16.47500556
+  },
+  {
+   "sid": 71305,
+   "slab_sid": 77135,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-558312",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 130,
+   "e_dft": -627.36217466,
+   "slab_split": "val_ood",
+   "slab_e_dft": -604.8530716,
+   "de_dft": -22.50910306000003
+  },
+  {
+   "sid": 12344,
+   "slab_sid": 81311,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-37839",
+   "bulk_symbols": "Li7Ru1O6",
+   "miller_index": [
+    1,
+    -2,
+    -1
+   ],
+   "natoms": 51,
+   "e_dft": -273.79900304,
+   "slab_split": "val_ood",
+   "slab_e_dft": -257.61848572,
+   "de_dft": -16.18051731999998
+  },
+  {
+   "sid": 69789,
+   "slab_sid": 72717,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-558312",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 82,
+   "e_dft": -394.09702401,
+   "slab_split": "val_ood",
+   "slab_e_dft": -366.80764369,
+   "de_dft": -27.289380319999964
+  },
+  {
+   "sid": 17455,
+   "slab_sid": 35007,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mvc-12157",
+   "bulk_symbols": "Ti8Zn2O16",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 94,
+   "e_dft": -746.76601281,
+   "slab_split": "val_ood",
+   "slab_e_dft": -733.51631345,
+   "de_dft": -13.249699360000022
+  },
+  {
+   "sid": 34610,
+   "slab_sid": 19510,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "IrAuO4-rutile",
+   "bulk_symbols": "Ir1Au1O4",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 98,
+   "e_dft": -545.84868541,
+   "slab_split": "val_ood",
+   "slab_e_dft": -528.71553978,
+   "de_dft": -17.133145630000058
+  },
+  {
+   "sid": 30669,
+   "slab_sid": 24094,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-19247",
+   "bulk_symbols": "Sc4V4O16",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 84,
+   "e_dft": -675.53293467,
+   "slab_split": "val_ood",
+   "slab_e_dft": -663.71404346,
+   "de_dft": -11.81889121000006
+  },
+  {
+   "sid": 70551,
+   "slab_sid": 69522,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "mp-698842",
+   "bulk_symbols": "Li19Ni23O42",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 134,
+   "e_dft": -644.65213352,
+   "slab_split": "val_ood",
+   "slab_e_dft": -627.76324233,
+   "de_dft": -16.88889118999998
+  },
+  {
+   "sid": 3427,
+   "slab_sid": 36216,
+   "split": "val_ood",
+   "adsorbate": "CO",
+   "bulk_id": "TiMoO4-rutile",
+   "bulk_symbols": "Ti1Mo1O4",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 90,
+   "e_dft": -716.73778229,
+   "slab_split": "val_ood",
+   "slab_e_dft": -700.81049329,
+   "de_dft": -15.927289000000087
+  },
+  {
+   "sid": 45394,
+   "slab_sid": 79035,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "HgSbO4-rutile",
+   "bulk_symbols": "Hg1Sb1O4",
+   "miller_index": [
+    1,
+    1,
+    3
+   ],
+   "natoms": 137,
+   "e_dft": -641.96451824,
+   "slab_split": "val_ood",
+   "slab_e_dft": -638.77896578,
+   "de_dft": -3.18555245999994
+  },
+  {
+   "sid": 83125,
+   "slab_sid": 83000,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-676666",
+   "bulk_symbols": "Rb8Ce4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 45,
+   "e_dft": -257.857647,
+   "slab_split": "val_ood",
+   "slab_e_dft": -254.17915607,
+   "de_dft": -3.678490929999981
+  },
+  {
+   "sid": 68659,
+   "slab_sid": 76533,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-754042",
+   "bulk_symbols": "Cd4Co8O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 163,
+   "e_dft": -866.62156306,
+   "slab_split": "val_ood",
+   "slab_e_dft": -860.77071113,
+   "de_dft": -5.850851929999976
+  },
+  {
+   "sid": 8431,
+   "slab_sid": 34129,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-37692",
+   "bulk_symbols": "Li6Ru2O8",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 57,
+   "e_dft": -321.26640161,
+   "slab_split": "val_ood",
+   "slab_e_dft": -315.22371677,
+   "de_dft": -6.042684839999993
+  },
+  {
+   "sid": 18811,
+   "slab_sid": 15138,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mvc-8919",
+   "bulk_symbols": "Ti12Zn4O28",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 85,
+   "e_dft": -664.39649267,
+   "slab_split": "val_ood",
+   "slab_e_dft": -660.93488798,
+   "de_dft": -3.4616046900000583
+  },
+  {
+   "sid": 71379,
+   "slab_sid": 72281,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-758652",
+   "bulk_symbols": "Zn6Co6O18",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 99,
+   "e_dft": -508.42121745,
+   "slab_split": "val_ood",
+   "slab_e_dft": -505.50222494,
+   "de_dft": -2.9189925099999527
+  },
+  {
+   "sid": 13965,
+   "slab_sid": 11064,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1105811",
+   "bulk_symbols": "Sc4Mn4O12",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 69,
+   "e_dft": -554.19373001,
+   "slab_split": "val_ood",
+   "slab_e_dft": -549.24240169,
+   "de_dft": -4.951328320000016
+  },
+  {
+   "sid": 28555,
+   "slab_sid": 10316,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1105811",
+   "bulk_symbols": "Sc4Mn4O12",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 79,
+   "e_dft": -633.61417835,
+   "slab_split": "val_ood",
+   "slab_e_dft": -630.93807265,
+   "de_dft": -2.6761056999999937
+  },
+  {
+   "sid": 18420,
+   "slab_sid": 10295,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1183980",
+   "bulk_symbols": "Ga1Ge1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 61,
+   "e_dft": -355.81942751,
+   "slab_split": "val_ood",
+   "slab_e_dft": -355.12269409,
+   "de_dft": -0.6967334200000437
+  },
+  {
+   "sid": 78190,
+   "slab_sid": 74821,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-18449",
+   "bulk_symbols": "K8Zr4O12",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 89,
+   "e_dft": -565.14233841,
+   "slab_split": "val_ood",
+   "slab_e_dft": -561.17315218,
+   "de_dft": -3.969186229999991
+  },
+  {
+   "sid": 73468,
+   "slab_sid": 70391,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1080749",
+   "bulk_symbols": "Cs8Fe8O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 63,
+   "e_dft": -340.48231968,
+   "slab_split": "val_ood",
+   "slab_e_dft": -338.14888241,
+   "de_dft": -2.3334372699999903
+  },
+  {
+   "sid": 1130,
+   "slab_sid": 40057,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1018789",
+   "bulk_symbols": "Li2O4",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 60,
+   "e_dft": -284.67906586,
+   "slab_split": "val_ood",
+   "slab_e_dft": -283.54915939,
+   "de_dft": -1.1299064699999803
+  },
+  {
+   "sid": 70366,
+   "slab_sid": 81156,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1205381",
+   "bulk_symbols": "Cs8Fe2O6",
+   "miller_index": [
+    2,
+    1,
+    1
+   ],
+   "natoms": 97,
+   "e_dft": -401.0235168,
+   "slab_split": "val_ood",
+   "slab_e_dft": -395.83861471,
+   "de_dft": -5.18490208999998
+  },
+  {
+   "sid": 4521,
+   "slab_sid": 40511,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-865631",
+   "bulk_symbols": "Li2Ni2O4",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 41,
+   "e_dft": -178.47231587,
+   "slab_split": "val_ood",
+   "slab_e_dft": -174.96001433,
+   "de_dft": -3.5123015399999815
+  },
+  {
+   "sid": 27618,
+   "slab_sid": 38721,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-755581",
+   "bulk_symbols": "Na3Ce3O6",
+   "miller_index": [
+    1,
+    0,
+    -2
+   ],
+   "natoms": 43,
+   "e_dft": -267.07435983,
+   "slab_split": "val_ood",
+   "slab_e_dft": -262.99724007,
+   "de_dft": -4.077119760000016
+  },
+  {
+   "sid": 75743,
+   "slab_sid": 77135,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-558312",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 129,
+   "e_dft": -612.31660985,
+   "slab_split": "val_ood",
+   "slab_e_dft": -604.8530716,
+   "de_dft": -7.463538249999942
+  },
+  {
+   "sid": 18191,
+   "slab_sid": 80636,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-21735",
+   "bulk_symbols": "Li4Fe20O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 101,
+   "e_dft": -635.66626726,
+   "slab_split": "val_ood",
+   "slab_e_dft": -635.97882935,
+   "de_dft": 0.31256208999991486
+  },
+  {
+   "sid": 84172,
+   "slab_sid": 85181,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1102674",
+   "bulk_symbols": "Hg8Sb2O12",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 49,
+   "e_dft": -162.22710497,
+   "slab_split": "val_ood",
+   "slab_e_dft": -158.28099554,
+   "de_dft": -3.946109430000007
+  },
+  {
+   "sid": 26433,
+   "slab_sid": 5330,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1210966",
+   "bulk_symbols": "Lu4Mo8O30",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 81,
+   "e_dft": -597.9052285,
+   "slab_split": "val_ood",
+   "slab_e_dft": -593.9070745,
+   "de_dft": -3.9981539999999995
+  },
+  {
+   "sid": 4911,
+   "slab_sid": 7787,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-19247",
+   "bulk_symbols": "Sc4V4O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 95,
+   "e_dft": -763.47202754,
+   "slab_split": "val_ood",
+   "slab_e_dft": -759.39592654,
+   "de_dft": -4.076100999999994
+  },
+  {
+   "sid": 84426,
+   "slab_sid": 85977,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "InRuO4-rutile",
+   "bulk_symbols": "In1Ru1O4",
+   "miller_index": [
+    2,
+    0,
+    1
+   ],
+   "natoms": 34,
+   "e_dft": -207.27142837,
+   "slab_split": "val_ood",
+   "slab_e_dft": -202.61285329,
+   "de_dft": -4.658575079999991
+  },
+  {
+   "sid": 68658,
+   "slab_sid": 73312,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-774753",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 153,
+   "e_dft": -741.38864621,
+   "slab_split": "val_ood",
+   "slab_e_dft": -737.02792181,
+   "de_dft": -4.360724400000095
+  },
+  {
+   "sid": 69223,
+   "slab_sid": 80091,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1291590",
+   "bulk_symbols": "Li2Mn6O8",
+   "miller_index": [
+    2,
+    -2,
+    1
+   ],
+   "natoms": 149,
+   "e_dft": -1050.98010952,
+   "slab_split": "val_ood",
+   "slab_e_dft": -1049.83751392,
+   "de_dft": -1.1425956000000497
+  },
+  {
+   "sid": 24383,
+   "slab_sid": 27210,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-553961",
+   "bulk_symbols": "Sc2Nb2O8",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 93,
+   "e_dft": -819.12363059,
+   "slab_split": "val_ood",
+   "slab_e_dft": -814.86293323,
+   "de_dft": -4.260697359999995
+  },
+  {
+   "sid": 15802,
+   "slab_sid": 18121,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-755894",
+   "bulk_symbols": "Li8O4",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 95,
+   "e_dft": -427.08059777,
+   "slab_split": "val_ood",
+   "slab_e_dft": -422.38864092,
+   "de_dft": -4.691956849999997
+  },
+  {
+   "sid": 29216,
+   "slab_sid": 6021,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-2895",
+   "bulk_symbols": "Mg8Si4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 83,
+   "e_dft": -543.77475843,
+   "slab_split": "val_ood",
+   "slab_e_dft": -539.27548371,
+   "de_dft": -4.499274720000017
+  },
+  {
+   "sid": 33589,
+   "slab_sid": 32230,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-505271",
+   "bulk_symbols": "Ni2Sb4O12",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 71,
+   "e_dft": -401.72572673,
+   "slab_split": "val_ood",
+   "slab_e_dft": -398.39712929,
+   "de_dft": -3.32859744000001
+  },
+  {
+   "sid": 78271,
+   "slab_sid": 71289,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-774753",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 133,
+   "e_dft": -660.47736483,
+   "slab_split": "val_ood",
+   "slab_e_dft": -659.32644378,
+   "de_dft": -1.150921050000079
+  },
+  {
+   "sid": 39794,
+   "slab_sid": 80729,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-841",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 119,
+   "e_dft": -558.71561774,
+   "slab_split": "val_ood",
+   "slab_e_dft": -555.92831646,
+   "de_dft": -2.7873012799999515
+  },
+  {
+   "sid": 78072,
+   "slab_sid": 77406,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-18449",
+   "bulk_symbols": "K8Zr4O12",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 75,
+   "e_dft": -484.05686343,
+   "slab_split": "val_ood",
+   "slab_e_dft": -479.50478271,
+   "de_dft": -4.552080720000049
+  },
+  {
+   "sid": 73477,
+   "slab_sid": 78105,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-4657",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 153,
+   "e_dft": -745.93033315,
+   "slab_split": "val_ood",
+   "slab_e_dft": -741.77763901,
+   "de_dft": -4.152694139999994
+  },
+  {
+   "sid": 22859,
+   "slab_sid": 8202,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-753662",
+   "bulk_symbols": "K4Mg4O6",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 53,
+   "e_dft": -231.81349845,
+   "slab_split": "val_ood",
+   "slab_e_dft": -228.02927117,
+   "de_dft": -3.7842272800000103
+  },
+  {
+   "sid": 74479,
+   "slab_sid": 70949,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1216722",
+   "bulk_symbols": "Ti2Mo2O8",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 97,
+   "e_dft": -765.77708886,
+   "slab_split": "val_ood",
+   "slab_e_dft": -762.31344897,
+   "de_dft": -3.4636398900000813
+  },
+  {
+   "sid": 72153,
+   "slab_sid": 73464,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1209108",
+   "bulk_symbols": "Sc8V8O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 129,
+   "e_dft": -1025.80280386,
+   "slab_split": "val_ood",
+   "slab_e_dft": -1021.04550465,
+   "de_dft": -4.757299210000042
+  },
+  {
+   "sid": 38258,
+   "slab_sid": 22366,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-850194",
+   "bulk_symbols": "Ti6Ni6O18",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 97,
+   "e_dft": -686.65927776,
+   "slab_split": "val_ood",
+   "slab_e_dft": -682.63979221,
+   "de_dft": -4.019485550000013
+  },
+  {
+   "sid": 16037,
+   "slab_sid": 7953,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1183393",
+   "bulk_symbols": "Ba1Tl1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 61,
+   "e_dft": -305.31814069,
+   "slab_split": "val_ood",
+   "slab_e_dft": -306.55471815,
+   "de_dft": 1.2365774599999781
+  },
+  {
+   "sid": 42363,
+   "slab_sid": 42718,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1184950",
+   "bulk_symbols": "K1Zr1O3",
+   "miller_index": [
+    3,
+    2,
+    0
+   ],
+   "natoms": 85,
+   "e_dft": -628.60454649,
+   "slab_split": "val_ood",
+   "slab_e_dft": -623.69819389,
+   "de_dft": -4.906352599999991
+  },
+  {
+   "sid": 31114,
+   "slab_sid": 11118,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1186920",
+   "bulk_symbols": "Sb1Au1O3",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 87,
+   "e_dft": -438.86109125,
+   "slab_split": "val_ood",
+   "slab_e_dft": -432.43690889,
+   "de_dft": -6.424182360000032
+  },
+  {
+   "sid": 76421,
+   "slab_sid": 81158,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-558312",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 73,
+   "e_dft": -340.29526518,
+   "slab_split": "val_ood",
+   "slab_e_dft": -338.01315357,
+   "de_dft": -2.2821116100000154
+  },
+  {
+   "sid": 10306,
+   "slab_sid": 28383,
+   "split": "val_ood",
+   "adsorbate": "H",
+   "bulk_id": "mp-1211624",
+   "bulk_symbols": "K8Zr2O8",
+   "miller_index": [
+    1,
+    0,
+    2
+   ],
+   "natoms": 107,
+   "e_dft": -587.89851709,
+   "slab_split": "val_ood",
+   "slab_e_dft": -583.53448604,
+   "de_dft": -4.364031049999994
+  },
+  {
+   "sid": 11242,
+   "slab_sid": 38763,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "IrWO4-rutile",
+   "bulk_symbols": "Ir1W1O4",
+   "miller_index": [
+    2,
+    1,
+    1
+   ],
+   "natoms": 65,
+   "e_dft": -447.82349718,
+   "slab_split": "val_ood",
+   "slab_e_dft": -431.96587404,
+   "de_dft": -15.857623139999987
+  },
+  {
+   "sid": 8155,
+   "slab_sid": 9046,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-753662",
+   "bulk_symbols": "K4Mg4O6",
+   "miller_index": [
+    1,
+    0,
+    -2
+   ],
+   "natoms": 109,
+   "e_dft": -489.21769849,
+   "slab_split": "val_ood",
+   "slab_e_dft": -474.40654928,
+   "de_dft": -14.811149209999996
+  },
+  {
+   "sid": 43781,
+   "slab_sid": 45787,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1018789",
+   "bulk_symbols": "Li2O4",
+   "miller_index": [
+    2,
+    2,
+    1
+   ],
+   "natoms": 113,
+   "e_dft": -545.90945448,
+   "slab_split": "val_ood",
+   "slab_e_dft": -530.34584358,
+   "de_dft": -15.563610900000072
+  },
+  {
+   "sid": 68744,
+   "slab_sid": 70362,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-675030",
+   "bulk_symbols": "Ti8Ni8O24",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 109,
+   "e_dft": -772.33856168,
+   "slab_split": "val_ood",
+   "slab_e_dft": -756.62105702,
+   "de_dft": -15.717504660000031
+  },
+  {
+   "sid": 12354,
+   "slab_sid": 8630,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "SnPdO4-rutile",
+   "bulk_symbols": "Sn1Pd1O4",
+   "miller_index": [
+    2,
+    1,
+    1
+   ],
+   "natoms": 87,
+   "e_dft": -486.35775852,
+   "slab_split": "val_ood",
+   "slab_e_dft": -471.13585792,
+   "de_dft": -15.221900600000026
+  },
+  {
+   "sid": 22338,
+   "slab_sid": 16084,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-768291",
+   "bulk_symbols": "Hg2Sb4O12",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 99,
+   "e_dft": -512.9203199,
+   "slab_split": "val_ood",
+   "slab_e_dft": -498.50393485,
+   "de_dft": -14.416385049999974
+  },
+  {
+   "sid": 19749,
+   "slab_sid": 5573,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-2895",
+   "bulk_symbols": "Mg8Si4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 107,
+   "e_dft": -692.18261605,
+   "slab_split": "val_ood",
+   "slab_e_dft": -675.21968637,
+   "de_dft": -16.962929680000002
+  },
+  {
+   "sid": 72047,
+   "slab_sid": 73958,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-3470",
+   "bulk_symbols": "Mg8Si8O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 109,
+   "e_dft": -747.98867164,
+   "slab_split": "val_ood",
+   "slab_e_dft": -732.68827001,
+   "de_dft": -15.30040163000001
+  },
+  {
+   "sid": 10961,
+   "slab_sid": 36010,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-21735",
+   "bulk_symbols": "Li4Fe20O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 103,
+   "e_dft": -650.593111,
+   "slab_split": "val_ood",
+   "slab_e_dft": -635.34413725,
+   "de_dft": -15.248973750000005
+  },
+  {
+   "sid": 7320,
+   "slab_sid": 14873,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-8453",
+   "bulk_symbols": "Rb2Na2O2",
+   "miller_index": [
+    2,
+    2,
+    3
+   ],
+   "natoms": 123,
+   "e_dft": -422.30549355,
+   "slab_split": "val_ood",
+   "slab_e_dft": -405.12377239,
+   "de_dft": -17.181721159999995
+  },
+  {
+   "sid": 35066,
+   "slab_sid": 15602,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1018789",
+   "bulk_symbols": "Li2O4",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 87,
+   "e_dft": -417.06496637,
+   "slab_split": "val_ood",
+   "slab_e_dft": -400.03521074,
+   "de_dft": -17.029755629999954
+  },
+  {
+   "sid": 30016,
+   "slab_sid": 5892,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1235708",
+   "bulk_symbols": "Li1O8",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 61,
+   "e_dft": -297.12753598,
+   "slab_split": "val_ood",
+   "slab_e_dft": -282.17245226,
+   "de_dft": -14.955083720000005
+  },
+  {
+   "sid": 44561,
+   "slab_sid": 45693,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-863076",
+   "bulk_symbols": "Nb2Bi2O8",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 45,
+   "e_dft": -331.2305727,
+   "slab_split": "val_ood",
+   "slab_e_dft": -316.64296939,
+   "de_dft": -14.587603309999963
+  },
+  {
+   "sid": 5501,
+   "slab_sid": 30719,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1105811",
+   "bulk_symbols": "Sc4Mn4O12",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 119,
+   "e_dft": -958.96663203,
+   "slab_split": "val_ood",
+   "slab_e_dft": -944.29143155,
+   "de_dft": -14.675200480000058
+  },
+  {
+   "sid": 529,
+   "slab_sid": 7544,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1184950",
+   "bulk_symbols": "K1Zr1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 63,
+   "e_dft": -449.77918457,
+   "slab_split": "val_ood",
+   "slab_e_dft": -435.00632023,
+   "de_dft": -14.772864340000012
+  },
+  {
+   "sid": 19328,
+   "slab_sid": 14959,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-29104",
+   "bulk_symbols": "Ti12Zn8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 103,
+   "e_dft": -757.84265423,
+   "slab_split": "val_ood",
+   "slab_e_dft": -744.14344307,
+   "de_dft": -13.699211160000004
+  },
+  {
+   "sid": 33596,
+   "slab_sid": 37785,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "FeRhO4-rutile",
+   "bulk_symbols": "Fe1Rh1O4",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 99,
+   "e_dft": -612.99107907,
+   "slab_split": "val_ood",
+   "slab_e_dft": -598.31535807,
+   "de_dft": -14.675720999999953
+  },
+  {
+   "sid": 7748,
+   "slab_sid": 40494,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-756683",
+   "bulk_symbols": "Hf4Bi4O16",
+   "miller_index": [
+    0,
+    1,
+    -1
+   ],
+   "natoms": 95,
+   "e_dft": -737.04262983,
+   "slab_split": "val_ood",
+   "slab_e_dft": -721.88614691,
+   "de_dft": -15.15648292000003
+  },
+  {
+   "sid": 17042,
+   "slab_sid": 20628,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-975284",
+   "bulk_symbols": "Rb1Ir1O3",
+   "miller_index": [
+    3,
+    2,
+    0
+   ],
+   "natoms": 87,
+   "e_dft": -485.55171096,
+   "slab_split": "val_ood",
+   "slab_e_dft": -471.08641784,
+   "de_dft": -14.465293119999956
+  },
+  {
+   "sid": 8508,
+   "slab_sid": 22362,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-27377",
+   "bulk_symbols": "K4Zr5O12",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 83,
+   "e_dft": -631.58331587,
+   "slab_split": "val_ood",
+   "slab_e_dft": -616.63592362,
+   "de_dft": -14.947392250000007
+  },
+  {
+   "sid": 69511,
+   "slab_sid": 74539,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-28254",
+   "bulk_symbols": "Li2Ru2O4",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 87,
+   "e_dft": -546.12761441,
+   "slab_split": "val_ood",
+   "slab_e_dft": -527.61237714,
+   "de_dft": -18.515237269999943
+  },
+  {
+   "sid": 38161,
+   "slab_sid": 34765,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1960",
+   "bulk_symbols": "Li8O4",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 91,
+   "e_dft": -383.10967196,
+   "slab_split": "val_ood",
+   "slab_e_dft": -362.82972293,
+   "de_dft": -20.27994903000001
+  },
+  {
+   "sid": 78741,
+   "slab_sid": 68574,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1209108",
+   "bulk_symbols": "Sc8V8O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 131,
+   "e_dft": -1036.30645655,
+   "slab_split": "val_ood",
+   "slab_e_dft": -1021.04550465,
+   "de_dft": -15.260951899999895
+  },
+  {
+   "sid": 68657,
+   "slab_sid": 69097,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-603930",
+   "bulk_symbols": "Mg8Si8O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 43,
+   "e_dft": -286.62355166,
+   "slab_split": "val_ood",
+   "slab_e_dft": -266.83402901,
+   "de_dft": -19.78952264999998
+  },
+  {
+   "sid": 23933,
+   "slab_sid": 16679,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-754065",
+   "bulk_symbols": "Hg1Sb2O6",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 65,
+   "e_dft": -334.95230876,
+   "slab_split": "val_ood",
+   "slab_e_dft": -320.26824251,
+   "de_dft": -14.68406625
+  },
+  {
+   "sid": 76340,
+   "slab_sid": 81060,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-774753",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 151,
+   "e_dft": -744.47044602,
+   "slab_split": "val_ood",
+   "slab_e_dft": -729.54838473,
+   "de_dft": -14.922061290000102
+  },
+  {
+   "sid": 8895,
+   "slab_sid": 9843,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-4630",
+   "bulk_symbols": "Li8Ru4O12",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 91,
+   "e_dft": -536.55947004,
+   "slab_split": "val_ood",
+   "slab_e_dft": -521.1258226,
+   "de_dft": -15.433647439999959
+  },
+  {
+   "sid": 78460,
+   "slab_sid": 76948,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-558082",
+   "bulk_symbols": "Li20Ga4O8",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 103,
+   "e_dft": -416.39740448,
+   "slab_split": "val_ood",
+   "slab_e_dft": -400.15362775,
+   "de_dft": -16.24377672999998
+  },
+  {
+   "sid": 318,
+   "slab_sid": 2593,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-1173397",
+   "bulk_symbols": "Sc6Nb2O14",
+   "miller_index": [
+    0,
+    1,
+    2
+   ],
+   "natoms": 87,
+   "e_dft": -754.08049504,
+   "slab_split": "val_ood",
+   "slab_e_dft": -741.36444737,
+   "de_dft": -12.716047669999966
+  },
+  {
+   "sid": 2160,
+   "slab_sid": 8202,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-753662",
+   "bulk_symbols": "K4Mg4O6",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 55,
+   "e_dft": -242.77697869,
+   "slab_split": "val_ood",
+   "slab_e_dft": -228.02927117,
+   "de_dft": -14.747707520000006
+  },
+  {
+   "sid": 78275,
+   "slab_sid": 71889,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-849528",
+   "bulk_symbols": "Li24Fe8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 131,
+   "e_dft": -702.25862848,
+   "slab_split": "val_ood",
+   "slab_e_dft": -687.65536504,
+   "de_dft": -14.603263439999978
+  },
+  {
+   "sid": 12579,
+   "slab_sid": 37145,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-37839",
+   "bulk_symbols": "Li7Ru1O6",
+   "miller_index": [
+    0,
+    2,
+    -1
+   ],
+   "natoms": 78,
+   "e_dft": -416.11725655,
+   "slab_split": "val_ood",
+   "slab_e_dft": -399.66953486,
+   "de_dft": -16.44772168999998
+  },
+  {
+   "sid": 17139,
+   "slab_sid": 26055,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mvc-7384",
+   "bulk_symbols": "Ca2Cr4O14",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 39,
+   "e_dft": -259.16150304,
+   "slab_split": "val_ood",
+   "slab_e_dft": -244.35202122,
+   "de_dft": -14.809481820000002
+  },
+  {
+   "sid": 40024,
+   "slab_sid": 33118,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-29104",
+   "bulk_symbols": "Ti12Zn8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 105,
+   "e_dft": -777.65370685,
+   "slab_split": "val_ood",
+   "slab_e_dft": -762.80062688,
+   "de_dft": -14.853079970000067
+  },
+  {
+   "sid": 22494,
+   "slab_sid": 38815,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-531523",
+   "bulk_symbols": "Li2Ga10O16",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 103,
+   "e_dft": -589.8826285,
+   "slab_split": "val_ood",
+   "slab_e_dft": -573.43755614,
+   "de_dft": -16.44507236000004
+  },
+  {
+   "sid": 27668,
+   "slab_sid": 28849,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-25386",
+   "bulk_symbols": "Li8Fe16O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 115,
+   "e_dft": -692.6288269,
+   "slab_split": "val_ood",
+   "slab_e_dft": -680.16545219,
+   "de_dft": -12.46337471000004
+  },
+  {
+   "sid": 40480,
+   "slab_sid": 29836,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-975284",
+   "bulk_symbols": "Rb1Ir1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 63,
+   "e_dft": -356.82935928,
+   "slab_split": "val_ood",
+   "slab_e_dft": -342.21789535,
+   "de_dft": -14.611463930000014
+  },
+  {
+   "sid": 71660,
+   "slab_sid": 75480,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-18924",
+   "bulk_symbols": "Sr6Fe4O12",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 159,
+   "e_dft": -997.53515034,
+   "slab_split": "val_ood",
+   "slab_e_dft": -983.68442384,
+   "de_dft": -13.85072649999995
+  },
+  {
+   "sid": 81458,
+   "slab_sid": 82021,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-8453",
+   "bulk_symbols": "Rb2Na2O2",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 43,
+   "e_dft": -139.49554688,
+   "slab_split": "val_ood",
+   "slab_e_dft": -124.6358572,
+   "de_dft": -14.859689680000002
+  },
+  {
+   "sid": 36762,
+   "slab_sid": 2294,
+   "split": "val_ood",
+   "adsorbate": "H2O",
+   "bulk_id": "mp-774155",
+   "bulk_symbols": "Li4Fe2O6",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 99,
+   "e_dft": -548.07512118,
+   "slab_split": "val_ood",
+   "slab_e_dft": -531.70956755,
+   "de_dft": -16.365553630000022
+  },
+  {
+   "sid": 43612,
+   "slab_sid": 43877,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-553961",
+   "bulk_symbols": "Sc2Nb2O8",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 57,
+   "e_dft": -461.84996189,
+   "slab_split": "val_ood",
+   "slab_e_dft": -447.56378676,
+   "de_dft": -14.286175129999947
+  },
+  {
+   "sid": 43186,
+   "slab_sid": 45247,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "NiSbO4-rutile",
+   "bulk_symbols": "Ni1Sb1O4",
+   "miller_index": [
+    2,
+    -1,
+    1
+   ],
+   "natoms": 63,
+   "e_dft": -330.31870458,
+   "slab_split": "val_ood",
+   "slab_e_dft": -323.656152,
+   "de_dft": -6.662552579999954
+  },
+  {
+   "sid": 37124,
+   "slab_sid": 35463,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1210249",
+   "bulk_symbols": "Na20Ce4O24",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 87,
+   "e_dft": -445.37630935,
+   "slab_split": "val_ood",
+   "slab_e_dft": -440.41162159,
+   "de_dft": -4.964687760000004
+  },
+  {
+   "sid": 73576,
+   "slab_sid": 81156,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1205381",
+   "bulk_symbols": "Cs8Fe2O6",
+   "miller_index": [
+    2,
+    1,
+    1
+   ],
+   "natoms": 97,
+   "e_dft": -402.08391723,
+   "slab_split": "val_ood",
+   "slab_e_dft": -395.83861471,
+   "de_dft": -6.245302519999996
+  },
+  {
+   "sid": 23682,
+   "slab_sid": 80496,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-865631",
+   "bulk_symbols": "Li2Ni2O4",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 93,
+   "e_dft": -434.38068627,
+   "slab_split": "val_ood",
+   "slab_e_dft": -430.1555667,
+   "de_dft": -4.225119570000004
+  },
+  {
+   "sid": 26032,
+   "slab_sid": 28650,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "SnPdO4-rutile",
+   "bulk_symbols": "Sn1Pd1O4",
+   "miller_index": [
+    2,
+    0,
+    1
+   ],
+   "natoms": 71,
+   "e_dft": -392.14593459,
+   "slab_split": "val_ood",
+   "slab_e_dft": -386.08058658,
+   "de_dft": -6.0653480100000365
+  },
+  {
+   "sid": 38287,
+   "slab_sid": 18300,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "TiMoO4-rutile",
+   "bulk_symbols": "Ti1Mo1O4",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 95,
+   "e_dft": -760.77330552,
+   "slab_split": "val_ood",
+   "slab_e_dft": -753.14206138,
+   "de_dft": -7.631244140000035
+  },
+  {
+   "sid": 30267,
+   "slab_sid": 79538,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-540586",
+   "bulk_symbols": "Tl8Sn4O12",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 95,
+   "e_dft": -465.203679,
+   "slab_split": "val_ood",
+   "slab_e_dft": -460.73193392,
+   "de_dft": -4.471745080000005
+  },
+  {
+   "sid": 382,
+   "slab_sid": 49,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-768578",
+   "bulk_symbols": "Cd8Co8O24",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 119,
+   "e_dft": -578.09788432,
+   "slab_split": "val_ood",
+   "slab_e_dft": -575.8130286,
+   "de_dft": -2.284855719999996
+  },
+  {
+   "sid": 16863,
+   "slab_sid": 34791,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-19019",
+   "bulk_symbols": "Ni2Mo2O8",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 85,
+   "e_dft": -542.37858165,
+   "slab_split": "val_ood",
+   "slab_e_dft": -538.49237008,
+   "de_dft": -3.8862115700000004
+  },
+  {
+   "sid": 19875,
+   "slab_sid": 39068,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "TlSnO4-rutile",
+   "bulk_symbols": "Tl1Sn1O4",
+   "miller_index": [
+    3,
+    0,
+    1
+   ],
+   "natoms": 107,
+   "e_dft": -548.29739277,
+   "slab_split": "val_ood",
+   "slab_e_dft": -541.37328887,
+   "de_dft": -6.924103899999977
+  },
+  {
+   "sid": 29629,
+   "slab_sid": 13848,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1209899",
+   "bulk_symbols": "Ni4Mo6O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 47,
+   "e_dft": -282.41780351,
+   "slab_split": "val_ood",
+   "slab_e_dft": -274.62406592,
+   "de_dft": -7.793737589999978
+  },
+  {
+   "sid": 22112,
+   "slab_sid": 80120,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-865631",
+   "bulk_symbols": "Li2Ni2O4",
+   "miller_index": [
+    1,
+    2,
+    -1
+   ],
+   "natoms": 61,
+   "e_dft": -281.52387991,
+   "slab_split": "val_ood",
+   "slab_e_dft": -275.96257603,
+   "de_dft": -5.561303880000025
+  },
+  {
+   "sid": 45176,
+   "slab_sid": 41102,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-8453",
+   "bulk_symbols": "Rb2Na2O2",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 21,
+   "e_dft": -56.78337517,
+   "slab_split": "val_ood",
+   "slab_e_dft": -48.19918634,
+   "de_dft": -8.584188830000002
+  },
+  {
+   "sid": 41187,
+   "slab_sid": 44693,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-755480",
+   "bulk_symbols": "K2Rb2O2",
+   "miller_index": [
+    1,
+    0,
+    3
+   ],
+   "natoms": 65,
+   "e_dft": -203.91685212,
+   "slab_split": "val_ood",
+   "slab_e_dft": -196.29076386,
+   "de_dft": -7.626088259999989
+  },
+  {
+   "sid": 24495,
+   "slab_sid": 80729,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-841",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 119,
+   "e_dft": -561.9399645,
+   "slab_split": "val_ood",
+   "slab_e_dft": -555.92831646,
+   "de_dft": -6.011648039999955
+  },
+  {
+   "sid": 35036,
+   "slab_sid": 22378,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-28146",
+   "bulk_symbols": "Li4Ga20O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 101,
+   "e_dft": -581.66925535,
+   "slab_split": "val_ood",
+   "slab_e_dft": -576.07936209,
+   "de_dft": -5.58989325999994
+  },
+  {
+   "sid": 5213,
+   "slab_sid": 689,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-505271",
+   "bulk_symbols": "Ni2Sb4O12",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 69,
+   "e_dft": -392.21742232,
+   "slab_split": "val_ood",
+   "slab_e_dft": -387.71826679,
+   "de_dft": -4.499155530000053
+  },
+  {
+   "sid": 44798,
+   "slab_sid": 45693,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-863076",
+   "bulk_symbols": "Nb2Bi2O8",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 43,
+   "e_dft": -319.83298917,
+   "slab_split": "val_ood",
+   "slab_e_dft": -316.64296939,
+   "de_dft": -3.19001978
+  },
+  {
+   "sid": 39565,
+   "slab_sid": 7832,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1180053",
+   "bulk_symbols": "Ni1Mo4O15",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 75,
+   "e_dft": -497.57656087,
+   "slab_split": "val_ood",
+   "slab_e_dft": -499.00579794,
+   "de_dft": 1.4292370699999992
+  },
+  {
+   "sid": 32897,
+   "slab_sid": 4773,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1183414",
+   "bulk_symbols": "Be1Au1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 61,
+   "e_dft": -312.06623912,
+   "slab_split": "val_ood",
+   "slab_e_dft": -309.06391788,
+   "de_dft": -3.002321239999958
+  },
+  {
+   "sid": 2687,
+   "slab_sid": 14873,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-8453",
+   "bulk_symbols": "Rb2Na2O2",
+   "miller_index": [
+    2,
+    2,
+    3
+   ],
+   "natoms": 121,
+   "e_dft": -411.32155548,
+   "slab_split": "val_ood",
+   "slab_e_dft": -405.12377239,
+   "de_dft": -6.197783089999973
+  },
+  {
+   "sid": 42464,
+   "slab_sid": 43268,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "TiMoO4-rutile",
+   "bulk_symbols": "Ti1Mo1O4",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 79,
+   "e_dft": -611.25840028,
+   "slab_split": "val_ood",
+   "slab_e_dft": -602.4595893,
+   "de_dft": -8.798810980000098
+  },
+  {
+   "sid": 69523,
+   "slab_sid": 70472,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-774753",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 157,
+   "e_dft": -783.33705195,
+   "slab_split": "val_ood",
+   "slab_e_dft": -773.91484333,
+   "de_dft": -9.422208619999992
+  },
+  {
+   "sid": 8116,
+   "slab_sid": 28916,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1235708",
+   "bulk_symbols": "Li1O8",
+   "miller_index": [
+    1,
+    2,
+    2
+   ],
+   "natoms": 75,
+   "e_dft": -362.78970652,
+   "slab_split": "val_ood",
+   "slab_e_dft": -358.37657589,
+   "de_dft": -4.413130629999955
+  },
+  {
+   "sid": 7133,
+   "slab_sid": 12648,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1003549",
+   "bulk_symbols": "Li1Mn16O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 78,
+   "e_dft": -524.72149097,
+   "slab_split": "val_ood",
+   "slab_e_dft": -521.09042342,
+   "de_dft": -3.6310675500000116
+  },
+  {
+   "sid": 70893,
+   "slab_sid": 73607,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-540582",
+   "bulk_symbols": "Ca4Cr8O16",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 157,
+   "e_dft": -1154.76935884,
+   "slab_split": "val_ood",
+   "slab_e_dft": -1148.34138323,
+   "de_dft": -6.427975609999976
+  },
+  {
+   "sid": 19719,
+   "slab_sid": 18791,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-12171",
+   "bulk_symbols": "K12Mg2O8",
+   "miller_index": [
+    1,
+    0,
+    2
+   ],
+   "natoms": 48,
+   "e_dft": -174.95177414,
+   "slab_split": "val_ood",
+   "slab_e_dft": -167.7714401,
+   "de_dft": -7.180334039999991
+  },
+  {
+   "sid": 43763,
+   "slab_sid": 45362,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-975284",
+   "bulk_symbols": "Rb1Ir1O3",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 45,
+   "e_dft": -259.70715116,
+   "slab_split": "val_ood",
+   "slab_e_dft": -249.0887912,
+   "de_dft": -10.61835996000002
+  },
+  {
+   "sid": 25610,
+   "slab_sid": 3199,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-2895",
+   "bulk_symbols": "Mg8Si4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 77,
+   "e_dft": -493.26096508,
+   "slab_split": "val_ood",
+   "slab_e_dft": -483.14665903,
+   "de_dft": -10.114306049999982
+  },
+  {
+   "sid": 29714,
+   "slab_sid": 8617,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-755581",
+   "bulk_symbols": "Na3Ce3O6",
+   "miller_index": [
+    1,
+    0,
+    -2
+   ],
+   "natoms": 45,
+   "e_dft": -291.43692004,
+   "slab_split": "val_ood",
+   "slab_e_dft": -281.75032605,
+   "de_dft": -9.686593990000006
+  },
+  {
+   "sid": 6726,
+   "slab_sid": 13007,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-753662",
+   "bulk_symbols": "K4Mg4O6",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 53,
+   "e_dft": -236.88669263,
+   "slab_split": "val_ood",
+   "slab_e_dft": -228.02112343,
+   "de_dft": -8.86556920000001
+  },
+  {
+   "sid": 78216,
+   "slab_sid": 72472,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-4657",
+   "bulk_symbols": "Li40Ga8O32",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 161,
+   "e_dft": -820.72937029,
+   "slab_split": "val_ood",
+   "slab_e_dft": -816.57631633,
+   "de_dft": -4.153053959999966
+  },
+  {
+   "sid": 5831,
+   "slab_sid": 15138,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mvc-8919",
+   "bulk_symbols": "Ti12Zn4O28",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 85,
+   "e_dft": -669.87575382,
+   "slab_split": "val_ood",
+   "slab_e_dft": -660.93488798,
+   "de_dft": -8.940865840000015
+  },
+  {
+   "sid": 27405,
+   "slab_sid": 40439,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-21735",
+   "bulk_symbols": "Li4Fe20O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 101,
+   "e_dft": -639.35966227,
+   "slab_split": "val_ood",
+   "slab_e_dft": -634.58789465,
+   "de_dft": -4.771767619999991
+  },
+  {
+   "sid": 13517,
+   "slab_sid": 26055,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mvc-7384",
+   "bulk_symbols": "Ca2Cr4O14",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 37,
+   "e_dft": -250.59750753,
+   "slab_split": "val_ood",
+   "slab_e_dft": -244.35202122,
+   "de_dft": -6.24548630999999
+  },
+  {
+   "sid": 3248,
+   "slab_sid": 4593,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-975284",
+   "bulk_symbols": "Rb1Ir1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 61,
+   "e_dft": -348.17681849,
+   "slab_split": "val_ood",
+   "slab_e_dft": -342.21858713,
+   "de_dft": -5.958231360000013
+  },
+  {
+   "sid": 69261,
+   "slab_sid": 70391,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-1080749",
+   "bulk_symbols": "Cs8Fe8O16",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 63,
+   "e_dft": -341.87045794,
+   "slab_split": "val_ood",
+   "slab_e_dft": -338.14888241,
+   "de_dft": -3.7215755299999955
+  },
+  {
+   "sid": 9358,
+   "slab_sid": 7714,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-25386",
+   "bulk_symbols": "Li8Fe16O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 113,
+   "e_dft": -683.15253444,
+   "slab_split": "val_ood",
+   "slab_e_dft": -679.4078447,
+   "de_dft": -3.744689739999899
+  },
+  {
+   "sid": 29380,
+   "slab_sid": 16903,
+   "split": "val_ood",
+   "adsorbate": "O",
+   "bulk_id": "mp-555100",
+   "bulk_symbols": "Nb4Bi4O16",
+   "miller_index": [
+    0,
+    1,
+    -1
+   ],
+   "natoms": 73,
+   "e_dft": -548.28593189,
+   "slab_split": "val_ood",
+   "slab_e_dft": -543.67262149,
+   "de_dft": -4.613310400000046
+  },
+  {
+   "sid": 9513,
+   "slab_sid": 5319,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1097867",
+   "bulk_symbols": "Li6Mn12O24",
+   "miller_index": [
+    1,
+    0,
+    -1
+   ],
+   "natoms": 72,
+   "e_dft": -464.2515226,
+   "slab_split": "val_ood",
+   "slab_e_dft": -457.27461452,
+   "de_dft": -6.976908079999987
+  },
+  {
+   "sid": 22786,
+   "slab_sid": 9,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-29455",
+   "bulk_symbols": "Ga8Ge2O16",
+   "miller_index": [
+    1,
+    1,
+    -2
+   ],
+   "natoms": 52,
+   "e_dft": -303.07385148,
+   "slab_split": "val_ood",
+   "slab_e_dft": -291.48863423,
+   "de_dft": -11.585217249999971
+  },
+  {
+   "sid": 28625,
+   "slab_sid": 19459,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1018789",
+   "bulk_symbols": "Li2O4",
+   "miller_index": [
+    2,
+    0,
+    1
+   ],
+   "natoms": 48,
+   "e_dft": -229.55728556,
+   "slab_split": "val_ood",
+   "slab_e_dft": -219.24865925,
+   "de_dft": -10.308626309999994
+  },
+  {
+   "sid": 71021,
+   "slab_sid": 76948,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-558082",
+   "bulk_symbols": "Li20Ga4O8",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 102,
+   "e_dft": -410.66279886,
+   "slab_split": "val_ood",
+   "slab_e_dft": -400.15362775,
+   "de_dft": -10.509171110000011
+  },
+  {
+   "sid": 24688,
+   "slab_sid": 33739,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-770866",
+   "bulk_symbols": "Li4Mn20O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 102,
+   "e_dft": -729.49007331,
+   "slab_split": "val_ood",
+   "slab_e_dft": -719.22082425,
+   "de_dft": -10.269249059999993
+  },
+  {
+   "sid": 83100,
+   "slab_sid": 82733,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "IrWO4-rutile",
+   "bulk_symbols": "Ir1W1O4",
+   "miller_index": [
+    2,
+    1,
+    2
+   ],
+   "natoms": 49,
+   "e_dft": -341.73589481,
+   "slab_split": "val_ood",
+   "slab_e_dft": -329.27829002,
+   "de_dft": -12.457604790000005
+  },
+  {
+   "sid": 29203,
+   "slab_sid": 5329,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-530177",
+   "bulk_symbols": "Li10Mn14O32",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 108,
+   "e_dft": -704.25351858,
+   "slab_split": "val_ood",
+   "slab_e_dft": -694.93860529,
+   "de_dft": -9.314913289999936
+  },
+  {
+   "sid": 7503,
+   "slab_sid": 7167,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1184960",
+   "bulk_symbols": "K1Mg1O3",
+   "miller_index": [
+    2,
+    2,
+    1
+   ],
+   "natoms": 96,
+   "e_dft": -425.64814239,
+   "slab_split": "val_ood",
+   "slab_e_dft": -415.01497343,
+   "de_dft": -10.633168959999978
+  },
+  {
+   "sid": 5538,
+   "slab_sid": 18909,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-753344",
+   "bulk_symbols": "Li2Ni12O14",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 80,
+   "e_dft": -354.31422539,
+   "slab_split": "val_ood",
+   "slab_e_dft": -342.83359199,
+   "de_dft": -11.480633399999988
+  },
+  {
+   "sid": 36639,
+   "slab_sid": 2017,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-37839",
+   "bulk_symbols": "Li7Ru1O6",
+   "miller_index": [
+    0,
+    1,
+    1
+   ],
+   "natoms": 50,
+   "e_dft": -263.65554696,
+   "slab_split": "val_ood",
+   "slab_e_dft": -253.46448881,
+   "de_dft": -10.191058149999975
+  },
+  {
+   "sid": 75551,
+   "slab_sid": 71989,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1291590",
+   "bulk_symbols": "Li2Mn6O8",
+   "miller_index": [
+    1,
+    -1,
+    -2
+   ],
+   "natoms": 84,
+   "e_dft": -591.3614275,
+   "slab_split": "val_ood",
+   "slab_e_dft": -579.39776188,
+   "de_dft": -11.963665620000029
+  },
+  {
+   "sid": 31331,
+   "slab_sid": 13125,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-32308",
+   "bulk_symbols": "Ta4Ni2O12",
+   "miller_index": [
+    1,
+    1,
+    0
+   ],
+   "natoms": 68,
+   "e_dft": -573.29392518,
+   "slab_split": "val_ood",
+   "slab_e_dft": -559.09502294,
+   "de_dft": -14.198902239999939
+  },
+  {
+   "sid": 31100,
+   "slab_sid": 39122,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mvc-8919",
+   "bulk_symbols": "Ti12Zn4O28",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 86,
+   "e_dft": -672.99033467,
+   "slab_split": "val_ood",
+   "slab_e_dft": -660.94071606,
+   "de_dft": -12.049618610000039
+  },
+  {
+   "sid": 26428,
+   "slab_sid": 80757,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-29455",
+   "bulk_symbols": "Ga8Ge2O16",
+   "miller_index": [
+    0,
+    2,
+    1
+   ],
+   "natoms": 100,
+   "e_dft": -581.51162907,
+   "slab_split": "val_ood",
+   "slab_e_dft": -569.99401246,
+   "de_dft": -11.517616610000005
+  },
+  {
+   "sid": 71164,
+   "slab_sid": 80476,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-698842",
+   "bulk_symbols": "Li19Ni23O42",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 110,
+   "e_dft": -523.17721043,
+   "slab_split": "val_ood",
+   "slab_e_dft": -512.31703959,
+   "de_dft": -10.86017083999991
+  },
+  {
+   "sid": 69556,
+   "slab_sid": 75561,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1209108",
+   "bulk_symbols": "Sc8V8O16",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 146,
+   "e_dft": -1158.72197313,
+   "slab_split": "val_ood",
+   "slab_e_dft": -1145.65258161,
+   "de_dft": -13.069391519999954
+  },
+  {
+   "sid": 69794,
+   "slab_sid": 75011,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-698842",
+   "bulk_symbols": "Li19Ni23O42",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 110,
+   "e_dft": -522.77583872,
+   "slab_split": "val_ood",
+   "slab_e_dft": -512.31649893,
+   "de_dft": -10.459339790000058
+  },
+  {
+   "sid": 74462,
+   "slab_sid": 73692,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1214059",
+   "bulk_symbols": "Ca8Cr8O16",
+   "miller_index": [
+    1,
+    0,
+    3
+   ],
+   "natoms": 118,
+   "e_dft": -817.67219401,
+   "slab_split": "val_ood",
+   "slab_e_dft": -804.24654977,
+   "de_dft": -13.425644239999997
+  },
+  {
+   "sid": 7828,
+   "slab_sid": 16794,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-12171",
+   "bulk_symbols": "K12Mg2O8",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 44,
+   "e_dft": -162.417611,
+   "slab_split": "val_ood",
+   "slab_e_dft": -149.79203595,
+   "de_dft": -12.62557504999998
+  },
+  {
+   "sid": 76565,
+   "slab_sid": 74821,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-18449",
+   "bulk_symbols": "K8Zr4O12",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 90,
+   "e_dft": -573.12452485,
+   "slab_split": "val_ood",
+   "slab_e_dft": -561.17315218,
+   "de_dft": -11.951372669999955
+  },
+  {
+   "sid": 7533,
+   "slab_sid": 5573,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-2895",
+   "bulk_symbols": "Mg8Si4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 106,
+   "e_dft": -688.23331206,
+   "slab_split": "val_ood",
+   "slab_e_dft": -675.21968637,
+   "de_dft": -13.013625690000026
+  },
+  {
+   "sid": 43006,
+   "slab_sid": 45362,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-975284",
+   "bulk_symbols": "Rb1Ir1O3",
+   "miller_index": [
+    2,
+    1,
+    0
+   ],
+   "natoms": 46,
+   "e_dft": -261.55151946,
+   "slab_split": "val_ood",
+   "slab_e_dft": -249.0887912,
+   "de_dft": -12.462728260000006
+  },
+  {
+   "sid": 32108,
+   "slab_sid": 982,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1284095",
+   "bulk_symbols": "Li4Ni12O16",
+   "miller_index": [
+    2,
+    0,
+    -1
+   ],
+   "natoms": 66,
+   "e_dft": -310.77812852,
+   "slab_split": "val_ood",
+   "slab_e_dft": -301.58036215,
+   "de_dft": -9.19776637000001
+  },
+  {
+   "sid": 29451,
+   "slab_sid": 33498,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1235708",
+   "bulk_symbols": "Li1O8",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 60,
+   "e_dft": -291.47590193,
+   "slab_split": "val_ood",
+   "slab_e_dft": -282.10574791,
+   "de_dft": -9.37015402000003
+  },
+  {
+   "sid": 964,
+   "slab_sid": 36913,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-19215",
+   "bulk_symbols": "Ca4Cr4O16",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 66,
+   "e_dft": -443.46677819,
+   "slab_split": "val_ood",
+   "slab_e_dft": -431.2860105,
+   "de_dft": -12.180767690000039
+  },
+  {
+   "sid": 78469,
+   "slab_sid": 73958,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-3470",
+   "bulk_symbols": "Mg8Si8O24",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 108,
+   "e_dft": -745.00347013,
+   "slab_split": "val_ood",
+   "slab_e_dft": -732.68827001,
+   "de_dft": -12.315200119999986
+  },
+  {
+   "sid": 78488,
+   "slab_sid": 73118,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-603930",
+   "bulk_symbols": "Mg8Si8O24",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 82,
+   "e_dft": -570.41201844,
+   "slab_split": "val_ood",
+   "slab_e_dft": -561.5843658,
+   "de_dft": -8.827652639999997
+  },
+  {
+   "sid": 45110,
+   "slab_sid": 45795,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "NiSbO4-rutile",
+   "bulk_symbols": "Ni1Sb1O4",
+   "miller_index": [
+    1,
+    -1,
+    1
+   ],
+   "natoms": 46,
+   "e_dft": -242.02999298,
+   "slab_split": "val_ood",
+   "slab_e_dft": -233.35398156,
+   "de_dft": -8.676011420000009
+  },
+  {
+   "sid": 42442,
+   "slab_sid": 43382,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1206653",
+   "bulk_symbols": "Hg4Sb1O6",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 33,
+   "e_dft": -127.18310009,
+   "slab_split": "val_ood",
+   "slab_e_dft": -116.77523963,
+   "de_dft": -10.407860459999995
+  },
+  {
+   "sid": 11458,
+   "slab_sid": 4450,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-975284",
+   "bulk_symbols": "Rb1Ir1O3",
+   "miller_index": [
+    1,
+    1,
+    1
+   ],
+   "natoms": 62,
+   "e_dft": -351.28473444,
+   "slab_split": "val_ood",
+   "slab_e_dft": -342.21789535,
+   "de_dft": -9.06683909000003
+  },
+  {
+   "sid": 12811,
+   "slab_sid": 19083,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "TiMoO4-rutile",
+   "bulk_symbols": "Ti1Mo1O4",
+   "miller_index": [
+    0,
+    0,
+    1
+   ],
+   "natoms": 86,
+   "e_dft": -668.1978038,
+   "slab_split": "val_ood",
+   "slab_e_dft": -655.98124945,
+   "de_dft": -12.216554350000024
+  },
+  {
+   "sid": 40801,
+   "slab_sid": 41946,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1184950",
+   "bulk_symbols": "K1Zr1O3",
+   "miller_index": [
+    3,
+    2,
+    1
+   ],
+   "natoms": 112,
+   "e_dft": -824.12042596,
+   "slab_split": "val_ood",
+   "slab_e_dft": -814.4055759,
+   "de_dft": -9.714850060000003
+  },
+  {
+   "sid": 36672,
+   "slab_sid": 22838,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-841",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    1,
+    0,
+    1
+   ],
+   "natoms": 80,
+   "e_dft": -384.16507437,
+   "slab_split": "val_ood",
+   "slab_e_dft": -375.09531431,
+   "de_dft": -9.069760060000021
+  },
+  {
+   "sid": 28372,
+   "slab_sid": 9929,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "GeIrO4-rutile",
+   "bulk_symbols": "Ge1Ir1O4",
+   "miller_index": [
+    2,
+    1,
+    3
+   ],
+   "natoms": 68,
+   "e_dft": -434.52099591,
+   "slab_split": "val_ood",
+   "slab_e_dft": -423.53382331,
+   "de_dft": -10.987172600000008
+  },
+  {
+   "sid": 41101,
+   "slab_sid": 46022,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-757614",
+   "bulk_symbols": "Li2Fe2O4",
+   "miller_index": [
+    1,
+    1,
+    2
+   ],
+   "natoms": 84,
+   "e_dft": -487.32449755,
+   "slab_split": "val_ood",
+   "slab_e_dft": -474.31543409,
+   "de_dft": -13.009063459999993
+  },
+  {
+   "sid": 4192,
+   "slab_sid": 6021,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-2895",
+   "bulk_symbols": "Mg8Si4O16",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 84,
+   "e_dft": -552.77408096,
+   "slab_split": "val_ood",
+   "slab_e_dft": -539.27548371,
+   "de_dft": -13.498597249999989
+  },
+  {
+   "sid": 2936,
+   "slab_sid": 11069,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-25386",
+   "bulk_symbols": "Li8Fe16O32",
+   "miller_index": [
+    1,
+    0,
+    0
+   ],
+   "natoms": 114,
+   "e_dft": -685.34449254,
+   "slab_split": "val_ood",
+   "slab_e_dft": -679.40370509,
+   "de_dft": -5.940787450000016
+  },
+  {
+   "sid": 3452,
+   "slab_sid": 80729,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-841",
+   "bulk_symbols": "Li4O4",
+   "miller_index": [
+    3,
+    1,
+    0
+   ],
+   "natoms": 120,
+   "e_dft": -567.51592003,
+   "slab_split": "val_ood",
+   "slab_e_dft": -555.92831646,
+   "de_dft": -11.587603569999942
+  },
+  {
+   "sid": 16082,
+   "slab_sid": 80430,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-1193171",
+   "bulk_symbols": "Sc4Se12O36",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 98,
+   "e_dft": -579.72139081,
+   "slab_split": "val_ood",
+   "slab_e_dft": -570.06779422,
+   "de_dft": -9.653596590000006
+  },
+  {
+   "sid": 17741,
+   "slab_sid": 25989,
+   "split": "val_ood",
+   "adsorbate": "OH",
+   "bulk_id": "mp-35185",
+   "bulk_symbols": "Nb2Bi6O14",
+   "miller_index": [
+    0,
+    1,
+    0
+   ],
+   "natoms": 60,
+   "e_dft": -391.27996447,
+   "slab_split": "val_ood",
+   "slab_e_dft": -379.89951987,
+   "de_dft": -11.380444599999976
+  }
+ ]
+}

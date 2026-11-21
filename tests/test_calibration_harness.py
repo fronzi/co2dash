@@ -62,7 +62,9 @@ def test_literature_seed_dataset_wellformed():
     path = example(LITERATURE_CO_CSV)
     with open(path) as fh:
         rows = read_csv(fh.read())
-    assert len(rows) == 7                                  # 7 real cited studies
+    # 6 cited studies. The file had 7; the Ag-zerogap-Endrodi2020 row was removed
+    # by the maintainer (commit 1e97532). The test follows the data as shipped.
+    assert len(rows) == 6
     fes = [float(r["faradaic_efficiency"]) for r in rows]
     assert all(50 <= f <= 100 for f in fes)                # stored as percent, plausible
     # case-insensitive: row_to_scenario resolves the product via REACTION_ALIASES,

@@ -78,7 +78,13 @@ class DescriptorRecord:
 def adsorbate_of(descriptor: str) -> Optional[str]:
     """'E_ads_CO' -> 'CO'; None for descriptors that are not adsorption energies."""
     d = descriptor.strip()
-    return d[len("E_ads_"):] if d.startswith("E_ads_") and len(d) > 6 else None
+    if d.startswith("E_ads_") and len(d) > 6:
+        return d[len("E_ads_"):]
+    # 'dE_X': an unreferenced total-energy difference for adsorbate X (see
+    # pipelines/compute_oxide_descriptors.py). 'dE_vacO' is not an adsorbate.
+    if d.startswith("dE_") and len(d) > 3 and not d.startswith("dE_vac"):
+        return d[len("dE_"):]
+    return None
 
 
 def oc22_domain(descriptor: str, method: str) -> Tuple[Optional[bool], str]:
@@ -220,6 +226,16 @@ def window_rank(records: Iterable[DescriptorRecord],
                        if flags else ""})
     ranked.sort(key=lambda r: r["score (eV)"])
     return ranked + unranked
+
+
+BUILTIN_TABLE = "oxide_descriptors_uma-s-1p2p1-oc22_v2.csv"
+
+
+def builtin_table_path() -> str:
+    """The table computed in this project with a public model (data/public/)."""
+    import os
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.normpath(os.path.join(here, "..", "..", "data", "public", BUILTIN_TABLE))
 
 
 TEMPLATE_CSV = (

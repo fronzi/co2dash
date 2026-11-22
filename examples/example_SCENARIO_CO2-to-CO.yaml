@@ -10,7 +10,7 @@
 # Sense-check at these values: E_el ~ 7 kWh/kg CO, LCOP ~ 0.77 $/kg,
 # net abatement > 0, MAC ~ 600 $/t CO2. So it reads "Marginal" at a
 # 0.30 $/kg ($300/t) carbon price and "Feasible" above ~0.6 $/kg.
-# Switch grid_intensity to 0.66 (NSW grid, NGA 2025) to see it flip to
+# Switch grid_intensity to 0.64 (NSW grid, NGER 2025-26) to see it flip to
 # NOT climate-positive — the utilisation-on-fossil-grid lesson.
 # =====================================================================
 
@@ -70,7 +70,7 @@ grid_intensity:
   value: 0.05
   std: 0.02
   tier: LIT_EXTRACTED
-  source: "Renewable (solar PV) lifecycle ~0.04-0.05 kgCO2e/kWh (IPCC). NSW grid = 0.66 (NGA Factors 2025) if grid-powered"
+  source: "Renewable (solar PV) lifecycle ~0.04-0.05 kgCO2e/kWh (IPCC). NSW grid = 0.64 (NGER factor 2025-26) if grid-powered"
 e_capture:
   value: 0.10
   std: 0.04

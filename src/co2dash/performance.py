@@ -185,6 +185,30 @@ def _ridge():
 
 
 # ---------------------------------------------------------------- evaluation
+def publication_folds(dois, seed: int = SEED, k: int = 5):
+    """[(train_idx, test_idx)] holding whole publications out together.
+
+    The sorted unique DOIs are permuted with numpy's default_rng(seed) and dealt
+    round-robin into k folds. Written here, not taken from scikit-learn's
+    GroupKFold, because GroupKFold's assignment changed between library
+    versions and the by-publication score depends on it (see
+    pipelines/repeated_publication_cv.py). Folds hold equal numbers of
+    publications, not of rows.
+    """
+    dois = np.asarray(dois)
+    uniq = np.array(sorted(set(dois)))
+    perm = np.random.default_rng(seed).permutation(len(uniq))
+    fold_of = {uniq[j]: i % k for i, j in enumerate(perm)}
+    f = np.array([fold_of[x] for x in dois])
+    return [(np.where(f != i)[0], np.where(f == i)[0]) for i in range(k)]
+
+
+# 90% quantile of |held-out residual| pooled over 50 publication partitions
+# (results/repeated_publication_cv_2026-11-22/; 0.8614 and 0.8609 in the two
+# environments tried, rounded up). Valid for the published data file only.
+HALF_WIDTH_LOG10 = 0.862
+
+
 def _metrics(y, p) -> Dict[str, float]:
     err = p - y
     ss_res, ss_tot = float(np.sum(err ** 2)), float(np.sum((y - y.mean()) ** 2))
@@ -212,13 +236,13 @@ def evaluate(d=None, n_splits: int = 5) -> dict:
     """Held-out performance under the three split schemes, for the median
     baseline, the linear model and the forest; plus the interval coverage on
     held-out publications. Everything is in log10(STY / mg g-1 h-1)."""
-    from sklearn.model_selection import GroupKFold, KFold, LeaveOneGroupOut
+    from sklearn.model_selection import KFold, LeaveOneGroupOut
     d = load_dataset() if d is None else d
     y = np.log10(d["sty_mg_g_h"].to_numpy(float))
     groups = d["doi"].to_numpy()
     schemes = {
         "random": list(KFold(n_splits, shuffle=True, random_state=SEED).split(d)),
-        "by_publication": list(GroupKFold(n_splits).split(d, y, groups)),
+        "by_publication": publication_folds(groups, SEED, n_splits),
         "by_family": list(LeaveOneGroupOut().split(d, y, d["family"].to_numpy())),
     }
     out = {"data": {"rows": int(len(d)), "publications": int(d["doi"].nunique()),
@@ -291,13 +315,16 @@ class StyModel:
                 "outside_training": self.encoder.applicability(row)}
 
 
-def fit(d=None) -> StyModel:
-    """Train on all rows. The interval half-width comes from by-publication
-    out-of-fold residuals, so it describes unseen papers, not the fit."""
-    from sklearn.model_selection import GroupKFold
+def fit(d=None, half_width_log10: Optional[float] = None) -> StyModel:
+    """Train on all rows. The interval half-width describes unseen papers, not
+    the fit: by default the recorded HALF_WIDTH_LOG10 (50 publication
+    partitions of the published file). For any other data pass
+    `half_width_log10`, or 0 to have it computed from one partition."""
     d = load_dataset() if d is None else d
     y = np.log10(d["sty_mg_g_h"].to_numpy(float))
-    splits = list(GroupKFold(5).split(d, y, d["doi"].to_numpy()))
-    q = float(np.quantile(np.abs(_oof(d, y, splits, _forest) - y), 1.0 - ALPHA))
+    q = HALF_WIDTH_LOG10 if half_width_log10 is None else float(half_width_log10)
+    if q == 0:
+        splits = publication_folds(d["doi"].to_numpy())
+        q = float(np.quantile(np.abs(_oof(d, y, splits, _forest) - y), 1.0 - ALPHA))
     enc = Encoder.fit(d)
     return StyModel(enc, _forest().fit(enc.transform(d), y), q, int(len(d)))

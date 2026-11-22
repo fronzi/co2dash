@@ -13,6 +13,13 @@ WHY A SECOND MODEL
     has. The economics need the per-pass CO2 conversion and the selectivity,
     which TheMeCat reports directly.
 
+STATUS (2026-11-22)
+    Over 50 partitions of the publications the conversion model beats the
+    training median in 76% of them (R2 0.09, 5-95% range -0.17 to 0.25) and the
+    selectivity model in 94% (R2 0.03, 90% interval +-52 points). The app
+    offers neither estimate. The earlier single-partition figure for conversion
+    (R2 0.22) was one favourable draw. See docs/PERFORMANCE_MODEL.md.
+
 EVALUATED EXACTLY LIKE performance.py
     Same forest and fixed hyperparameters, same baselines (training median;
     ridge), same three ways of holding data out (random; by publication; by
@@ -40,7 +47,13 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 
-from .performance import ALPHA, RARE_LEVEL, SEED, _forest, _ridge
+from .performance import ALPHA, RARE_LEVEL, SEED, _forest, _ridge, publication_folds
+
+# 90% quantile of |held-out residual| pooled over 50 publication partitions, in
+# percentage points (results/repeated_publication_cv_2026-11-22/; the two
+# environments tried gave 11.16 and 11.19, 51.83 and 51.84; the larger is kept).
+# Valid for the published data file only.
+HALF_WIDTH_POINTS = {"conversion": 11.19, "selectivity": 51.84}
 
 DATA_SOURCE = ("Toldy, Krejci, Santasalo-Aarnio, Rinke & Pisal, TheMeCat, Sci. Data "
                "(2025), doi:10.1038/s41597-025-06482-8; data "
@@ -162,7 +175,7 @@ def evaluate(target: str, d=None, n_splits: int = 5) -> dict:
     """Held-out performance for 'conversion' or 'selectivity', in percentage
     points, under the three split schemes; plus interval coverage on held-out
     publications."""
-    from sklearn.model_selection import GroupKFold, KFold, LeaveOneGroupOut
+    from sklearn.model_selection import KFold, LeaveOneGroupOut
     d = load_dataset() if d is None else d
     col = TARGETS[target]
     d = d[d[col].notna()].reset_index(drop=True)
@@ -170,7 +183,7 @@ def evaluate(target: str, d=None, n_splits: int = 5) -> dict:
     fam = d["active_comp_1"].to_numpy()
     schemes = {
         "random": list(KFold(n_splits, shuffle=True, random_state=SEED).split(d)),
-        "by_publication": list(GroupKFold(n_splits).split(d, y, d["doi"].to_numpy())),
+        "by_publication": publication_folds(d["doi"].to_numpy(), SEED, n_splits),
         "by_family": list(LeaveOneGroupOut().split(d, y, fam)),
     }
     out = {"target": f"{col} (percentage points, untransformed)",
@@ -234,11 +247,11 @@ class Model:
 
 
 def fit(target: str, d=None) -> Model:
-    from sklearn.model_selection import GroupKFold
+    """Train on all rows with the target. The interval is the recorded
+    HALF_WIDTH_POINTS (50 publication partitions of the published file)."""
     d = load_dataset() if d is None else d
     d = d[d[TARGETS[target]].notna()].reset_index(drop=True)
     y = d[TARGETS[target]].to_numpy(float)
-    splits = list(GroupKFold(5).split(d, y, d["doi"].to_numpy()))
-    q = float(np.quantile(np.abs(_oof(d, y, splits, _forest) - y), 1.0 - ALPHA))
+    q = HALF_WIDTH_POINTS[target]
     enc = Encoder.fit(d)
     return Model(target, enc, _forest().fit(enc.transform(d), y), q, int(len(d)))

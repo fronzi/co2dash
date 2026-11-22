@@ -1,5 +1,51 @@
 # Literature yield model: what it is and how far to trust it
 
+> **Correction, 2026-11-22. Read this first.** The "by publication" rows in the
+> tables below come from ONE partition of the publications into five folds
+> (scikit-learn `GroupKFold`, version 1.7.2). That partition changes with the
+> library version, and the score changes with it: the conversion model scored
+> R² 0.22 with one version and −0.05 with another. One partition is one draw.
+> The evaluation was repeated over 50 partitions built independently of
+> scikit-learn (`pipelines/repeated_publication_cv.py`; identical partitions and
+> results to the second decimal with scikit-learn 1.7.2 and 1.9.1). The numbers
+> to quote for an unseen publication are these, as median (5th to 95th
+> percentile):
+>
+> | target | forest R² | forest mean abs. error | median-baseline error | forest beats median | 90% interval |
+> |---|---|---|---|---|---|
+> | yield, log10 STY | 0.37 (0.31 to 0.44) | 0.37 (0.35 to 0.39) | 0.51 | 100% of partitions | factor 7.3 (half-width 0.86) |
+> | CO2 conversion, points | 0.09 (−0.17 to 0.25) | 5.4 (5.0 to 6.1) | 5.7 | 76% | ±11.2 |
+> | selectivity, points | 0.03 (−0.13 to 0.15) | 24.0 (22.2 to 26.0) | 26.0 | 94% | ±51.8 |
+>
+> Linear model, same partitions: R² 0.13 (0.01 to 0.28) for the yield, −0.04 and
+> −0.41 for conversion and selectivity. Interval coverage over the partitions:
+> 89.3%, 89.6%, 88.4% against a nominal 90%.
+>
+> What changes:
+> - **Yield: better and stable.** R² 0.37, not 0.27; interval a factor of 7.3,
+>   not 8.7. The forest clearly beats the linear model (0.37 against 0.13). The
+>   statement below that the forest "is no better than the linear model" was an
+>   artefact of the single partition and is withdrawn. These partitions hold
+>   equal numbers of publications per fold; `GroupKFold` balanced rows.
+> - **Conversion: worse. The estimate is withdrawn from the app.** The rule,
+>   fixed before the run, was to estimate a quantity only if the forest beats
+>   the training median in at least 90% of partitions. Conversion reaches 76%.
+>   "Weakly predictable, R² 0.22" was a favourable draw.
+> - **Selectivity: unchanged in practice, still withheld.** It passes the 90%
+>   rule (94%), with a gain of 2 points of error out of 26 and an interval of
+>   ±52 points on a 0–100 scale. Keeping it withheld is a judgement made AFTER
+>   seeing the result, not part of the rule, and is recorded here as such.
+> - The single-partition files now use the version-independent partition
+>   (seed 0): `results/sty_model_evaluation_2026-11-22.json` and
+>   `results/conversion_selectivity_evaluation_2026-11-22_v2.json`. The earlier
+>   files are kept. The random and by-family rows below are unaffected.
+> - Not redone: the descriptor experiment (`docs/OXIDE_DESCRIPTORS.md`) used the
+>   same single `GroupKFold` partition for its primary test. Its result was
+>   negative; whether it would stay negative over many partitions was not
+>   checked.
+>
+> Record: `results/repeated_publication_cv_2026-11-22/`.
+
 Reproduce: `python -c "from co2dash.performance import evaluate; print(evaluate())"`
 (about 20 s). Recorded results: `results/sty_model_evaluation_2026-11-21.json`.
 `tests/test_performance.py` recomputes them and fails if they drift.

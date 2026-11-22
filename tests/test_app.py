@@ -248,14 +248,16 @@ def test_no_alloy_workflow_is_reachable_from_the_app():
     assert not os.path.exists(os.path.join(REPO_ROOT, "app", "app_pages", "hea_discovery.py"))
 
 
-def test_conversion_is_estimated_and_selectivity_is_withheld():
+def test_neither_conversion_nor_selectivity_is_estimated():
+    """Over 50 publication partitions neither model is usable; the page says so
+    and offers no estimate of either."""
     pytest.importorskip("sklearn")
     at = _fresh("Thermal hydrogenation", timeout=180)
     at.switch_page(os.path.join("app_pages", "yield_model.py")).run()
     assert not at.exception, [e.value for e in at.exception]
-    assert any("no estimate is" in w.value and "Selectivity" in w.value for w in at.warning)
-    next(b for b in at.button if b.label == "Estimate conversion").click().run()
-    assert not at.exception, [e.value for e in at.exception]
-    out = at.session_state["xs_out"]
-    assert 0 <= out["lo"] <= out["value"] <= out["hi"] <= 100
-    assert not any("selectivity" in m.label.lower() for m in at.metric)
+    assert any("Neither conversion nor selectivity is estimated" in w.value
+               for w in at.warning)
+    assert any("withdrawn" in i.value for i in at.info)
+    assert not any("conversion" in b.label.lower() for b in at.button)
+    assert not any("selectivity" in m.label.lower() or "conversion per pass (%)" in m.label
+                   for m in at.metric)

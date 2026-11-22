@@ -3,14 +3,18 @@ Energy & grid module: choose a country/region to set grid carbon intensity (and,
 where available, electricity price) for a scenario.
 
 Two layers:
-  * STATIC profiles  — sourced annual-average grid carbon intensities (2024) that
-    work offline and in the GUI. Values are real and cited; verify before quoting.
+  * STATIC profiles  — annual-average grid carbon intensities that work offline
+    and in the GUI. Typed in from the sources named; checked against them on
+    2026-11-22 (see the notes above COUNTRY_PROFILES). Verify before quoting.
   * LIVE connectors  — templates that fetch current values on an OPEN network:
         AU  -> OpenNEM / AEMO (price + emissions intensity, per NEM region)
         many countries -> ElectricityMaps (carbon intensity; needs API token)
     They run on the user's machine; a failed call raises (never fabricates).
 
-Grid intensities are generation/location-based unless noted, in kg CO2(e)/kWh.
+Grid intensities are in kg CO2(e)/kWh. THE BASES DIFFER BY SOURCE and are not
+strictly comparable: Ember is lifecycle, all greenhouse gases, per kWh generated;
+the Australian NGA factors are scope 2 location-based (combustion); the German
+UBA figure is direct CO2 only, per kWh consumed.
 Electricity prices are deliberately LEFT UNSET in the static profiles (they are
 volatile and not reliably free-queryable): provide them via the slider, a YAML
 input, or a live fetch.
@@ -42,13 +46,26 @@ def _gi(value, source):
                     unit="kgCO2e/kWh", source=source)
 
 
-# Sourced 2024 annual-average grid carbon intensities (generation-based unless noted).
+# Annual-average grid carbon intensities. Checked on 2026-11-22:
+#   * Ember values are those of the Global Electricity Review 2025 (data year
+#     2024). Ember's 2026 release restates 2024 slightly (US 384, EU 211, CN 555,
+#     JP 483, IN 705, BR 106, world 471 g/kWh); the 2025-edition values are kept.
+#   * AU-NSW: Clean Energy Regulator table of NGER scope 2 factors, 2025-26.
+#   * AU national: found only in secondary reproductions of NGA Factors 2025;
+#     the DCCEEW workbook itself was not opened.
+#   * DE: Umweltbundesamt, 2024.
+#   * Solar PV and wind: IPCC AR5 WGIII Annex III, Table A.III.2 (min/median/max).
+#   * Not checked: the secondary figures quoted for Japan (ELCS) and the world (IEA).
+# The 10% standard deviation attached by _gi is a modelling choice, not a
+# property of any source.
 COUNTRY_PROFILES: Dict[str, CountryProfile] = {
     "AU": CountryProfile("AU", "Australia (national)",
-        _gi(0.62, "DCCEEW NGA Factors 2025, national location-based avg"),
+        _gi(0.62, "DCCEEW NGA Factors 2025, national scope 2 location-based "
+                  "(from secondary sources; workbook not opened)"),
         live_provider="opennem", live_zone="NEM"),
     "AU-NSW": CountryProfile("AU-NSW", "Australia — NSW",
-        _gi(0.66, "DCCEEW NGA Factors 2025, NSW"),
+        _gi(0.64, "NGER scope 2 location-based factor, NSW, 2025-26 "
+                  "(Clean Energy Regulator; 0.66 in 2024-25)"),
         live_provider="opennem", live_zone="NSW1"),
     "JP": CountryProfile("JP", "Japan",
         _gi(0.48, "Ember 2024 (482 gCO2/kWh); ELCS sales-based ~0.42 FY24-25"),
@@ -60,22 +77,28 @@ COUNTRY_PROFILES: Dict[str, CountryProfile] = {
         _gi(0.213, "Ember Global Electricity Review 2025 (EU 213 gCO2/kWh, 2024)"),
         live_provider="electricitymaps", live_zone="EU"),
     "DE": CountryProfile("DE", "Germany",
-        _gi(0.363, "2024 consumed (~363 gCO2/kWh)"),
+        _gi(0.363, "Umweltbundesamt, 2024: 363 gCO2/kWh consumed, direct CO2 "
+                   "only. Not the Ember basis (Ember 2026 release: 336, lifecycle)"),
         live_provider="electricitymaps", live_zone="DE"),
     "CN": CountryProfile("CN", "China",
         _gi(0.560, "Ember 2024 (560 gCO2/kWh)"),
         live_provider="electricitymaps", live_zone="CN"),
     "IN": CountryProfile("IN", "India",
-        _gi(0.713, "Ember 2024 (713 gCO2/kWh)"),
+        _gi(0.708, "Ember Global Electricity Review 2025 (708 gCO2/kWh, 2024)"),
         live_provider="electricitymaps", live_zone="IN"),
     "BR": CountryProfile("BR", "Brazil",
         _gi(0.103, "Ember 2024 (103 gCO2/kWh)"),
         live_provider="electricitymaps", live_zone="BR"),
     "GLOBAL": CountryProfile("GLOBAL", "Global average",
         _gi(0.473, "Ember 2024 (473 gCO2/kWh); IEA 445 gCO2/kWh")),
-    "RENEWABLE": CountryProfile("RENEWABLE", "Dedicated renewable (solar/wind PPA)",
-        Quantity(0.045, 0.015, DataTier.LIT_EXTRACTED, "kgCO2e/kWh",
-                 "Solar PV lifecycle ~40-50 gCO2e/kWh (IPCC)")),
+    "RENEWABLE": CountryProfile("RENEWABLE", "Dedicated solar PV (lifecycle)",
+        Quantity(0.048, 0.015, DataTier.LIT_EXTRACTED, "kgCO2e/kWh",
+                 "IPCC AR5 WGIII Annex III Table A.III.2, utility PV lifecycle: "
+                 "median 48 gCO2e/kWh (min 18, max 180). sd is a modelling choice")),
+    "RENEWABLE-WIND": CountryProfile("RENEWABLE-WIND", "Dedicated onshore wind (lifecycle)",
+        Quantity(0.011, 0.004, DataTier.LIT_EXTRACTED, "kgCO2e/kWh",
+                 "IPCC AR5 WGIII Annex III Table A.III.2, onshore wind lifecycle: "
+                 "median 11 gCO2e/kWh (min 7, max 56). sd is a modelling choice")),
 }
 
 

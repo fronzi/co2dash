@@ -1,5 +1,12 @@
 # co2dash — User Manual
 
+> **Superseded in part.** This document was written for version 0.2, when the
+> tool was built around high-entropy-alloy electrocatalysts. Since 0.5 the
+> application is structured around metal oxides, and the alloy workflow it
+> describes is no longer in the app (the code is kept as legacy). For the
+> current tool see `README.md`.
+
+
 A rigorous guide to using the co2dash dashboard: what each control does, how to
 read every output, what the tool is genuinely useful for, and — with equal care —
 what it cannot tell you. Read §1 and §9 before drawing conclusions from it.

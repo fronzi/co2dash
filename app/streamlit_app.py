@@ -8,7 +8,6 @@ that context and draw; every number comes from `co2dash.*` functions.
 
 Run:  streamlit run app/streamlit_app.py     (needs: pip install -e ".[ui]")
 """
-import dataclasses
 import os
 import sys
 
@@ -85,8 +84,9 @@ with st.sidebar:
         st.caption("Your hypotheses. Each lever is an assumption, not a measurement.")
         process = st.segmented_control(
             "Process", list(PROCESSES), default="Thermal hydrogenation", key="process",
-            help="Thermal: CO₂ and H₂ over a solid catalyst, the usual route for "
-                 "oxides. Electrolysis: CO₂ reduced in an electrochemical cell.",
+            help="Thermal: CO₂ and H₂ over an oxide catalyst. Electrolysis: CO₂ "
+                 "reduced on an oxide or oxide-derived electrode; for this process "
+                 "the tool has the economics only, and no catalyst model.",
         ) or "Thermal hydrogenation"
         thermal = PROCESSES[process] == "thermal"
         if thermal:
@@ -280,28 +280,20 @@ with st.sidebar:
     carbon_price = carbon_price_t / 1000.0
 
     st.subheader("3 · Your data, optional", divider="gray")
-    ud_csv = desc_up = dft_up = None
+    ud_csv = desc_up = None
     if not thermal:
         ud_csv = st.file_uploader(
             "Measured catalysts (.csv)", type=["csv"], key="ud_csv",
             help="One row per catalyst: FE, cell voltage, current density. Used on "
                  "the Compare page.")
-    if thermal:
-        desc_up = st.file_uploader(
-            "Oxide surface descriptors (.csv)", type=["csv"], key="desc",
-            help="One row per surface and descriptor (oxygen-vacancy formation, "
-                 "adsorption of H, CO, OH), each with its method and source. "
-                 "Used on the Oxide screening page, which has the template.")
-    else:
-        dft_up = st.file_uploader(
-            "DFT workbook (.xlsx)", type=["xlsx"], key="dft",
-            help="One sheet per adsorbed intermediate (*CO, *CHO, *COOH); each row "
-                 "a site configuration and its adsorption energy. Used on the "
-                 "Catalyst discovery page.")
+    desc_up = st.file_uploader(
+        "Oxide surface descriptors (.csv)", type=["csv"], key="desc",
+        help="One row per surface and descriptor, each with its method and "
+             "source. Replaces the built-in table on the Oxide screening page, "
+             "which has the template.")
     st.caption("Files are processed in memory for this session and are not "
                "stored by the app.")
-    for role, up in (("measurements", ud_csv), ("DFT workbook", dft_up),
-                     ("oxide descriptors", desc_up)):
+    for role, up in (("measurements", ud_csv), ("oxide descriptors", desc_up)):
         if up is not None:
             b = up.getvalue()
             files.append({"role": role, "name": up.name,
@@ -309,22 +301,11 @@ with st.sidebar:
 
 auth.account_box(USER_EMAIL)
 
-# ----------------------------------------------- model-derived cell voltage
-# Set on the Catalyst discovery page. The origin of each performance input is
-# tracked so an assumed value can never be presented as a predicted one.
+# The origin of each performance input is tracked so an assumed value can never
+# be presented as a predicted one. Nothing in the app predicts them today.
 kpi_origin = ({"co2_conversion": "assumed", "selectivity": "assumed",
                "space_time_yield": "assumed"} if thermal else
               {"faradaic_efficiency": "assumed", "cell_voltage": "assumed"})
-chain_v = None if thermal else st.session_state.get("chain_v_cell")
-if chain_v is not None:
-    base = dataclasses.replace(base, cell_voltage=float(chain_v))
-    kpi_origin["cell_voltage"] = "DFT"
-    scenario_label += f" · V_cell from {st.session_state.get('chain_label', 'DFT')}"
-chain_unsourced = bool(chain_v is not None
-                       and st.session_state.get("chain_unsourced_anchor"))
-if chain_unsourced:
-    warnings.append("cell voltage derived from an anchor with no cited source: "
-                    "absolute values are not quotable")
 
 assessment = assess(base, carbon_price, registry=registry, label=scenario_label,
                     n_mc=40_000, seed=0)
@@ -332,9 +313,8 @@ assessment = assess(base, carbon_price, registry=registry, label=scenario_label,
 st.session_state["ctx"] = {
     "base": base, "registry": registry, "assessment": assessment,
     "carbon_price": carbon_price, "label": scenario_label,
-    "kpi_origin": kpi_origin, "chain_label": st.session_state.get("chain_label", ""),
-    "chain_unsourced": chain_unsourced, "files": files, "warnings": warnings,
-    "csv": ud_csv, "dft": dft_up, "descriptors": desc_up, "thermal": thermal,
+    "kpi_origin": kpi_origin, "files": files, "warnings": warnings,
+    "csv": ud_csv, "descriptors": desc_up, "thermal": thermal,
     "revision": _revision(),
 }
 
@@ -346,10 +326,9 @@ page = st.navigation([
             icon=":material/query_stats:"),
     st.Page("app_pages/compare.py", title="Compare options",
             icon=":material/compare_arrows:"),
-    st.Page("app_pages/discovery.py",
-            title="Oxide screening" if thermal else "Catalyst discovery",
+    st.Page("app_pages/discovery.py", title="Oxide screening",
             icon=":material/science:"),
-    *([st.Page("app_pages/yield_model.py", title="Literature yield model",
+    *([st.Page("app_pages/yield_model.py", title="Literature models",
                icon=":material/library_books:")] if thermal else []),
     st.Page("app_pages/report.py", title="Report and export",
             icon=":material/download:"),

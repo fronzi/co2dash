@@ -14,3 +14,20 @@ from thermocatalytic CO2 hydrogenation, curated from 109 publications.
   `co2dash.performance.load_dataset` refuses a file with another hash.
 
 Do not edit the file. Corrections go in code, with a record of what was changed.
+
+`TheMeCat_v1.csv` — 821 measurements of CO2 conversion, methanol selectivity,
+yield and space-time yield from 52 publications (the file has 1124 lines, 303
+empty).
+
+- Source: A. Toldy, O. Krejčí, A. Santasalo-Aarnio, P. Rinke, P. Pisal,
+  *TheMeCat: Dataset of Thermocatalytic Conversion of CO2 to Methanol*,
+  Sci. Data (2025), doi:10.1038/s41597-025-06482-8.
+- Record: Zenodo, doi:10.5281/zenodo.17085762, version 1.0, downloaded
+  2026-11-22.
+- Licence of the DATA: Creative Commons Attribution 4.0 (Zenodo record). The
+  article itself is CC BY-NC-ND 4.0; nothing from the article is reproduced.
+- Unmodified. sha256
+  `46000f00323ac64a79f63777e54c05634e83d1a6476176c8b6569122bd03dfbd`.
+
+`oxide_descriptors_uma-s-1p2p1-oc22_v2.csv` — computed in this project; see
+`docs/OXIDE_DESCRIPTORS.md`.

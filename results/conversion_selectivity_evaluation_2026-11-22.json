@@ -1,0 +1,350 @@
+{
+ "conversion": {
+  "target": "CO2_conversion (percentage points, untransformed)",
+  "data": {
+   "rows": 805,
+   "publications": 52,
+   "families": {
+    "Cu": 335,
+    "In2O3": 157,
+    "Pd": 116,
+    "Zn": 48,
+    "InNi3O0.5": 40,
+    "Ir": 34,
+    "none": 30,
+    "Au": 15,
+    "CdO": 15,
+    "Pt": 5,
+    "CoGaAlO4": 5,
+    "LaMn0.5Cu0.5O3": 1,
+    "LaMn0.7Cu0.3O3": 1,
+    "LaMn0.3Cu0.7O3": 1,
+    "LaMn0.1Cu0.9O3": 1,
+    "LaMnO3": 1
+   },
+   "source": "Toldy, Krejci, Santasalo-Aarnio, Rinke & Pisal, TheMeCat, Sci. Data (2025), doi:10.1038/s41597-025-06482-8; data doi:10.5281/zenodo.17085762 v1.0, CC BY 4.0",
+   "sha256": "46000f00323ac64a79f63777e54c05634e83d1a6476176c8b6569122bd03dfbd",
+   "target_median": 6.4,
+   "target_sd": 8.496451805787377
+  },
+  "seed": 0,
+  "model": "RandomForestRegressor(n_estimators=300, min_samples_leaf=2); hyperparameters fixed in advance, not tuned",
+  "schemes": {
+   "random": {
+    "median": {
+     "n": 805,
+     "r2": -0.05991381088056236,
+     "mae_points": 5.620298136645963,
+     "median_abs_points": 4.2,
+     "within_5_points": 0.6037267080745342,
+     "bias_points": -2.009937888198758
+    },
+    "linear": {
+     "n": 805,
+     "r2": 0.7079526347156085,
+     "mae_points": 3.3230681368343036,
+     "median_abs_points": 2.49028686307473,
+     "within_5_points": 0.808695652173913,
+     "bias_points": 0.02400331040538101
+    },
+    "forest": {
+     "n": 805,
+     "r2": 0.8726249070459948,
+     "mae_points": 2.0147912119089977,
+     "median_abs_points": 1.334797671957672,
+     "within_5_points": 0.9080745341614906,
+     "bias_points": 0.1531204665319449
+    }
+   },
+   "by_publication": {
+    "median": {
+     "n": 805,
+     "r2": -0.055656139376494496,
+     "mae_points": 5.651527950310559,
+     "median_abs_points": 4.180000000000001,
+     "within_5_points": 0.5937888198757764,
+     "bias_points": -2.0149316770186334
+    },
+    "linear": {
+     "n": 805,
+     "r2": -0.2858629052124775,
+     "mae_points": 7.513437936838238,
+     "median_abs_points": 6.423873396202259,
+     "within_5_points": 0.3950310559006211,
+     "bias_points": -3.460648327357787
+    },
+    "forest": {
+     "n": 805,
+     "r2": 0.21601421209634675,
+     "mae_points": 4.843367580117926,
+     "median_abs_points": 3.3564622150072134,
+     "within_5_points": 0.6496894409937888,
+     "bias_points": -0.621383274571235
+    }
+   },
+   "by_family": {
+    "median": {
+     "n": 805,
+     "r2": -0.16800460110807247,
+     "mae_points": 5.95647204968944,
+     "median_abs_points": 4.35,
+     "within_5_points": 0.5714285714285714,
+     "bias_points": -2.3658385093167706
+    },
+    "linear": {
+     "n": 805,
+     "r2": -0.9158900994651222,
+     "mae_points": 9.436939410175816,
+     "median_abs_points": 8.439777037455954,
+     "within_5_points": 0.2981366459627329,
+     "bias_points": -7.884634188082455
+    },
+    "forest": {
+     "n": 805,
+     "r2": -0.27770096547223444,
+     "mae_points": 6.454678915269013,
+     "median_abs_points": 4.735590291005292,
+     "within_5_points": 0.5180124223602485,
+     "bias_points": -2.731110816520977
+    },
+    "forest_per_family": {
+     "Cu": {
+      "n": 335,
+      "r2": -0.3489908612447521,
+      "mae_points": 8.057299441719323,
+      "median_abs_points": 4.823246653439156,
+      "within_5_points": 0.5134328358208955,
+      "bias_points": -7.644015841166228
+     },
+     "In2O3": {
+      "n": 157,
+      "r2": -2.389768917061709,
+      "mae_points": 6.1810785379742,
+      "median_abs_points": 5.544540897658986,
+      "within_5_points": 0.4585987261146497,
+      "bias_points": 5.899022995394976
+     },
+     "InNi3O0.5": {
+      "n": 40,
+      "r2": -3.0319078435827933,
+      "mae_points": 6.630339155341005,
+      "median_abs_points": 6.8430974272486775,
+      "within_5_points": 0.275,
+      "bias_points": -6.440279280005197
+     },
+     "Ir": {
+      "n": 34,
+      "r2": 0.38357961720561384,
+      "mae_points": 1.871831183737295,
+      "median_abs_points": 1.1973606481481465,
+      "within_5_points": 0.9411764705882353,
+      "bias_points": -1.4187165758941571
+     },
+     "Pd": {
+      "n": 116,
+      "r2": -0.9799026526026917,
+      "mae_points": 6.220963212570475,
+      "median_abs_points": 5.7399689563677025,
+      "within_5_points": 0.41379310344827586,
+      "bias_points": -5.7461879655489785
+     },
+     "Zn": {
+      "n": 48,
+      "r2": -0.32017133074818016,
+      "mae_points": 4.6140291413139325,
+      "median_abs_points": 4.510800832130831,
+      "within_5_points": 0.5208333333333334,
+      "bias_points": 4.201621850749558
+     },
+     "none": {
+      "n": 30,
+      "r2": -0.6050085091739021,
+      "mae_points": 2.5283779744268084,
+      "median_abs_points": 1.7977090013227506,
+      "within_5_points": 0.8666666666666667,
+      "bias_points": 2.5283779744268084
+     }
+    }
+   }
+  },
+  "interval": {
+   "nominal": 0.9,
+   "coverage_held_out": 0.893167701863354,
+   "half_width_points": 9.529899324675332
+  }
+ },
+ "selectivity": {
+  "target": "selectivity_CH3OH (percentage points, untransformed)",
+  "data": {
+   "rows": 779,
+   "publications": 51,
+   "families": {
+    "Cu": 333,
+    "In2O3": 133,
+    "Pd": 116,
+    "Zn": 48,
+    "InNi3O0.5": 40,
+    "Ir": 34,
+    "none": 30,
+    "Au": 15,
+    "CdO": 15,
+    "Pt": 5,
+    "CoGaAlO4": 5,
+    "LaMn0.5Cu0.5O3": 1,
+    "LaMn0.7Cu0.3O3": 1,
+    "LaMn0.3Cu0.7O3": 1,
+    "LaMn0.1Cu0.9O3": 1,
+    "LaMnO3": 1
+   },
+   "source": "Toldy, Krejci, Santasalo-Aarnio, Rinke & Pisal, TheMeCat, Sci. Data (2025), doi:10.1038/s41597-025-06482-8; data doi:10.5281/zenodo.17085762 v1.0, CC BY 4.0",
+   "sha256": "46000f00323ac64a79f63777e54c05634e83d1a6476176c8b6569122bd03dfbd",
+   "target_median": 65.0,
+   "target_sd": 30.688129478771675
+  },
+  "seed": 0,
+  "model": "RandomForestRegressor(n_estimators=300, min_samples_leaf=2); hyperparameters fixed in advance, not tuned",
+  "schemes": {
+   "random": {
+    "median": {
+     "n": 779,
+     "r2": -0.023548800502356304,
+     "mae_points": 25.37043645699615,
+     "median_abs_points": 23.599999999999994,
+     "within_5_points": 0.1245186136071887,
+     "bias_points": 4.634287548138639
+    },
+    "linear": {
+     "n": 779,
+     "r2": 0.6938025105147761,
+     "mae_points": 12.637045208653761,
+     "median_abs_points": 9.648953536651689,
+     "within_5_points": 0.2901155327342747,
+     "bias_points": -0.011638339423890252
+    },
+    "forest": {
+     "n": 779,
+     "r2": 0.8040318993842669,
+     "mae_points": 8.815436267104541,
+     "median_abs_points": 5.171085585710571,
+     "within_5_points": 0.49037227214377405,
+     "bias_points": 0.29852284384607425
+    }
+   },
+   "by_publication": {
+    "median": {
+     "n": 779,
+     "r2": -0.10391035688792094,
+     "mae_points": 26.35721437740693,
+     "median_abs_points": 25.200000000000003,
+     "within_5_points": 0.13222079589216945,
+     "bias_points": 4.801296534017971
+    },
+    "linear": {
+     "n": 779,
+     "r2": -0.3378837548121494,
+     "mae_points": 26.59638532356761,
+     "median_abs_points": 20.94986883801517,
+     "within_5_points": 0.14249037227214378,
+     "bias_points": -9.261332758502848
+    },
+    "forest": {
+     "n": 779,
+     "r2": -0.039471558874102364,
+     "mae_points": 24.652011840313076,
+     "median_abs_points": 19.62108691530692,
+     "within_5_points": 0.13735558408215662,
+     "bias_points": -0.28988147797746816
+    }
+   },
+   "by_family": {
+    "median": {
+     "n": 779,
+     "r2": -0.3744495572760931,
+     "mae_points": 29.211129653401798,
+     "median_abs_points": 26.200000000000003,
+     "within_5_points": 0.10526315789473684,
+     "bias_points": 9.557265725288834
+    },
+    "linear": {
+     "n": 779,
+     "r2": -0.6811373634052393,
+     "mae_points": 32.47286664077175,
+     "median_abs_points": 29.63268836434476,
+     "within_5_points": 0.10783055198973042,
+     "bias_points": -0.05579506937420536
+    },
+    "forest": {
+     "n": 779,
+     "r2": -0.18255079289085696,
+     "mae_points": 27.240490529251037,
+     "median_abs_points": 23.97658015001536,
+     "within_5_points": 0.12195121951219512,
+     "bias_points": 2.2998588081955487
+    },
+    "forest_per_family": {
+     "Cu": {
+      "n": 333,
+      "r2": -0.4636704435906738,
+      "mae_points": 29.93848674990928,
+      "median_abs_points": 25.57565753968254,
+      "within_5_points": 0.10510510510510511,
+      "bias_points": 21.660961660106796
+     },
+     "In2O3": {
+      "n": 133,
+      "r2": -0.33872830506959684,
+      "mae_points": 21.59017123644578,
+      "median_abs_points": 17.59479244261356,
+      "within_5_points": 0.15037593984962405,
+      "bias_points": -12.644711548183523
+     },
+     "InNi3O0.5": {
+      "n": 40,
+      "r2": -310.7184224549898,
+      "mae_points": 33.238248953266336,
+      "median_abs_points": 39.28114007936506,
+      "within_5_points": 0.0,
+      "bias_points": -33.238248953266336
+     },
+     "Ir": {
+      "n": 34,
+      "r2": -0.3218421756984502,
+      "mae_points": 12.289973829458699,
+      "median_abs_points": 9.60691886363637,
+      "within_5_points": 0.23529411764705882,
+      "bias_points": -11.544046172779868
+     },
+     "Pd": {
+      "n": 116,
+      "r2": -0.8811196793238658,
+      "mae_points": 32.62135749921735,
+      "median_abs_points": 37.730981342592614,
+      "within_5_points": 0.16379310344827586,
+      "bias_points": -11.361140580647396
+     },
+     "Zn": {
+      "n": 48,
+      "r2": -0.7732309264257411,
+      "mae_points": 25.324335146508265,
+      "median_abs_points": 26.96684460317463,
+      "within_5_points": 0.0625,
+      "bias_points": -21.068780891057582
+     },
+     "none": {
+      "n": 30,
+      "r2": 0.052184458687222546,
+      "mae_points": 22.595017218691783,
+      "median_abs_points": 17.710650212241465,
+      "within_5_points": 0.1,
+      "bias_points": 5.136366986578262
+     }
+    }
+   }
+  },
+  "interval": {
+   "nominal": 0.9,
+   "coverage_held_out": 0.8818998716302953,
+   "half_width_points": 53.190403846560834
+  }
+ }
+}

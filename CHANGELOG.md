@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.6.0 — 2026-11-22
+
+The application is structured around metal oxides only.
+
+### Added
+- **Conversion and selectivity from a second public dataset** (TheMeCat, 821
+  measurements, CC BY 4.0; `co2dash.conversion_model`). Evaluated like the
+  yield model. On unseen publications conversion is weakly predictable (R² 0.22,
+  ±9.5 points) and selectivity is not (R² −0.04): the app estimates the first
+  and withholds the second.
+
+### Removed from the app
+- The alloy (high-entropy alloy) discovery page, its DFT-workbook upload and
+  the hook that pushed a model-derived cell voltage into the scenario. The page
+  is parked in `app/legacy/`; the library code and its tests are unchanged.
+
+### Changed
+- *Oxide screening* is available for both processes, with the descriptor upload.
+- The electrolysis process keeps its economics and has no catalyst model.
+- Methods page and README describe the oxide tool; older documents carry a
+  notice.
+
 ## 0.5.0 — 2026-11-22
 
 ### Added

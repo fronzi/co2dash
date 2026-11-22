@@ -1,5 +1,12 @@
 # Validating the discovery→decision chain
 
+> **Superseded in part.** This document was written for version 0.2, when the
+> tool was built around high-entropy-alloy electrocatalysts. Since 0.5 the
+> application is structured around metal oxides, and the alloy workflow it
+> describes is no longer in the app (the code is kept as legacy). For the
+> current tool see `README.md`.
+
+
 How well does `composition → E_ads → U_L → V_cell → MAC` actually work on real
 data? This document records the measurements, including the ones that came out
 badly. Reproduce everything with the `co2dash.chain` API against the FeCoNiCuMo

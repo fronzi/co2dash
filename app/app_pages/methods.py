@@ -12,8 +12,9 @@ st.title("Methods and limits")
 THERMAL = ui.ctx()["thermal"]
 METHOD_LIMITS = method_limits(ui.ctx()["base"])
 st.caption("Read this before quoting a number from the tool. Full derivations: "
-           "`docs/METHODS.md`; validation evidence: `docs/VALIDATION.md` and "
-           "`docs/CHAIN_VALIDATION.md`.")
+           "`docs/METHODS.md`; validation evidence: `docs/VALIDATION_THERMAL.md`, "
+           "`docs/OXIDE_DESCRIPTORS.md`, `docs/PERFORMANCE_MODEL.md` and "
+           "`docs/VALIDATION.md`.")
 
 t_what, t_eq, t_evid, t_data, t_gloss = st.tabs(
     ["What it is for", "Equations", "Evidence", "Built-in data", "Glossary"])
@@ -28,7 +29,7 @@ with t_what:
                 "- find the binding constraint: catalyst, electricity, or plant\n"
                 "- turn “make it better” into a target value per lever\n"
                 "- compare options and sites under one carbon price\n"
-                "- rank which calculation to run next\n"
+                "- look up computed surface descriptors of oxides, with their error\n"
                 "- hand over a report whose inputs and assumptions can be audited")
     with c2:
         with st.container(border=True):
@@ -90,15 +91,6 @@ with t_eq:
                 "price *p* (needs net > 0), with *A* the non-electricity cost:")
     st.latex(r"c_\mathrm{el}^{*}=\frac{p\cdot\mathrm{net}+\mathrm{LCOP_{conv}}-A}{E_\mathrm{el}}")
     st.markdown(
-        "**Catalyst activity (computational hydrogen electrode).** For each "
-        "proton-coupled electron transfer step, ΔGᵢ(U) = ΔGᵢ(0) − eU with e > 0, "
-        "so the limiting potential is U_L = −maxᵢ ΔGᵢ(0)/e, the overpotential "
-        "η = U_eq − U_L, and the cell voltage is taken as V_baseline + η. "
-        "Potentials are versus RHE. Zero-point and entropy corrections are off "
-        "by default (electronic energies only), so these are not free energies "
-        "unless you supply the corrections. Product desorption carries no "
-        "electron, is tested separately, and no voltage is derived when it limits.")
-    st.markdown(
         "**Uncertainty.** Inputs are sampled (normal, lognormal or uniform) and "
         "pushed through the equations above; probabilities are frequencies over "
         "the draws. Sensitivity uses variance-based Sobol indices.")
@@ -129,18 +121,24 @@ with t_evid:
          "evidence": "Independent re-implementation of Jouny, Luc & Jiao (2018) and "
                      "comparison with Osorio-Tejada et al. (2024); docs/VALIDATION.md",
          "status": "documented"},
-        {"part": "Uncertainty calibration of the surrogate",
-         "kind": "calibration (temperature fitted on a held-out split)",
-         "evidence": "Synthetic ground truth, public DFT set, public experimental "
-                     "corpus; docs/VALIDATION.md",
-         "status": "documented"},
-        {"part": "Composition → adsorption energy → limiting potential",
-         "kind": "validation on 21 held-out configurations of one alloy system",
-         "evidence": "docs/CHAIN_VALIDATION.md, including the negative results "
-                     "(range compression, descriptor ceiling)",
-         "status": "documented; narrow domain"},
-        {"part": "Descriptor → faradaic efficiency", "kind": "—",
-         "evidence": "No model exists in this tool", "status": "not available"},
+        {"part": "Public interatomic potentials on oxide surfaces",
+         "kind": "validation on 400 OC22 pairs (nothing fitted)",
+         "evidence": "UMA 0.14–0.23 eV, MACE 0.42–0.60 eV centred error on unseen "
+                     "materials; docs/OXIDE_DESCRIPTORS.md",
+         "status": "documented; DFT geometries, no vacancies"},
+        {"part": "Literature yield model",
+         "kind": "held-out by publication and by catalyst family",
+         "evidence": "R² 0.27 on unseen publications, 0.05 on an unseen family; "
+                     "docs/PERFORMANCE_MODEL.md",
+         "status": "documented; weak"},
+        {"part": "Oxide descriptors → yield",
+         "kind": "pre-registered experiment",
+         "evidence": "No improvement by the criteria fixed in advance; "
+                     "docs/OXIDE_DESCRIPTORS.md",
+         "status": "negative result"},
+        {"part": "Descriptor → faradaic efficiency, conversion or selectivity",
+         "kind": "—", "evidence": "No model exists in this tool",
+         "status": "not available"},
         {"part": "Your scenario's inputs", "kind": "—",
          "evidence": "Range and unit checks only", "status": "not verified by the tool"},
         {"part": "Agreement with a built or piloted plant", "kind": "—",

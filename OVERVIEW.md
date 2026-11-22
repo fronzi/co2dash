@@ -1,5 +1,12 @@
 # co2dash — project overview
 
+> **Superseded in part.** This document was written for version 0.2, when the
+> tool was built around high-entropy-alloy electrocatalysts. Since 0.5 the
+> application is structured around metal oxides, and the alloy workflow it
+> describes is no longer in the app (the code is kept as legacy). For the
+> current tool see `README.md`.
+
+
 **What it is.** A zero-new-DFT decision-support platform for CO₂ utilisation that
 bridges the *discovery* world (DFT/ML catalyst descriptors) and the *decision*
 world (techno-economics, life-cycle, marginal abatement cost) with **calibrated

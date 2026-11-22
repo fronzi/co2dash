@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "co2dash"
-version = "0.5.0"
+version = "0.6.0"
 description = "Uncertainty-aware techno-economic and climate decision support for CO2 utilisation research"
 license = { text = "LicenseRef-Proprietary" }
 requires-python = ">=3.9"

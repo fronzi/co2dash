@@ -1,70 +1,76 @@
-# co2dash — uncertainty-aware techno-economic platform for CO₂ utilisation
+# co2dash — decision support for CO₂ utilisation on metal-oxide catalysts
 
-Decision-support for CCU that connects **catalyst descriptors** to **cost per
-tonne of CO₂ avoided**, propagating uncertainty and provenance the whole way.
-The value is not another catalyst database — those exist (Materials Project,
-Catalysis-Hub, Open Catalyst). It is the **translation layer** between the
-discovery world and the decision world, and the discipline of never presenting
-an assumption as a result.
+Should a CO₂-to-product route on an oxide catalyst be pursued, and which lever
+matters? co2dash answers with the **cost per tonne of CO₂ avoided**, carrying
+the uncertainty and the origin of every input through to the answer, and it
+never presents an assumption as a result.
 
 ## What it actually does
 
-Three ways in, one economic engine:
+One economic engine, two processes, three ways to bring evidence:
 
-| entry point | you supply | the model supplies |
+| | you supply | the tool supplies |
 |---|---|---|
-| **Predict from composition** | an alloy formula + a DFT workbook | adsorption energies → limiting potential → cell voltage |
-| **Your measurements** | a CSV of measured FE / voltage / current | nothing — you already have the KPIs |
-| **Sliders / YAML** | assumptions, tier-tagged | nothing — they are your hypotheses |
+| **Thermal hydrogenation to methanol** (default) | conversion, selectivity, space-time yield, hydrogen supply, plant assumptions | loop mass balance → cost → net abatement → abatement cost |
+| **Electrolysis** | faradaic efficiency, cell voltage, plant assumptions | the same economics; no catalyst model |
+| **Oxide surface descriptors** | nothing, or your own table | nine oxides computed with a public interatomic potential, with its measured error |
+| **Literature models** | a catalyst recipe and test conditions | estimates of yield and conversion from two public datasets (1234 and 821 measurements), each with its held-out error; selectivity is withheld because it cannot be predicted |
+| **Scenario file (YAML)** | every input with its tier and source | uncertainty derived from the tiers |
 
-All three converge on the same engine: specific energy → LCOP → net abatement →
-marginal abatement cost, as a Monte-Carlo **distribution**, plus a global
-sensitivity analysis and a plain-language "what to do next".
+The result is a Monte-Carlo **distribution**, a four-state verdict, the value
+each lever must reach, a global sensitivity analysis and an exportable report.
 
-Every performance field records its origin, and the verdict strip states which
-KPIs are model-driven and which are assumed. With nothing loaded it says
-*"no KPI is DFT-driven"* rather than implying otherwise.
+What it does **not** do: predict conversion or selectivity from a surface. A
+pre-registered test of that link gave a negative result
+([docs/OXIDE_DESCRIPTORS.md](docs/OXIDE_DESCRIPTORS.md)). The catalyst enters
+the economics as numbers you enter.
 
 ## The application
 
-Six pages over one shared scenario (sidebar: scenario → decision threshold →
+Seven pages over one shared scenario (sidebar: scenario → decision threshold →
 your data):
 
 | page | question it answers |
 |---|---|
 | **Decision** | Should this route be pursued? Verdict, probabilities, break-even thresholds, the value each lever must reach, plant-scale totals, next steps |
 | **Cost and climate** | Where does the cost come from, how wide is the answer, where is the viable region, which uncertain input drives it |
-| **Compare options** | Saved scenarios, the same route on each grid region, and your measured catalysts — ranked under one carbon price |
-| **Catalyst discovery** | DFT workbook → adsorption energies → cell voltage; next calculation; reliability of the model's error bars |
+| **Compare options** | Saved scenarios and the same route on each grid region, ranked under one carbon price |
+| **Oxide screening** | Surface descriptors of oxides: values, origin, training-domain flag, ranking by windows you state |
+| **Literature models** | What published measurements say about yield and conversion for a catalyst of this kind, and how far to trust it |
 | **Report and export** | Decision brief (Markdown), run manifest (JSON), reloadable scenario (YAML), plotted data, SHA-256 list — one .zip |
 | **Methods and limits** | Equations, verdict convention, evidence status, built-in data and their sources |
 
-Every export carries its inputs with tier and source, the sampled
-distributions, the seed, software versions, the code revision, and the limits
-of the method. See [`CHANGELOG.md`](CHANGELOG.md) for what changed in 0.2.0,
-including two corrections that move numbers.
+Evidence: [thermal engine](docs/VALIDATION_THERMAL.md) ·
+[oxide descriptors and benchmark](docs/OXIDE_DESCRIPTORS.md) ·
+[yield model](docs/PERFORMANCE_MODEL.md) · [electrolysis engine](docs/VALIDATION.md).
+History: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Architecture
 
 ```
 schema.py            value + uncertainty + provenance TIER (the tier IS the noise model)
 config.py            YAML -> (Scenario, ProvenanceRegistry); tiers -> MC distributions
-techno_economic.py   KPI -> LCOP / net-abatement / MAC   (pure functions, scalar + vectorised)
+reactions.py         routes: reaction, process kind, descriptors asked for
+thermal.py           thermal hydrogenation: loop mass balance -> LCOP / net abatement / MAC
+techno_economic.py   electrolysis: KPI -> LCOP / net abatement / MAC
 uncertainty.py       Monte-Carlo propagation + Sobol global sensitivity
-surrogate.py         descriptors -> KPI (mean, std); closed-form Bayesian linear
-calibration*.py      temperature scaling + split conformal, with a train/cal/test gate
-hea.py               multi-sheet DFT workbook loader + CHE reference-frame conversion
-composition.py       alloy composition -> sampled site occupations -> descriptors
-chain.py             composition -> E_ads -> U_L -> V_cell -> Scenario, with provenance
-proxy.py             CHE limiting potential AND the desorption limit
-intake.py            user CSV -> validated Scenario, with sourced defaults flagged
-recommend.py         dominant lever + what to measure next
+descriptors.py       oxide surface descriptors: contract, domain flag, ranking
+performance.py       literature yield model (public measurements), with evaluation
+conversion_model.py  conversion and selectivity from a second public dataset
 decision.py          ONE verdict definition, break-evens, lever targets, plant-scale totals
+recommend.py         dominant lever + what to measure next
 portfolio.py         options side by side: saved scenarios, grid-region sweep
 report.py            run manifest, decision brief, reloadable scenario, export bundle
+validation_thermal.py  check against a published methanol plant
+pipelines/           offline: OC22 benchmark, oxide descriptors, the experiment
 app/streamlit_app.py entry point: inputs -> one Assessment -> shared by all pages
-app/app_pages/       the six pages (draw only; no scientific logic)
+app/app_pages/       the pages (draw only; no scientific logic)
 ```
+
+Legacy, not used by the app: `hea.py`, `composition.py`, `chain.py`, `proxy.py`,
+`surrogate.py`, `calibration*.py` and `app/legacy/` hold the earlier workflow
+for high-entropy-alloy electrocatalysts. They are kept, with their tests and
+[docs/CHAIN_VALIDATION.md](docs/CHAIN_VALIDATION.md), as a record.
 
 ## Key design decisions
 

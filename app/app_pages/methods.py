@@ -128,7 +128,9 @@ with t_evid:
          "status": "documented; DFT geometries, no vacancies"},
         {"part": "Literature yield model",
          "kind": "held-out by publication and by catalyst family",
-         "evidence": "R² 0.27 on unseen publications, 0.05 on an unseen family; "
+         "evidence": "R² 0.37 (0.31 to 0.44 over 50 partitions) on unseen "
+                     "publications, 0.05 on an unseen family; conversion and "
+                     "selectivity models not usable, no estimate offered; "
                      "docs/PERFORMANCE_MODEL.md",
          "status": "documented; weak"},
         {"part": "Oxide descriptors → yield",

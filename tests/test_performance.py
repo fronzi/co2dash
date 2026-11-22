@@ -54,7 +54,7 @@ def evaluation(data):
 
 def test_recorded_results_are_reproduced(evaluation):
     """The numbers in docs/PERFORMANCE_MODEL.md come from this file."""
-    with open(os.path.join(REPO_ROOT, "results", "sty_model_evaluation_2026-11-21.json")) as fh:
+    with open(os.path.join(REPO_ROOT, "results", "sty_model_evaluation_2026-11-22.json")) as fh:
         rec = json.load(fh)
     for scheme in ("random", "by_publication", "by_family"):
         for m in ("median", "linear", "forest"):
@@ -78,12 +78,44 @@ def test_interval_covers_held_out_publications(evaluation):
     assert iv["factor"] > 3            # it is wide, and the docs say so
 
 
+def test_publication_folds_keep_papers_whole_and_do_not_depend_on_sklearn(data):
+    dois = data["doi"].to_numpy()
+    folds = pf.publication_folds(dois, seed=3)
+    assert sorted(np.concatenate([te for _, te in folds])) == list(range(len(dois)))
+    for tr, te in folds:
+        assert not set(dois[tr]) & set(dois[te])
+    again = pf.publication_folds(dois, seed=3)
+    assert all((a[1] == b[1]).all() for a, b in zip(folds, again))
+    other = pf.publication_folds(dois, seed=4)
+    assert any(len(a[1]) != len(b[1]) or (a[1] != b[1]).any() for a, b in zip(folds, other))
+
+
+def test_repeated_partition_record_supports_what_the_app_says():
+    """Reads the recorded 50-partition run (pipelines/repeated_publication_cv.py);
+    does not recompute it. If the record changes, the page and docs must too."""
+    from co2dash import conversion_model as cm
+    for env in ("sklearn-1.7.2", "sklearn-1.9.1"):
+        with open(os.path.join(REPO_ROOT, "results", "repeated_publication_cv_2026-11-22",
+                               env, "summary.json")) as fh:
+            t = json.load(fh)["targets"]
+        assert all(v["partitions_done"] == 50 for v in t.values())
+        assert t["yield"]["forest_beats_median_share"] == 1.0
+        assert 0.3 < t["yield"]["forest"]["r2"]["p05"] and t["yield"]["forest"]["r2"]["p95"] < 0.45
+        assert t["conversion"]["forest_beats_median_share"] < 0.9        # withheld
+        assert t["conversion"]["forest"]["r2"]["p05"] < 0
+        assert t["selectivity"]["half_width_pooled"] > 45                # unusable
+        assert t["yield"]["half_width_pooled"] <= pf.HALF_WIDTH_LOG10 < 0.87
+        for k in ("conversion", "selectivity"):
+            assert t[k]["half_width_pooled"] <= cm.HALF_WIDTH_POINTS[k] + 0.03
+
+
 def test_fit_and_predict(data):
     m = pf.fit(data)
     row = data.iloc[10].to_dict()
     out = m.predict(row)
     assert out["sty_lo"] < out["sty_mg_g_h"] < out["sty_hi"]
     assert out["sty_hi"] / out["sty_mg_g_h"] == pytest.approx(10 ** m.half_width_log10)
+    assert m.half_width_log10 == pf.HALF_WIDTH_LOG10
     assert out["x_per_pass"] == pytest.approx(float(pf.carbon_per_pass(
         out["sty_mg_g_h"], row["ghsv_cm3_g_h"], row["h2_co2"])))
     with pytest.raises(KeyError):

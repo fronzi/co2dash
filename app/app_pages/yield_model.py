@@ -11,12 +11,15 @@ import ui_common as ui
 
 c = ui.ctx()
 RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
-                       "results", "sty_model_evaluation_2026-11-21.json")
+                       "results", "sty_model_evaluation_2026-11-22.json")
+REPEATED = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                        "results", "repeated_publication_cv_2026-11-22",
+                        "sklearn-1.9.1", "summary.json")
 
 st.title("Literature models")
 st.caption(f"Empirical models trained on published measurements of oxide-based "
            f"catalysts: space-time yield here, conversion and selectivity in the "
-           f"third tab. Yield data: {pf.DATA_SOURCE}.")
+           f"third tab, where no estimate is offered. Yield data: {pf.DATA_SOURCE}.")
 
 
 @st.cache_resource(show_spinner="Training on the public data", max_entries=1)
@@ -42,15 +45,30 @@ except (OSError, ValueError) as exc:
     st.error(f"**The public dataset could not be used.** {exc}",
              icon=":material/error:")
     st.stop()
-ev = _evaluation()
-pub, rnd, fam = (ev["schemes"][k]["forest"] for k in ("by_publication", "random", "by_family"))
+
+
+@st.cache_data(show_spinner=False, max_entries=1)
+def _repeated() -> dict:
+    with open(REPEATED) as fh:
+        return json.load(fh)["targets"]
+
+
+def _rng(d: dict, fmt: str = "{:.2f}") -> str:
+    """'median (5th to 95th percentile)' of one repeated-partition statistic."""
+    return f"{fmt.format(d['median'])} ({fmt.format(d['p05'])} to {fmt.format(d['p95'])})"
+
+
+ev, rp = _evaluation(), _repeated()
+rnd, fam = (ev["schemes"][k]["forest"] for k in ("random", "by_family"))
 iv = ev["interval"]
 
 st.warning(
     f"**Read this before using a number from this page.** For a catalyst from a "
-    f"publication the model has not seen, it explains {pub['r2']:.0%} of the "
-    f"variance of log STY and is within a factor of 2 for {pub['within_factor_2']:.0%} "
-    f"of measurements. The 90% interval is a factor of {iv['factor']:.1f} either "
+    f"publication the model has not seen, R² of log STY is "
+    f"{_rng(rp['yield']['forest']['r2'])} over {rp['yield']['partitions_done']} "
+    f"ways of holding publications out (median, 5th to 95th percentile), and the "
+    f"typical error is a factor of {10 ** rp['yield']['forest']['mae']['median']:.1f}. "
+    f"The 90% interval is a factor of {10 ** model.half_width_log10:.1f} either "
     f"way. For a catalyst family it has not seen, it is no better than quoting "
     f"the median of the data (R² {fam['r2']:.2f}). The {rnd['r2']:.0%} obtained on "
     f"a random split is not a measure of this: it mixes measurements from the "
@@ -137,7 +155,7 @@ with t_eval:
     st.markdown("**Held-out performance**, in log₁₀ of the yield. Three ways of "
                 "holding data out; the second is the one that matches a new catalyst.")
     LAB = {"random": "random 5-fold (same papers on both sides)",
-           "by_publication": "by publication (5 folds, unseen papers)",
+           "by_publication": "by publication (unseen papers; one partition of 50)",
            "by_family": "by family (unseen catalyst family)"}
     NAME = {"median": "median of the training data", "linear": "linear model",
             "forest": "random forest (used here)"}
@@ -148,6 +166,17 @@ with t_eval:
                   for s in LAB for m in NAME], hide_index=True, width="stretch",
                  column_config={"within a factor 2": st.column_config.ProgressColumn(
                      "within a factor 2", min_value=0.0, max_value=1.0, format="percent")})
+    yr = rp["yield"]
+    st.markdown(f"**Unseen publications, {yr['partitions_done']} partitions.** One "
+                "partition is one draw: the score moves with which papers fall "
+                "in the same fold. Median, with the 5th to 95th percentile.")
+    st.dataframe([{"model": NAME[m], "R²": _rng(yr[m]["r2"]),
+                   "mean |error| (log₁₀)": _rng(yr[m]["mae"])} for m in NAME],
+                 hide_index=True, width="stretch")
+    st.caption(f"The forest beats the median of the training data in "
+               f"{yr['forest_beats_median_share']:.0%} of the partitions. Interval "
+               f"coverage over the partitions: {_rng(yr['coverage'], '{:.1%}')}, "
+               f"nominal {iv['nominal']:.0%}.")
     st.markdown("**Unseen family, one at a time** (random forest)")
     st.dataframe([{"family held out": f, "measurements": v["n"], "R²": round(v["r2"], 2),
                    "mean |error| (log₁₀)": round(v["mae_log10"], 2),
@@ -155,13 +184,14 @@ with t_eval:
                   for f, v in ev["schemes"]["by_family"]["forest_per_family"].items()],
                  hide_index=True, width="stretch")
     st.caption(
-        f"Interval: split-conformal on by-publication residuals; nominal "
-        f"{iv['nominal']:.0%}, observed on held-out publications "
-        f"{iv['coverage_held_out']:.1%} (by family: "
+        f"Interval: 90% quantile of the absolute held-out error, pooled over the "
+        f"{yr['partitions_done']} partitions. On the single partition of the first "
+        f"table, coverage by family: "
         + ", ".join(f"{k} {v:.0%}" for k, v in iv["coverage_by_family"].items())
-        + "). Hyperparameters were fixed in advance and not tuned. Results "
-        "recorded on 2026-11-21 in `results/`; `tests/test_performance.py` "
-        "recomputes them. Details and limits: `docs/PERFORMANCE_MODEL.md`.")
+        + ". Hyperparameters were fixed in advance and not tuned. Results "
+        "recorded on 2026-11-22 in `results/`; `tests/test_performance.py` "
+        "recomputes the single-partition ones. Details and limits: "
+        "`docs/PERFORMANCE_MODEL.md`.")
     st.caption(f"{ev['data']['x_per_pass_above_1']} of {ev['data']['rows']} rows give "
                f"a per-pass value above 1 under the no-inert, 273.15 K assumptions, "
                f"so those assumptions do not hold for every row. All rows are kept.")
@@ -169,13 +199,7 @@ with t_eval:
 
 # ------------------------------------------------ conversion and selectivity
 XS_RESULTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
-                          "results", "conversion_selectivity_evaluation_2026-11-22.json")
-
-
-@st.cache_resource(show_spinner="Training on the second public dataset", max_entries=1)
-def _conversion_model():
-    d = cm.load_dataset()
-    return cm.fit("conversion", d), d
+                          "results", "conversion_selectivity_evaluation_2026-11-22_v2.json")
 
 
 @st.cache_data(show_spinner=False, max_entries=1)
@@ -188,89 +212,53 @@ with t_xs:
     st.caption(f"A second public dataset reports the two quantities the economics "
                f"need directly. Data: {cm.DATA_SOURCE}.")
     try:
-        xmodel, xdata = _conversion_model()
         xev = _xs_evaluation()
     except (OSError, ValueError) as exc:
-        st.error(f"**The second dataset could not be used.** {exc}", icon=":material/error:")
+        st.error(f"**The evaluation record could not be read.** {exc}",
+                 icon=":material/error:")
         st.stop()
-    cp, sp = (xev[k]["schemes"]["by_publication"] for k in ("conversion", "selectivity"))
+    cr, sr = rp["conversion"], rp["selectivity"]
     st.warning(
-        f"**Selectivity cannot be predicted from these data, and no estimate is "
-        f"offered.** For a catalyst from an unseen publication the model is no "
-        f"better than quoting the median: mean error {sp['forest']['mae_points']:.0f} "
-        f"points against {sp['median']['mae_points']:.0f}, R² {sp['forest']['r2']:.2f}. "
-        f"**Conversion is weakly predictable:** mean error "
-        f"{cp['forest']['mae_points']:.1f} points against {cp['median']['mae_points']:.1f} "
-        f"for the median, R² {cp['forest']['r2']:.2f}, 90% interval "
-        f"±{xev['conversion']['interval']['half_width_points']:.1f} points. On a random "
-        f"split both look good (R² {xev['conversion']['schemes']['random']['forest']['r2']:.2f} "
-        f"and {xev['selectivity']['schemes']['random']['forest']['r2']:.2f}); that is "
+        f"**Neither conversion nor selectivity is estimated here.** Over "
+        f"{cr['partitions_done']} ways of holding publications out, the conversion "
+        f"model beats the median of the training data in only "
+        f"{cr['forest_beats_median_share']:.0%} of them (R² {_rng(cr['forest']['r2'])}; "
+        f"mean error {_rng(cr['forest']['mae'], '{:.1f}')} points against "
+        f"{cr['median']['mae']['median']:.1f} for the median). The selectivity model "
+        f"beats the median in {sr['forest_beats_median_share']:.0%}, but by little: "
+        f"R² {_rng(sr['forest']['r2'])}, mean error {_rng(sr['forest']['mae'], '{:.0f}')} "
+        f"points against {sr['median']['mae']['median']:.0f}, and a 90% interval of "
+        f"±{sr['half_width_pooled']:.0f} points, which is most of the 0–100 scale. "
+        f"On a random split both look good (R² "
+        f"{xev['conversion']['schemes']['random']['forest']['r2']:.2f} and "
+        f"{xev['selectivity']['schemes']['random']['forest']['r2']:.2f}); that is "
         f"measurements from one paper on both sides.", icon=":material/warning:")
+    st.info("An earlier version of this page estimated conversion and quoted R² "
+            "0.22 on unseen publications. That figure came from a single "
+            "partition and was a favourable draw; the estimate has been withdrawn.",
+            icon=":material/history:")
 
-    def _lv(col):
-        return ["none"] + [x for x in xmodel.encoder.levels[col] if x != "none"]
-
-    _acts = [x for x in _lv("active_comp_1") if x != "none"]
-    act = st.selectbox("Active component", _acts,
-                       index=_acts.index("In2O3") if "In2O3" in _acts else 0, key="xs_act")
-    xsub = xdata[xdata["active_comp_1"] == act]
-    xmed = xsub[list(cm.NUMERIC)].median()
-
-    def _m(col, fallback):
-        v = xmed[col]
-        return float(v) if v == v else float(fallback)
-
-    def _mode(col):
-        v = xsub[col].mode().iloc[0]
-        return v if v in _lv(col) else "none"
-
-    with st.form("xs_form", border=True):
-        st.caption(f"Starting values are the medians of the {len(xsub)} measurements "
-                   f"with this active component. They describe the data.")
-        a, b, c3 = st.columns(3)
-        xrow = {"active_comp_1": act}
-        xrow["active_1_percent"] = a.number_input("Active component (wt%)", 0.0, 100.0,
-                                                  _m("active_1_percent", 10.0), 1.0)
-        xrow["active_comp_2"] = b.selectbox("Second component", _lv("active_comp_2"),
-                                            index=_lv("active_comp_2").index(_mode("active_comp_2")))
-        xrow["support_comp_1"] = c3.selectbox("Support", _lv("support_comp_1"),
-                                              index=_lv("support_comp_1").index(_mode("support_comp_1")))
-        xrow["catalyst_surface_area_m2_g"] = a.number_input(
-            "Surface area (m²/g)", 1.0, 400.0, _m("catalyst_surface_area_m2_g", 60.0), 5.0)
-        xrow["temperature_k"] = b.number_input("Reaction temperature (K)", 400.0, 700.0,
-                                               _m("temperature_k", 523.0), 5.0)
-        xrow["pressure_bar"] = c3.number_input("Pressure (bar)", 0.4, 100.0,
-                                               _m("pressure_bar", 30.0), 1.0)
-        xrow["pH2_pCO2_ratio"] = a.number_input("H₂/CO₂ in the feed", 1.0, 10.0,
-                                                _m("pH2_pCO2_ratio", 3.0), 0.5)
-        xrow["GHSV_nlph_gcat"] = b.number_input("GHSV (NL/h/g catalyst)", 0.5, 250.0,
-                                                _m("GHSV_nlph_gcat", 10.0), 1.0)
-        xgo = st.form_submit_button("Estimate conversion", type="primary",
-                                    icon=":material/query_stats:")
-    if xgo:
-        st.session_state["xs_out"] = xmodel.predict(xrow)
-    xo = st.session_state.get("xs_out")
-    if xo:
-        with st.container(horizontal=True):
-            st.metric("CO₂ conversion per pass (%)", f"{xo['value']:.1f}", border=True)
-            st.metric("90% interval (%)", f"{xo['lo']:.1f} – {xo['hi']:.1f}", border=True)
-        for m in xo["outside_training"]:
-            st.warning(f"Outside the data: {m}.", icon=":material/explore_off:")
-        st.caption("Not fed into the verdict. Second-component and support "
-                   "percentages not asked here are treated as not reported. "
-                   "Nothing checks the value against thermodynamic equilibrium.")
-
-    st.markdown("**Held-out performance**, in percentage points.")
-    LABX = {"random": "random 5-fold", "by_publication": "by publication (unseen papers)",
-            "by_family": "by active component (unseen family)"}
     NAMEX = {"median": "median of the training data", "linear": "linear model",
              "forest": "random forest"}
+    st.markdown(f"**Unseen publications, {cr['partitions_done']} partitions**, in "
+                "percentage points. Median, with the 5th to 95th percentile.")
+    st.dataframe([{"target": tgt, "model": NAMEX[m], "R²": _rng(rp[tgt][m]["r2"]),
+                   "mean |error| (points)": _rng(rp[tgt][m]["mae"], "{:.1f}")}
+                  for tgt in ("conversion", "selectivity") for m in NAMEX],
+                 hide_index=True, width="stretch")
+
+    st.markdown("**Other ways of holding data out** (one partition each).")
+    LABX = {"random": "random 5-fold", "by_family": "by active component (unseen family)"}
     st.dataframe([{"target": tgt, "held out": LABX[s], "model": NAMEX[m],
                    "R²": round(xev[tgt]["schemes"][s][m]["r2"], 2),
                    "mean |error| (points)": round(xev[tgt]["schemes"][s][m]["mae_points"], 1)}
                   for tgt in ("conversion", "selectivity") for s in LABX for m in NAMEX],
                  hide_index=True, width="stretch")
-    st.caption("Same forest, baselines, splits and interval method as the yield "
-               "model; targets untransformed. Recorded 2026-11-22 in `results/`; "
-               "`tests/test_conversion_model.py` recomputes them. Details: "
-               "`docs/PERFORMANCE_MODEL.md`.")
+    st.caption("Same forest, baselines and interval method as the yield model; "
+               "targets untransformed. The rule was fixed before the 50-partition "
+               "run: estimate a quantity only if the forest beats the median in at "
+               "least 90% of partitions. Conversion fails it. Selectivity passes "
+               "it, and is withheld all the same because its interval is too wide "
+               "to use; that second choice was made after seeing the result. "
+               "Recorded 2026-11-22 in `results/repeated_publication_cv_2026-11-22/`. "
+               "Details: `docs/PERFORMANCE_MODEL.md`.")

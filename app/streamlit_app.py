@@ -270,6 +270,16 @@ with st.sidebar:
         _q = _e["grid_intensity"]
         st.caption(f"**{_e['name']}**: {_q.value:.3f} kg CO₂/kWh. Source: {_q.source}")
         scenario_label += f" · grid: {_e['name']}"
+    _istar = base.evaluate()["breakeven_grid_intensity"]
+    if _istar == _istar and 0 < _istar < float("inf"):
+        _side = "below" if base.grid_intensity < _istar else "above"
+        st.caption(f"Break-even for this scenario: **{_istar:.3f} kg CO₂/kWh**. The "
+                   f"electricity is at {base.grid_intensity:.3f}, {_side} it: "
+                   + ("the route can remove CO₂." if _side == "below" else
+                      "the route emits more CO₂ than it stores."))
+    else:
+        st.caption("No electricity carbon intensity gives a net removal with "
+                   "these inputs.")
 
     st.subheader("2 · Decision threshold", divider="gray")
     carbon_price_t = st.slider(

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.6.1 — 2026-11-22
+
+### Corrected
+- **By-publication scores of the literature models.** They came from a single
+  partition of the publications, which depended on the scikit-learn version.
+  Re-evaluated over 50 version-independent partitions
+  (`pipelines/repeated_publication_cv.py`). Yield: R² 0.37 (0.31 to 0.44),
+  interval a factor of 7.3 (was 0.27 and 8.7). Conversion: R² 0.09 (−0.17 to
+  0.25), beats the median in 76% of partitions; **the conversion estimate is
+  withdrawn from the app**. Selectivity stays withheld.
+- **Grid carbon intensities** checked against their sources: India 0.708 (was
+  0.713, the 2023 value), NSW 0.64 (was 0.66, the 2024–25 factor), Germany's
+  source named (UBA; direct CO₂, a different basis from Ember), and the
+  dedicated-renewable entry split into solar PV 0.048 and onshore wind 0.011
+  (IPCC AR5 Annex III medians).
+
+### Added
+- The break-even electricity carbon intensity is shown under the region menu.
+- Example scenario files with different outcomes and example descriptor tables
+  in `examples/`.
+
 ## 0.6.0 — 2026-11-22
 
 The application is structured around metal oxides only.

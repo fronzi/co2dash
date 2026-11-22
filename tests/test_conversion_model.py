@@ -48,7 +48,7 @@ def evaluation(data):
 
 def test_recorded_results_are_reproduced(evaluation):
     with open(os.path.join(REPO_ROOT, "results",
-                           "conversion_selectivity_evaluation_2026-11-22.json")) as fh:
+                           "conversion_selectivity_evaluation_2026-11-22_v2.json")) as fh:
         rec = json.load(fh)
     for t in ("conversion", "selectivity"):
         for s in ("random", "by_publication", "by_family"):
@@ -61,9 +61,9 @@ def test_the_claims_the_app_makes_hold(evaluation):
     """If these change, the page text and the documentation must change too."""
     c, s = evaluation["conversion"]["schemes"], evaluation["selectivity"]["schemes"]
     assert c["random"]["forest"]["r2"] > 0.8 and s["random"]["forest"]["r2"] > 0.7
-    assert 0.0 < c["by_publication"]["forest"]["r2"] < 0.4            # weak
-    assert c["by_publication"]["forest"]["mae_points"] < c["by_publication"]["median"]["mae_points"]
-    assert s["by_publication"]["forest"]["r2"] < 0.1                  # no skill
+    # one publication partition is one draw; the claim about unseen publications
+    # rests on 50 of them (test_performance.py reads that record)
+    assert c["by_publication"]["forest"]["r2"] < 0.3 and s["by_publication"]["forest"]["r2"] < 0.3
     assert c["by_family"]["forest"]["r2"] < 0 and s["by_family"]["forest"]["r2"] < 0
 
 

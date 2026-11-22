@@ -1,0 +1,36 @@
+# Methanol plant of Perez-Fortes & Tzimas, JRC EUR 27629 EN (2016), from co2dash.validation_thermal.jrc_scenario(). Prices are EUR 2014 as published: read every '$' the app shows as EUR 2014.
+# CHANGED: dedicated onshore wind, 0.011 kg CO2e/kWh (IPCC AR5 WGIII Annex III, lifecycle median). Electricity price as published (95.09 EUR/MWh).
+# Plain scalars: no uncertainty or source was declared. On reload each is treated as tier ESTIMATED (40% relative floor). Add {value, std, tier, source} to make it defensible.
+reaction: methanol_thermal
+co2_conversion: 0.22
+selectivity: 0.9545454545454545
+space_time_yield: 1.2381930078605314
+catalyst_lifetime_h: 8000.0
+purge_fraction: 0.01672128601382306
+pressure_bar: 78.0
+p_feed_co2_bar: 78.0
+p_feed_h2_bar: 78.0
+loop_pressure_drop_bar: 0.0
+compression_temperature_k: 311.15
+compressor_efficiency: 1.0
+e_elec_other: 0.177
+h2_elec_kwh_per_kg: 58.70754535325437
+capex_total: 565000000.0
+annual_production_kg: 440796710.7983492
+opex_fix_per_yr: 31000000.0
+disc_rate: 0.08
+lifetime_yr: 20.0
+c_co2: 0.0384
+c_elec: 0.09509000000000001
+c_h2: 0.0
+c_catalyst: 95.2
+lcop_conventional: 0.35
+grid_intensity: 0.011
+h2_carbon_intensity: 0.0
+e_capture: 0.0
+e_process: 0.0
+release_fraction: 0.0
+other_variable_cost: -0.08198990000000002
+heat_kwh_per_kg: 0.0
+c_heat: 0.0
+heat_carbon_intensity: 0.0

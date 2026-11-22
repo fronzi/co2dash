@@ -59,24 +59,6 @@ def provenance_note(c: dict) -> None:
                    "shows surface descriptors but does not turn them into "
                    "performance.")
         return
-    origin = c["kpi_origin"]
-    dft = sorted(k for k, v in origin.items() if v == "DFT")
-    assumed = sorted(k for k, v in origin.items() if v != "DFT")
-    if c["chain_unsourced"]:
-        st.error(
-            "**These numbers are not quotable.** The cell voltage comes from a "
-            "limiting potential fixed by an anchor with no source. The anchor "
-            "adds one constant to every U_L, so the abatement cost moves rigidly "
-            "with a value nobody has cited. Rankings between compositions are "
-            "unaffected. Give a cited anchor, or your own gas-phase reference "
-            "energies in absolute mode.", icon=":material/report:")
-    if dft:
-        st.caption(f"Origin of the performance inputs — **model-derived (DFT "
-                   f"surrogate):** {', '.join(dft)} ({c['chain_label']}). "
-                   f"**Assumed by you:** {', '.join(assumed)}. Faradaic efficiency "
-                   f"is never predicted.")
-    else:
-        st.caption("Origin of the performance inputs — **all assumed by you** "
-                   "(levers or scenario file). No number on this page comes from "
-                   "a catalyst model. The *Catalyst discovery* page can derive "
-                   "the cell voltage from a DFT workbook.")
+    st.caption("Origin of the performance inputs — **all assumed by you** "
+               "(levers or scenario file): faradaic efficiency and cell voltage. "
+               "No number on this page comes from a catalyst model.")

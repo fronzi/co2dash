@@ -103,7 +103,7 @@ def test_every_page_renders_with_all_three_inputs_loaded(page):
     at = _fresh()
     _upload(at, "yaml_up", _example("example_SCENARIO_CO2-to-CO.yaml")).run()
     _upload(at, "ud_csv", _example("test_kit", "measurements_edge_cases.csv"))
-    _upload(at, "dft", _example("test_kit", "SYNTHETIC_HEA_workbook.xlsx"))
+    _upload(at, "desc", _example("test_kit", "SYNTHETIC_oxide_descriptors.csv"))
     at.run()
     if page != "decision":
         at.switch_page(os.path.join("app_pages", f"{page}.py")).run()
@@ -111,7 +111,7 @@ def test_every_page_renders_with_all_three_inputs_loaded(page):
     c = at.session_state["ctx"]
     assert c["registry"] is not None
     assert c["assessment"].distribution_basis == "data tiers"
-    assert {f["role"] for f in c["files"]} == {"scenario", "measurements", "DFT workbook"}
+    assert {f["role"] for f in c["files"]} == {"scenario", "measurements", "oxide descriptors"}
     assert all(len(f["sha256"]) == 64 for f in c["files"])
 
 
@@ -135,14 +135,6 @@ def test_a_broken_scenario_file_is_rejected_loudly_and_not_used(tmp_path):
     assert c["warnings"]                       # carried into the exported report
 
 
-def test_synthetic_workbook_is_labelled_synthetic():
-    at = _fresh()
-    _upload(at, "dft", _example("test_kit", "SYNTHETIC_HEA_workbook.xlsx")).run()
-    at.switch_page(os.path.join("app_pages", "discovery.py")).run()
-    assert not at.exception
-    assert any("Synthetic demonstration workbook" in w.value for w in at.warning)
-
-
 def test_measured_rows_with_errors_are_excluded_not_repaired():
     at = _fresh()
     _upload(at, "ud_csv", _example("test_kit", "measurements_edge_cases.csv")).run()
@@ -151,52 +143,6 @@ def test_measured_rows_with_errors_are_excluded_not_repaired():
     assert any("impossible-FE" in e.value and "not evaluated" in e.value for e in at.error)
     assert all("impossible-FE" not in r["option"]
                for r in at.session_state["measured_rows"])
-
-
-def _discovery():
-    at = _fresh()
-    _upload(at, "dft", _example("test_kit", "SYNTHETIC_HEA_workbook.xlsx")).run()
-    at.switch_page(os.path.join("app_pages", "discovery.py")).run()
-    return at
-
-
-def _press_predict(at):
-    next(b for b in at.button if b.label == "Predict").click().run()
-    return at
-
-
-def test_relative_mode_derives_no_voltage_and_keeps_the_assumed_one():
-    at = _press_predict(_discovery())
-    assert not at.exception, [e.value for e in at.exception]
-    assert at.session_state["chain_result"]["res"].v_cell is None
-    assert "chain_v_cell" not in at.session_state
-    assert at.session_state["ctx"]["kpi_origin"]["cell_voltage"] == "assumed"
-
-
-def test_unsourced_anchor_drives_the_verdict_but_is_flagged_unquotable():
-    at = _discovery()
-    mode = next(g for g in at.button_group if g.label == "Energy reference")
-    mode.set_value("anchored").run()
-    _press_predict(at)
-    assert not at.exception, [e.value for e in at.exception]
-    res = at.session_state["chain_result"]["res"]
-    c = at.session_state["ctx"]
-    if res.v_cell is None:                      # desorption/None branch: nothing pushed
-        assert c["kpi_origin"]["cell_voltage"] == "assumed"
-        return
-    assert c["base"].cell_voltage == pytest.approx(res.v_cell)
-    assert c["kpi_origin"]["cell_voltage"] == "DFT"
-    assert c["chain_unsourced"] is True and c["warnings"]
-
-
-def test_absolute_mode_refuses_placeholder_zero_energies():
-    at = _discovery()
-    mode = next(g for g in at.button_group if g.label == "Energy reference")
-    mode.set_value("absolute").run()
-    _press_predict(at)
-    assert not at.exception
-    assert any("Not computed" in e.value for e in at.error)
-    assert "chain_v_cell" not in at.session_state
 
 
 # ------------------------------------------------------- thermal hydrogenation
@@ -213,6 +159,7 @@ def test_the_app_opens_on_thermal_hydrogenation_and_shows_the_core_numbers():
     assert shown["H₂ fed (kg/kg)"] == f"{a.kpis['h2_feed_kg_per_kg']:.3f}"
     assert set(c["kpi_origin"].values()) == {"assumed"}
     assert not any(u.key in ("dft", "ud_csv") for u in at.sidebar.file_uploader)
+    assert set(c) >= {"descriptors"} and "dft" not in c
 
 
 def test_purchased_hydrogen_removes_the_electrolysis_electricity():
@@ -286,3 +233,29 @@ def test_oxide_screening_opens_on_the_built_in_table_with_its_warning():
     shown = {m.label: m.value for m in at.metric}
     assert shown["Surfaces"] == "9"
     assert at.session_state["ctx"]["files"] == []          # nothing was uploaded
+
+
+def test_no_alloy_workflow_is_reachable_from_the_app():
+    """The app is about metal oxides. The alloy page is parked in app/legacy."""
+    for process in ("Thermal hydrogenation", "Electrolysis"):
+        at = _fresh(process)
+        assert not any(u.key == "dft" for u in at.sidebar.file_uploader)
+        at.switch_page(os.path.join("app_pages", "discovery.py")).run()
+        assert not at.exception, [e.value for e in at.exception]
+        assert at.title[0].value == "Oxide screening"
+        text = " ".join(m.value for m in list(at.markdown) + list(at.caption)).lower()
+        assert "alloy" not in text and "workbook" not in text
+    assert not os.path.exists(os.path.join(REPO_ROOT, "app", "app_pages", "hea_discovery.py"))
+
+
+def test_conversion_is_estimated_and_selectivity_is_withheld():
+    pytest.importorskip("sklearn")
+    at = _fresh("Thermal hydrogenation", timeout=180)
+    at.switch_page(os.path.join("app_pages", "yield_model.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("no estimate is" in w.value and "Selectivity" in w.value for w in at.warning)
+    next(b for b in at.button if b.label == "Estimate conversion").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    out = at.session_state["xs_out"]
+    assert 0 <= out["lo"] <= out["value"] <= out["hi"] <= 100
+    assert not any("selectivity" in m.label.lower() for m in at.metric)

@@ -87,3 +87,85 @@ More publications per family, and features that describe the active site
 instead of the recipe. Surface descriptors could be such features, but only for
 catalysts that have both a measured yield and a computed surface: that table
 does not exist yet.
+
+
+---
+
+# Conversion and selectivity (second dataset)
+
+Reproduce: `python -c "from co2dash.conversion_model import evaluate; print(evaluate('conversion'))"`.
+Recorded results: `results/conversion_selectivity_evaluation_2026-11-22.json`;
+`tests/test_conversion_model.py` recomputes them.
+
+## Data
+
+Toldy, Krejčí, Santasalo-Aarnio, Rinke & Pisal, *TheMeCat*, Sci. Data (2025),
+doi:10.1038/s41597-025-06482-8; data Zenodo doi:10.5281/zenodo.17085762 v1.0,
+CC BY 4.0. The file has 1124 lines, 303 of them empty: 821 measurements from 52
+publications. CO2 conversion is reported for 805 rows and methanol selectivity
+for 779. Reported yield equals conversion × selectivity to within 0.01 point
+(median), so the three columns are consistent. 12 of the 52 publications are
+also in the Suvarna dataset.
+
+## Method
+
+Identical to the yield model: same forest and fixed hyperparameters, same
+baselines, same three hold-out schemes, same conformal interval. Fixed before
+any held-out score was seen: targets in percentage points, untransformed;
+missing numeric features flagged, not imputed; no row dropped for being zero.
+
+## Results, CO2 conversion (median 6.4%, sd 8.5 points)
+
+| held out | model | R² | mean abs. error (points) |
+|---|---|---|---|
+| random 5-fold | median | -0.06 | 5.6 |
+| random 5-fold | linear | 0.71 | 3.3 |
+| random 5-fold | forest | 0.87 | 2.0 |
+| by publication | median | -0.06 | 5.7 |
+| by publication | linear | -0.29 | 7.5 |
+| by publication | forest | 0.22 | 4.8 |
+| by active component | median | -0.17 | 6.0 |
+| by active component | linear | -0.92 | 9.4 |
+| by active component | forest | -0.28 | 6.5 |
+
+90% interval: ±9.5 points; coverage on held-out publications 89.3%.
+
+## Results, methanol selectivity (median 65%, sd 30.7 points)
+
+| held out | model | R² | mean abs. error (points) |
+|---|---|---|---|
+| random 5-fold | median | -0.02 | 25.4 |
+| random 5-fold | linear | 0.69 | 12.6 |
+| random 5-fold | forest | 0.80 | 8.8 |
+| by publication | median | -0.10 | 26.4 |
+| by publication | linear | -0.34 | 26.6 |
+| by publication | forest | -0.04 | 24.7 |
+| by active component | median | -0.37 | 29.2 |
+| by active component | linear | -0.68 | 32.5 |
+| by active component | forest | -0.18 | 27.2 |
+
+90% interval: ±53 points; coverage 88.2%.
+
+## Reading
+
+- **Selectivity cannot be predicted from these data.** On unseen publications
+  the forest is no better than the median (24.7 against 26.4 points, R² −0.04),
+  and its interval, ±53 points, covers most of the 0–100 range. The app shows
+  the evaluation and offers no selectivity estimate.
+- **Conversion is weakly predictable.** On unseen publications R² is 0.22 and
+  the mean error 4.8 points, against 5.6 for the median. With a median
+  conversion of 6.4%, an error of 4.8 points is most of the value. The app
+  offers the estimate with its ±9.5-point interval and does not feed it into
+  the verdict.
+- **On an unseen active component both fail** (R² below zero): the model
+  carries the level of the families it knows into the one it does not.
+- The linear model is worse than the median off the random split. With targets
+  in raw points it extrapolates badly; this is reported, not fixed.
+- The pattern is the one seen for the yield: 0.87 and 0.80 on a random split,
+  near zero where it matters.
+
+## What this means for the tool
+
+Neither dataset supports predicting the two catalyst levers of the economics
+(conversion and selectivity) for a new catalyst from its recipe. They remain
+inputs. The estimate for conversion is a prior, to be replaced by a measurement.

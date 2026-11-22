@@ -25,6 +25,7 @@ source into this code base).
 | file | source | licence | note |
 |---|---|---|---|
 | `data/public/suvarna2022_methanol_sty.xlsx` | Suvarna, Araújo, Pérez-Ramírez, Appl. Catal. B 315, 121530 (2022); Zenodo doi:10.5281/zenodo.6541445 | CC BY 4.0 (Zenodo record) | unmodified; sha256 `c7cc0123…f99cb9`; attribution shown in the app |
+| `data/public/TheMeCat_v1.csv` | Toldy et al., Sci. Data (2025), doi:10.1038/s41597-025-06482-8; Zenodo doi:10.5281/zenodo.17085762 v1.0 | CC BY 4.0 (Zenodo record). The ARTICLE is CC BY-NC-ND: do not reuse its text or figures | unmodified; sha256 `46000f00…03dfbd` |
 | grid intensities in `energy.py` | sources cited per entry | as cited | static values |
 | `data/public/oxide_descriptors_uma-s-1p2p1-oc22_v2.csv` | computed in this project with UMA-S-1.2.1 on Materials Project structures | see open question 5 | values produced by a model under the FAIR Chemistry License |
 | `results/oc22_benchmark/structures.extxyz` | 778 structures from OC22 (Tran et al. 2023) | CC BY 4.0 | subset, converted to extxyz |

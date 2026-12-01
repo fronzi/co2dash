@@ -50,7 +50,8 @@ brief = brief.rstrip("\n") + "\n\n" + headroom_markdown(_hr, c["carbon_price"] *
 extra = {}
 for key, fname in (("compare_rows", "comparison_saved_scenarios.csv"),
                    ("region_rows", "comparison_grid_regions.csv"),
-                   ("measured_rows", "comparison_measured_catalysts.csv")):
+                   ("measured_rows", "comparison_measured_catalysts.csv"),
+                   ("pilot_rows", "pilot_catalysts.csv")):
     rows = st.session_state.get(key)
     if rows:
         extra[fname] = _rows_csv(rows)

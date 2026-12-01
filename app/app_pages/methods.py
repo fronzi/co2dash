@@ -121,11 +121,11 @@ with t_evid:
          "evidence": "Independent re-implementation of Jouny, Luc & Jiao (2018) and "
                      "comparison with Osorio-Tejada et al. (2024); docs/VALIDATION.md",
          "status": "documented"},
-        {"part": "Public interatomic potentials on oxide surfaces",
-         "kind": "validation on 400 OC22 pairs (nothing fitted)",
-         "evidence": "UMA 0.14–0.23 eV, MACE 0.42–0.60 eV centred error on unseen "
-                     "materials; docs/OXIDE_DESCRIPTORS.md",
-         "status": "documented; DFT geometries, no vacancies"},
+        {"part": "Oxide surface descriptors",
+         "kind": "extracted from public DFT data (OC22), no calculation",
+         "evidence": "15,162 values on 9,085 surfaces of 3,032 oxides; 400 values "
+                     "re-derived independently agree exactly; docs/OC22_DFT_TABLE.md",
+         "status": "documented; one sampled site, no vacancies"},
         {"part": "Literature yield model",
          "kind": "held-out by publication and by catalyst family",
          "evidence": "R² 0.37 (0.31 to 0.44 over 50 partitions) on unseen "

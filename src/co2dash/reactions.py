@@ -35,6 +35,14 @@ THERMAL = "thermal"
 RXN_METHANOL_THERMAL = Reaction(
     name="CO2 + 3 H2 -> CH3OH + H2O (thermal)", n_electrons=0,
     molar_mass_prod=0.03204, co2_per_prod_mol=1.0, h2_per_prod_mol=3.0)
+# Sabatier methanation and reverse water-gas shift (molar masses 16.043 and
+# 28.010 g/mol).
+RXN_METHANE_THERMAL = Reaction(
+    name="CO2 + 4 H2 -> CH4 + 2 H2O (thermal)", n_electrons=0,
+    molar_mass_prod=0.016043, co2_per_prod_mol=1.0, h2_per_prod_mol=4.0)
+RXN_CO_THERMAL = Reaction(
+    name="CO2 + H2 -> CO + H2O (thermal)", n_electrons=0,
+    molar_mass_prod=0.028010, co2_per_prod_mol=1.0, h2_per_prod_mol=1.0)
 
 
 @dataclass(frozen=True)
@@ -55,6 +63,12 @@ ROUTES: Dict[str, Route] = {r.key: r for r in (
     Route("methanol_thermal", "Methanol, thermal hydrogenation (CO₂ + 3 H₂)",
           THERMAL, RXN_METHANOL_THERMAL, "methanol",
           descriptors=("dE_vacO", "dE_H", "dE_OH", "dE_CO")),
+    Route("methane_thermal", "Methane, thermal hydrogenation (CO₂ + 4 H₂)",
+          THERMAL, RXN_METHANE_THERMAL, "methane",
+          descriptors=("dE_H", "dE_OH", "dE_CO")),
+    Route("co_thermal", "CO, reverse water-gas shift (CO₂ + H₂)",
+          THERMAL, RXN_CO_THERMAL, "co",
+          descriptors=("dE_H", "dE_OH", "dE_CO")),
     Route("co", "CO, electrolysis (2 e⁻)", ELECTROCHEMICAL, RXN_CO, "co",
           descriptors=("E_ads_COOH", "E_ads_CO")),
     Route("formate", "Formate, electrolysis (2 e⁻)", ELECTROCHEMICAL, RXN_FORMATE,

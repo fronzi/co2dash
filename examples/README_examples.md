@@ -34,17 +34,16 @@ plain numbers, so on loading every value is treated as an estimate with a 40%
 spread; the probabilities reflect that, not a measured uncertainty.
 
 **Oxide descriptor tables** — sidebar, "Oxide surface descriptors (.csv)". Every
-row is copied unchanged from the table computed in this project with a public
-model (`data/public/oxide_descriptors_uma-s-1p2p1-oc22_v2.csv`). The files
+row is copied unchanged from the DFT table extracted from OC22
+(`data/public/oc22_dft_surface_table.csv`, `docs/OC22_DFT_TABLE.md`). The files
 differ only in which rows they contain.
 
-| File | Rows | Surfaces | Complete for the thermal route |
+| File | What it holds | Rows | Surfaces |
 |---|---|---|---|
-| `example_DESCRIPTORS_A_complete_surfaces.csv` | 28 | 7 | 7 |
-| `example_DESCRIPTORS_B_active_oxides.csv` (In₂O₃, ZnO, ZrO₂) | 12 | 3 | 3 |
-| `example_DESCRIPTORS_C_benchmarked_only.csv` (no oxygen-vacancy rows) | 25 | 9 | 0 |
+| `example_DESCRIPTORS_A_Zn-Zr_oxides.csv` | oxides of Zn and/or Zr only | 117 | 63 |
+| `example_DESCRIPTORS_B_Ga-containing_CO-H-OH.csv` | oxides containing Ga; dE_CO, dE_H, dE_OH | 181 | 152 |
+| `example_DESCRIPTORS_C_binary_oxides_CO.csv` | dE_CO on every binary oxide | 216 | 216 |
 
 The values are total-energy differences without a gas-phase reference, not
-adsorption energies, and they did not improve the yield model
-(`docs/OXIDE_DESCRIPTORS.md`). They exercise the screening page; they do not
-rank catalysts.
+adsorption energies, and descriptors of this kind did not improve the yield
+model. They exercise the screening page; they do not rank catalysts.

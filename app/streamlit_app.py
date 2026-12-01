@@ -90,23 +90,37 @@ with st.sidebar:
         ) or "Thermal hydrogenation"
         thermal = PROCESSES[process] == "thermal"
         if thermal:
-            route = get_route("methanol_thermal")
+            THERMAL_PRODUCTS = {"Methanol": "methanol_thermal",
+                                "Methane (Sabatier)": "methane_thermal",
+                                "CO (reverse water-gas shift)": "co_thermal"}
+            t_pick = st.selectbox(
+                "Product", list(THERMAL_PRODUCTS), key="thermal_product",
+                help="Fixes the stoichiometry and the equilibrium model.")
+            route = get_route(THERMAL_PRODUCTS[t_pick])
             rkey, rxn, product_name = route.product, route.reaction, route.label
-            st.caption(f"Product: **methanol**, CO₂ + 3 H₂ → CH₃OH + H₂O. Slider "
-                       f"starting values for the catalyst and the loop are those "
-                       f"of the {JRC_SRC}; see *Methods and limits*.")
+            pshort = t_pick.split(" (")[0].lower() if t_pick != "Methanol" else "methanol"
+            if route.key == "methanol_thermal":
+                st.caption(f"CO₂ + 3 H₂ → CH₃OH + H₂O. Slider starting values for "
+                           f"the catalyst and the loop are those of the {JRC_SRC}; "
+                           f"see *Methods and limits*.")
+            else:
+                st.warning(f"**{rxn.name.replace(' (thermal)', '')}.** The catalyst "
+                           f"and loop starting values below are those of the "
+                           f"methanol plant ({JRC_SRC}); no published plant for "
+                           f"this product is encoded. Replace them with your own.",
+                           icon=":material/warning:")
             x_conv = st.slider(
                 "CO₂ conversion per pass (fraction)", 0.01, 0.60, JRC["co2_conv_per_pass"], 0.01,
                 help="Share of the CO₂ entering the reactor that reacts in one "
                      "pass. Nothing checks it against thermodynamic equilibrium "
                      "at your temperature and pressure.")
             sel = st.slider(
-                "Selectivity to methanol (fraction)", 0.10, 1.00, 0.95, 0.01,
+                f"Selectivity to {pshort} (fraction)", 0.10, 1.00, 0.95, 0.01,
                 help="Share of the converted CO₂ that becomes methanol; the rest "
                      "is CO. CO is recycled in this model, so a low selectivity "
                      "costs recycle, not feed.")
             sty = st.slider(
-                "Space-time yield (kg methanol / kg catalyst / h)", 0.05, 5.00,
+                f"Space-time yield (kg {pshort} / kg catalyst / h)", 0.05, 5.00,
                 round(jrc_derived()["space_time_yield"], 2), 0.01,
                 help="Sets how much catalyst the plant holds, and so the cost of "
                      "replacing it.")
@@ -163,6 +177,16 @@ with st.sidebar:
                          "conversion. One purge only: a real plant loses more.")
                 p_loop = st.number_input("Loop pressure (bar)", 1.0, 500.0,
                                          JRC["p_loop_bar"], 1.0)
+                T_START = {"methanol_thermal": 523.0, "methane_thermal": 573.0,
+                           "co_thermal": 1073.0}[route.key]
+                t_react = st.number_input(
+                    "Reactor temperature (K)", 0.0, 1400.0, T_START, 5.0,
+                    key=f"t_react_{route.key}",
+                    help="Sets the chemical-equilibrium limit of the per-pass "
+                         "conversion (ideal gas; NIST WebBook and, for methanol, "
+                         f"Chen et al. 1977). The starting value {T_START:.0f} K "
+                         "is an assumption, not taken from a plant report. 0 "
+                         "switches the limit off.")
                 p_co2 = st.number_input("CO₂ delivery pressure (bar)", 0.1, 500.0,
                                         JRC["p_co2_feed_bar"], 0.5)
                 p_h2 = st.number_input("H₂ delivery pressure (bar)", 0.1, 500.0,
@@ -188,8 +212,20 @@ with st.sidebar:
                     "Catalyst lifetime (h on stream)", 100.0, 200000.0,
                     JRC["hours_per_yr"], 500.0,
                     help="Starting value: renewed once a year in the same report.")
+                if route.key == "co_thermal" and t_react > 0:
+                    from co2dash.equilibrium import reaction_thermo
+                    q_min = max(0.0, reaction_thermo("rwgs", t_react)["dH"]
+                                / rxn.molar_mass_prod / 3.6e6)
+                    st.caption(f"The reverse water-gas shift is endothermic: at least "
+                               f"**{q_min:.2f} kWh of heat per kg CO** at {t_react:.0f} K "
+                               f"(reaction enthalpy, NIST data). Real plants need "
+                               f"more. Enter its price and carbon intensity below: "
+                               f"at 0 the heat is free and carbon-free.")
+                else:
+                    q_min = 0.0
                 q_heat = st.number_input(
-                    "External process heat (kWh th/kg product)", 0.0, 20.0, 0.0, 0.05,
+                    "External process heat (kWh th/kg product)", 0.0, 20.0,
+                    round(q_min, 3), 0.05, key=f"q_heat_{route.key}",
                     help="Heat bought from outside for distillation and "
                          f"preheating. 0 assumes the plant covers its own needs "
                          f"with reaction heat, as the {JRC_SRC} does; that plant's "
@@ -198,6 +234,26 @@ with st.sidebar:
                                          format="%.3f")
                 heat_ci = st.number_input("Heat carbon intensity (kg CO₂/kWh th)",
                                           0.0, 1.0, 0.0, 0.01)
+                st.markdown("**Investment that depends on the catalyst**")
+                loop_f = st.number_input(
+                    "Share of the investment in the synthesis loop (fraction)",
+                    0.0, 1.0, 0.0, 0.05,
+                    help="Reactor, recycle compressor and loop heat exchangers. "
+                         "This part scales with the gas flow through the reactor, "
+                         "which falls as the per-pass conversion rises. 0: the "
+                         "investment does not depend on the catalyst. No default "
+                         "share is assumed: take it from your cost estimate.")
+                capex_n = st.number_input(
+                    "Cost-capacity exponent", 0.3, 1.0, 0.6, 0.05,
+                    help="Cost ∝ capacity^n. 0.6 is the 'six-tenths' rule "
+                         "(Williams, Chem. Eng. 1947); published values span "
+                         "about 0.3 to 0.85.")
+                x_ref = st.number_input(
+                    "Carbon per pass the investment was costed for", 0.0, 1.0,
+                    JRC["co2_to_meoh_per_pass"], 0.01,
+                    help="The design your investment figure belongs to. Starting "
+                         f"value: about 21 % in the {JRC_SRC}, whose investment "
+                         "is the starting CAPEX only if you set it so.")
                 st.caption("Compression is ideal-gas and gross: heat integration "
                            "is not modelled. Heat demand is your input, not derived.")
         with st.expander("Market and plant assumptions"):
@@ -255,7 +311,9 @@ with st.sidebar:
             c_catalyst=c_cat, lcop_conventional=lcop_conv, grid_intensity=grid,
             h2_carbon_intensity=h2_ci, e_capture=e_cap, e_process=e_proc,
             release_fraction=phi, heat_kwh_per_kg=q_heat, c_heat=c_heat,
-            heat_carbon_intensity=heat_ci) if thermal else Scenario(
+            heat_carbon_intensity=heat_ci, reactor_temperature_k=t_react,
+            loop_capex_share=loop_f, capex_scaling_exponent=capex_n,
+            capex_reference_per_pass=x_ref) if thermal else Scenario(
             n_electrons=rxn.n_electrons, molar_mass_prod=rxn.molar_mass_prod,
             m_co2=rxn.kg_co2_per_kg_prod, m_h2=0.0,
             faradaic_efficiency=fe, cell_voltage=vcell, capex_total=capex,
@@ -329,6 +387,8 @@ st.session_state["ctx"] = {
 }
 
 # ================================================================= navigation
+from co2dash.report import reaction_key as _rk
+is_methanol = thermal and _rk(base) == "methanol_thermal"
 page = st.navigation([
     st.Page("app_pages/decision.py", title="Decision", icon=":material/gavel:",
             default=True),
@@ -338,8 +398,10 @@ page = st.navigation([
             icon=":material/compare_arrows:"),
     st.Page("app_pages/discovery.py", title="Oxide screening",
             icon=":material/science:"),
+    *([st.Page("app_pages/pilot.py", title="Pilot data",
+               icon=":material/biotech:")] if is_methanol else []),
     *([st.Page("app_pages/yield_model.py", title="Literature models",
-               icon=":material/library_books:")] if thermal else []),
+               icon=":material/library_books:")] if is_methanol else []),
     st.Page("app_pages/report.py", title="Report and export",
             icon=":material/download:"),
     st.Page("app_pages/methods.py", title="Methods and limits",

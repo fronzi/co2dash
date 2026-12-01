@@ -29,8 +29,9 @@ empty).
 - Unmodified. sha256
   `46000f00323ac64a79f63777e54c05634e83d1a6476176c8b6569122bd03dfbd`.
 
-`oxide_descriptors_uma-s-1p2p1-oc22_v2.csv` — computed in this project; see
-`docs/OXIDE_DESCRIPTORS.md`.
+The UMA descriptor table for nine oxides was moved to
+`results/oxide_descriptors/uma-s-1p2p1-oc22_v2/descriptor_table_exported.csv`
+on 2026-12-01; the app uses only the OC22 DFT table below.
 
 `oc22_dft_surface_table.csv` — 15,162 DFT values for 9,085 surfaces of 3,032
 oxides, extracted (no calculation) from OC22 IS2RE-total.

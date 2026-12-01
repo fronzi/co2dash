@@ -6,7 +6,7 @@ import ui_common as ui
 
 c = ui.ctx()
 
-from co2dash.descriptors import (DescriptorError, TEMPLATE_CSV, builtin_table_path,
+from co2dash.descriptors import (DescriptorError, TEMPLATE_CSV,
                                  by_surface, coverage, elements_of,
                                  load_descriptor_table, oc22_dft_table_path,
                                  window_rank)
@@ -17,7 +17,6 @@ NAMES = {"dE_vacO": "removing one surface O", "dE_H": "adding H",
          "dE_OH": "adding OH", "dE_CO": "adding CO"}
 FLAG = {True: "inside", False: "extrapolation", None: "not assessed"}
 OC22 = "OC22 DFT: 3,032 oxides"
-UMA = "UMA model: 9 oxides"
 
 st.title("Oxide screening")
 st.caption("Surface descriptors of oxide catalysts, with where each value "
@@ -34,7 +33,7 @@ up = c["descriptors"]
 source = None
 if up is None:
     source = st.segmented_control(
-        "Built-in table", [OC22, UMA, "None"], default=OC22, key="desc_source",
+        "Built-in table", [OC22, "None"], default=OC22, key="desc_source",
         help="Upload your own table in the sidebar (section 3) to replace it.")
 if up is None and source in (None, "None"):
     st.info("Upload a descriptor table (.csv) in the sidebar (section 3).",
@@ -54,8 +53,7 @@ try:
     if up is not None:
         text, name = up.getvalue().decode("utf-8-sig"), up.name
     else:
-        path = oc22_dft_table_path() if source == OC22 else builtin_table_path()
-        with open(path, encoding="utf-8") as fh:
+        with open(oc22_dft_table_path(), encoding="utf-8") as fh:
             text, name = fh.read(), "built-in table"
     records, warns = _parse(text)
 except (DescriptorError, UnicodeDecodeError, OSError) as exc:
@@ -78,20 +76,6 @@ if up is None and source == OC22:
         "have no values. There is no oxygen-vacancy descriptor. These "
         "descriptors did **not** improve the literature yield model. "
         "Details: `docs/OC22_DFT_TABLE.md`.", icon=":material/warning:")
-if up is None and source == UMA:
-    st.warning(
-        "**Computed with a machine-learned potential, not with DFT, and not "
-        "adsorption energies.** UMA-S-1.2.1 (task oc22), one clean facet per "
-        "oxide. Each column is a total-energy difference with no gas-phase "
-        "reference, so it is offset by an unknown constant: compare values "
-        "down a column, never across columns, and never quote one as an "
-        "adsorption or vacancy-formation energy. On OC22 materials the model "
-        "had not seen, its error for these adsorbates is 0.14–0.23 eV on "
-        "average with larger outliers (the `std` column). Removing an oxygen "
-        "atom was not benchmarked at all. Adding these descriptors to the "
-        "literature yield model did **not** improve it by the criteria fixed "
-        "in advance. Details: `docs/OXIDE_DESCRIPTORS.md`.",
-        icon=":material/warning:")
 for w in warns:
     st.warning(w, icon=":material/warning:")
 if "SYNTHETIC" in name.upper() or any("SYNTHETIC" in r.source.upper()
@@ -139,12 +123,13 @@ surfaces = by_surface(records)
 cov = coverage(records, REQUIRED)
 with st.container(horizontal=True):
     st.metric("Surfaces", len(surfaces), border=True)
-    st.metric("With all four descriptors", sum(r["complete"] for r in cov),
-              border=True)
-    st.metric("Values that are extrapolations",
-              sum(r.in_domain is False for r in records), border=True)
-    st.metric("Values with domain not assessed",
-              sum(r.in_domain is None for r in records), border=True)
+    st.metric("Oxides", len({r.material_id for r in records}), border=True)
+    st.metric("Values", len(records), border=True)
+    if any(r.origin != "DFT" for r in records):     # model values: show the domain
+        st.metric("Values that are extrapolations",
+                  sum(r.in_domain is False for r in records), border=True)
+        st.metric("Values with domain not assessed",
+                  sum(r.in_domain is None for r in records), border=True)
 
 t_surf, t_val, t_cov, t_rank = st.tabs(["By surface", "Values", "Coverage",
                                        "Rank by your target windows"])

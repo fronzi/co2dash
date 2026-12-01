@@ -1,0 +1,9 @@
+catalyst_id,formula,dopant,temperature_k,pressure_bar,h2_co2,ghsv_nl_h_gcat,co2_conversion,selectivity,sty_kg_kg_h,time_on_stream_h,replicate,source
+SYN-A,In2O3,,553,50,4,24,0.080,0.75,0.40,5,1,SYNTHETIC software-test value (not a measurement)
+SYN-A,In2O3,,553,50,4,24,0.076,0.77,0.39,50,1,SYNTHETIC software-test value (not a measurement)
+SYN-A,In2O3,,553,50,4,24,0.071,0.78,0.37,100,1,SYNTHETIC software-test value (not a measurement)
+SYN-A,In2O3,,573,50,4,24,0.105,0.60,0.42,5,1,SYNTHETIC software-test value (not a measurement)
+SYN-B,ZnZrO3,Ga,563,50,3,24,0.10,0.82,0.55,10,1,SYNTHETIC software-test value (not a measurement)
+SYN-B,ZnZrO3,Ga,563,50,3,24,0.11,0.80,0.57,10,2,SYNTHETIC software-test value (not a measurement)
+SYN-C,ZnO,,523,30,3,12,35,90,0.20,10,1,SYNTHETIC software-test value (not a measurement): percent units and above equilibrium on purpose
+SYN-C,ZnO,,523,30,3,12,,0.9,0.20,20,1,SYNTHETIC software-test value (not a measurement): missing conversion on purpose

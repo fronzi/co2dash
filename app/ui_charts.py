@@ -158,3 +158,44 @@ def reliability_diagram(levels, before, after) -> go.Figure:
     fig.update_xaxes(title_text="Nominal coverage (fraction)", range=[0, 1])
     fig.update_yaxes(title_text="Empirical coverage (fraction)", range=[0, 1])
     return _style(fig, height=320)
+
+
+def headroom_cost_bars(cases, conventional: float) -> go.Figure:
+    """Cost per kg split by term, one stacked bar per headroom case, with the
+    conventional product price as a reference line. Shows where the cost sits
+    and how little of it a catalyst can touch."""
+    from co2dash.report import COST_TERM_LABELS as names
+    keys = [k for k in cases[0].costs if any(abs(c.costs.get(k, 0.0)) > 1e-12 for c in cases)]
+    shades = [TEAL, "#5BB6A6", AMBER, "#9B2D20", INK, MUTED, "#7A8C96", "#B9C6CD"]
+    fig = go.Figure()
+    for i, k in enumerate(keys):
+        fig.add_trace(go.Bar(
+            y=[c.name for c in cases], x=[c.costs.get(k, 0.0) for c in cases],
+            name=names.get(k, k), orientation="h",
+            marker=dict(color=shades[i % len(shades)]),
+            hovertemplate=f"{names.get(k, k)}: %{{x:.3f}} $/kg<extra></extra>"))
+    fig.add_vline(x=conventional, line=dict(color=RED, width=2, dash="dash"),
+                  annotation_text=f"conventional price {conventional:.2f}",
+                  annotation_position="top")
+    fig.update_xaxes(title_text="Cost ($ per kg product)")
+    fig.update_yaxes(autorange="reversed")
+    fig = _style(fig, height=340)
+    fig.update_layout(barmode="relative", margin=dict(t=30, b=110),
+                      legend=dict(orientation="h", yanchor="top", y=-0.3, x=0))
+    return fig
+
+
+def pilot_vs_equilibrium(ids, per_pass, limits) -> go.Figure:
+    """Measured carbon to methanol per pass for each catalyst, with the
+    equilibrium limit at its own measurement condition as a marker."""
+    fig = go.Figure()
+    fig.add_trace(go.Bar(x=ids, y=per_pass, name="measured (mean)",
+                         marker=dict(color=TEAL),
+                         hovertemplate="%{x}: %{y:.1%}<extra>measured</extra>"))
+    fig.add_trace(go.Scatter(x=ids, y=limits, mode="markers", name="equilibrium limit",
+                             marker=dict(symbol="line-ew-open", size=28, color=RED,
+                                         line=dict(width=3)),
+                             hovertemplate="%{x}: %{y:.1%}<extra>equilibrium</extra>"))
+    fig.update_yaxes(title_text="Carbon to methanol per pass", tickformat=".0%",
+                     rangemode="tozero")
+    return _style(fig, height=300)

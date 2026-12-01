@@ -31,3 +31,13 @@ empty).
 
 `oxide_descriptors_uma-s-1p2p1-oc22_v2.csv` — computed in this project; see
 `docs/OXIDE_DESCRIPTORS.md`.
+
+`oc22_dft_surface_table.csv` — 15,162 DFT values for 9,085 surfaces of 3,032
+oxides, extracted (no calculation) from OC22 IS2RE-total.
+
+- Source: R. Tran et al., ACS Catal. 13, 3066 (2023),
+  doi:10.1021/acscatal.2c05426. Licence of the data: CC BY 4.0.
+- Derived, not the original files: built by
+  `pipelines/build_oc22_dft_table.py`; rules and limits in
+  `docs/OC22_DFT_TABLE.md`. sha256
+  `26e1b103d43edf5de953cf043d7566809d907a782f738ac08dac4acfe29a2f63`.

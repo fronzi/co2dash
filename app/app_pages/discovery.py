@@ -7,7 +7,8 @@ import ui_common as ui
 c = ui.ctx()
 
 from co2dash.descriptors import (DescriptorError, TEMPLATE_CSV, builtin_table_path,
-                                 by_surface, coverage, load_descriptor_table,
+                                 by_surface, coverage, elements_of,
+                                 load_descriptor_table, oc22_dft_table_path,
                                  window_rank)
 from co2dash.reactions import get_route
 
@@ -15,20 +16,27 @@ REQUIRED = get_route("methanol_thermal").descriptors
 NAMES = {"dE_vacO": "removing one surface O", "dE_H": "adding H",
          "dE_OH": "adding OH", "dE_CO": "adding CO"}
 FLAG = {True: "inside", False: "extrapolation", None: "not assessed"}
+OC22 = "OC22 DFT: 3,032 oxides"
+UMA = "UMA model: 9 oxides"
 
 st.title("Oxide screening")
 st.caption("Surface descriptors of oxide catalysts, with where each value "
-           "came from and whether a model was inside its training domain. "
-           "Nothing is computed while you use this page: the values come from "
-           "the built-in table or from the file you upload.")
+           "came from. Nothing is computed while you use this page: the values "
+           "come from a built-in table or from the file you upload.")
+
+
+@st.cache_data(show_spinner="Reading the descriptor table", max_entries=4)
+def _parse(text: str):
+    return load_descriptor_table(text)
+
+
 up = c["descriptors"]
-use_builtin = False
+source = None
 if up is None:
-    use_builtin = st.toggle(
-        "Show the built-in table: 9 oxides computed with a public model",
-        value=True, key="desc_builtin",
+    source = st.segmented_control(
+        "Built-in table", [OC22, UMA, "None"], default=OC22, key="desc_source",
         help="Upload your own table in the sidebar (section 3) to replace it.")
-if up is None and not use_builtin:
+if up is None and source in (None, "None"):
     st.info("Upload a descriptor table (.csv) in the sidebar (section 3).",
             icon=":material/upload_file:")
     st.markdown(
@@ -46,14 +54,31 @@ try:
     if up is not None:
         text, name = up.getvalue().decode("utf-8-sig"), up.name
     else:
-        with open(builtin_table_path(), encoding="utf-8") as fh:
+        path = oc22_dft_table_path() if source == OC22 else builtin_table_path()
+        with open(path, encoding="utf-8") as fh:
             text, name = fh.read(), "built-in table"
-    records, warns = load_descriptor_table(text)
+    records, warns = _parse(text)
 except (DescriptorError, UnicodeDecodeError, OSError) as exc:
     st.error(f"**The descriptor table was not used.** {exc}",
              icon=":material/error:")
     st.stop()
-if up is None:
+if up is None and source == OC22:
+    st.warning(
+        "**DFT values from a public dataset, not adsorption energies.** "
+        "Extracted from OC22 (Tran et al., ACS Catal. 2023, CC BY 4.0; PBE+U "
+        "as set by its authors); no calculation was run. Each value is a "
+        "total-energy difference with no gas-phase reference, offset by an "
+        "unknown constant per adsorbate: compare down one descriptor, never "
+        "across descriptors. OC22 chose the oxides, facets and adsorbate "
+        "sites; most values come from a single sampled site, which need not "
+        "be the most stable. Relaxations where the adsorbate left the surface "
+        "or broke apart are excluded (for CO about one in five, so surfaces "
+        "that bind CO weakly are under-represented). 341 bulks are "
+        "hypothetical structures. Several common catalysts (In₂O₃, CeO₂) "
+        "have no values. There is no oxygen-vacancy descriptor. These "
+        "descriptors did **not** improve the literature yield model. "
+        "Details: `docs/OC22_DFT_TABLE.md`.", icon=":material/warning:")
+if up is None and source == UMA:
     st.warning(
         "**Computed with a machine-learned potential, not with DFT, and not "
         "adsorption energies.** UMA-S-1.2.1 (task oc22), one clean facet per "
@@ -75,6 +100,41 @@ if "SYNTHETIC" in name.upper() or any("SYNTHETIC" in r.source.upper()
                "and says nothing about any real surface.",
                icon=":material/science_off:")
 
+# ------------------------------------------------------------------ filters
+all_el = sorted({e for r in records for e in elements_of(r.formula)} - {"O"})
+with st.container(border=True):
+    f1, f2 = st.columns([3, 2])
+    pick_el = f1.multiselect("Oxides containing (all of)", all_el, default=[],
+                             key="desc_el", placeholder="any element")
+    only = f2.toggle("Only these elements and O", value=False, key="desc_only",
+                     help="Off: the oxide contains at least the chosen "
+                          "elements. On: it contains nothing else.")
+    query = f1.text_input("Formula contains", "", key="desc_q",
+                          placeholder="e.g. ZnO, Zr, In2")
+    present = sorted({r.descriptor for r in records})
+    pick_d = f2.multiselect("Descriptors", present, default=[], key="desc_d",
+                            placeholder="all")
+
+
+def _keep(r) -> bool:
+    els = set(elements_of(r.formula)) - {"O"}
+    if pick_el and not set(pick_el) <= els:
+        return False
+    if only and pick_el and els != set(pick_el):
+        return False
+    if query and query.strip().lower() not in r.formula.lower():
+        return False
+    return not pick_d or r.descriptor in pick_d
+
+
+n_all = len(records)
+records = [r for r in records if _keep(r)]
+if not records:
+    st.info("No value matches these filters.", icon=":material/filter_alt_off:")
+    st.stop()
+if len(records) < n_all:
+    st.caption(f"{len(records):,} of {n_all:,} values match the filters.")
+
 surfaces = by_surface(records)
 cov = coverage(records, REQUIRED)
 with st.container(horizontal=True):
@@ -86,12 +146,28 @@ with st.container(horizontal=True):
     st.metric("Values with domain not assessed",
               sum(r.in_domain is None for r in records), border=True)
 
-t_val, t_cov, t_rank = st.tabs(["Values", "Coverage", "Rank by your target windows"])
+t_surf, t_val, t_cov, t_rank = st.tabs(["By surface", "Values", "Coverage",
+                                       "Rank by your target windows"])
+with t_surf:
+    cols = sorted({r.descriptor for r in records})
+    rows = []
+    for surf, d in by_surface(records).items():
+        any_r = next(iter(d.values()))
+        rows.append({"oxide": any_r.formula, "facet": any_r.facet,
+                     "surface": surf, **{k: (round(d[k].value_ev, 3) if k in d else None)
+                                         for k in cols}})
+    rows.sort(key=lambda x: (x["oxide"], x["facet"], x["surface"]))
+    st.dataframe(rows, hide_index=True, width="stretch",
+                 column_config={k: st.column_config.NumberColumn(f"{k} (eV)", format="%.3f")
+                                for k in cols})
+    st.caption("One row per surface, one column per descriptor, in eV. “None” "
+               "means the table has no value for that surface, not zero.")
 with t_val:
     st.dataframe([{"surface": r.surface, "descriptor": r.descriptor,
                    "value (eV)": r.value_ev,
                    "std (eV)": r.std_ev, "origin": r.origin,
-                   "training domain": FLAG[r.in_domain],
+                   "training domain": ("not applicable (DFT)" if r.origin == "DFT"
+                                       else FLAG[r.in_domain]),
                    "method": r.method, "source": r.source} for r in records],
                  hide_index=True, width="stretch")
     st.caption("A blank std means none was supplied; none is invented. "

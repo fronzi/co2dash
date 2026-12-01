@@ -11,12 +11,11 @@ the app shows as EUR 2014. The verdicts below are at a carbon price of 300 per
 tonne (the app's starting value) and were computed, not assumed; this script
 prints them.
 
-DESCRIPTOR TABLES. Every row is copied unchanged from the table computed in
-this project (data/public/oxide_descriptors_uma-s-1p2p1-oc22_v2.csv; UMA,
-task oc22). No value is invented or altered; the three files differ only in
-which rows they contain. The values are unreferenced total-energy differences,
-not adsorption energies, and they did not improve the yield model
-(docs/OXIDE_DESCRIPTORS.md).
+DESCRIPTOR TABLES. Every row is copied unchanged from the DFT table extracted
+from OC22 (data/public/oc22_dft_surface_table.csv; docs/OC22_DFT_TABLE.md). No
+value is invented or altered; the three files differ only in which rows they
+contain. The values are unreferenced total-energy differences, not adsorption
+energies, and descriptors of this kind did not improve the yield model.
 """
 from __future__ import annotations
 
@@ -29,7 +28,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "src"))
 from co2dash.config import load_scenario_text                       # noqa: E402
 from co2dash.decision import assess                                 # noqa: E402
-from co2dash.descriptors import builtin_table_path, coverage, load_descriptor_table  # noqa: E402
+from co2dash.descriptors import (coverage, elements_of, load_descriptor_table,  # noqa: E402
+                                 oc22_dft_table_path)
 from co2dash.energy import COUNTRY_PROFILES                         # noqa: E402
 from co2dash.reactions import get_route                             # noqa: E402
 from co2dash.report import scenario_to_yaml                         # noqa: E402
@@ -61,17 +61,21 @@ SCENARIOS = {
         "favourable case. It is not a quoted or measured price."),
 }
 
+def _els(r):
+    return set(elements_of(r["formula"])) - {"O"}
+
+
 DESCRIPTOR_FILES = {
-    "example_DESCRIPTORS_A_complete_surfaces.csv":
-        ("the surfaces that have all four descriptors of the thermal route",
-         lambda rows, full: [r for r in rows if (r["formula"], r["facet"]) in full]),
-    "example_DESCRIPTORS_B_active_oxides.csv":
-        ("In2O3, ZnO and ZrO2 only",
-         lambda rows, full: [r for r in rows if r["formula"] in ("In2O3", "ZnO", "ZrO2")]),
-    "example_DESCRIPTORS_C_benchmarked_only.csv":
-        ("all nine oxides, without the oxygen-vacancy rows (the one descriptor "
-         "that has no benchmark); every surface is then incomplete for the route",
-         lambda rows, full: [r for r in rows if r["descriptor"] != "dE_vacO"]),
+    "example_DESCRIPTORS_A_Zn-Zr_oxides.csv":
+        ("oxides of Zn, Zr or both and nothing else (the ZnO-ZrO2 family)",
+         lambda rows: [r for r in rows if _els(r) and _els(r) <= {"Zn", "Zr"}]),
+    "example_DESCRIPTORS_B_Ga-containing_CO-H-OH.csv":
+        ("every oxide containing Ga, descriptors dE_CO, dE_H and dE_OH only",
+         lambda rows: [r for r in rows if "Ga" in _els(r)
+                       and r["descriptor"] in ("dE_CO", "dE_H", "dE_OH")]),
+    "example_DESCRIPTORS_C_binary_oxides_CO.csv":
+        ("dE_CO on every binary oxide (one metal) in the table",
+         lambda rows: [r for r in rows if len(_els(r)) == 1 and r["descriptor"] == "dE_CO"]),
 }
 
 
@@ -89,16 +93,11 @@ def main() -> None:
               f"net {a.kpis['net_abatement_kg_per_kg']:+.2f} kg CO2/kg; "
               f"MAC median {a.mac_median_per_t:,.0f} per t")
 
-    with open(builtin_table_path(), newline="", encoding="utf8") as fh:
+    with open(oc22_dft_table_path(), newline="", encoding="utf8") as fh:
         rdr = csv.DictReader(fh)
         cols, rows = rdr.fieldnames, list(rdr)
-    need = set(get_route("methanol_thermal").descriptors)
-    have = {}
-    for r in rows:
-        have.setdefault((r["formula"], r["facet"]), set()).add(r["descriptor"])
-    full = {k for k, v in have.items() if need <= v}
     for name, (what, pick) in DESCRIPTOR_FILES.items():
-        sel = pick(rows, full)
+        sel = pick(rows)
         path = os.path.join(HERE, name)
         with open(path, "w", newline="", encoding="utf8") as fh:
             w = csv.DictWriter(fh, fieldnames=cols)
@@ -107,7 +106,7 @@ def main() -> None:
         recs, warns = load_descriptor_table(open(path, encoding="utf8").read())
         cov = coverage(recs, get_route("methanol_thermal").descriptors)
         print(f"{name}\n   {what}: {len(recs)} rows, {len(cov)} surfaces, "
-              f"{sum(c['complete'] for c in cov)} complete, {len(warns)} warnings")
+              f"{len({r.formula for r in recs})} formulas, {len(warns)} warnings")
 
 
 if __name__ == "__main__":

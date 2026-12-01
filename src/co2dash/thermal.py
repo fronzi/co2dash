@@ -119,6 +119,29 @@ def compression_kwh_per_kg(x, purge_fraction, h2_per_carbon, molar_mass_prod,
 
 
 # ------------------------------------------------------------------ scenario
+def capex_effective(capex_total, x, loop_share, exponent, x_ref):
+    """Investment at carbon-per-pass x when part of it scales with the gas
+    flow through the reactor.
+
+        CAPEX(x) = CAPEX_ref * [(1 - f) + f * (x_ref / x)^n]
+
+    f is the share of the investment in the synthesis loop (reactor, recycle
+    compressor, loop heat exchangers), costed at carbon per pass x_ref. The gas
+    flow through the reactor per unit of product is proportional to 1/x, so
+    that part scales as (x_ref/x)^n with the cost-capacity exponent n; 0.6 is
+    the 'six-tenths' rule usually attributed to R. Williams Jr., Chemical
+    Engineering, December 1947 (volume and page not verified here); published
+    exponents span roughly 0.3 to 0.85. f and x_ref come from the user's own
+    cost estimate: with f = 0 or x_ref = 0 the investment does not depend on
+    the catalyst (the earlier behaviour). Inerts, purge composition and
+    equipment minimum sizes are ignored.
+    """
+    f = np.clip(loop_share, 0.0, 1.0)
+    use = (f > 0) & (x_ref > 0)
+    ratio = np.where(use, np.asarray(x_ref, float) / np.maximum(x, 1e-9), 1.0)
+    return capex_total * np.where(use, (1.0 - f) + f * ratio ** exponent, 1.0)
+
+
 @dataclass
 class ThermalScenario:
     # --- reaction (from stoichiometry) ---
@@ -162,6 +185,11 @@ class ThermalScenario:
     heat_kwh_per_kg: float = 0.0       # external process heat, kWh(th)/kg product
     c_heat: float = 0.0                # per kWh(th)
     heat_carbon_intensity: float = 0.0  # kg CO2 per kWh(th)
+    reactor_temperature_k: float = 0.0  # 0 = not given; sets the equilibrium limit
+    # Investment that depends on the catalyst (see capex_effective). 0 = none.
+    loop_capex_share: float = 0.0       # share of capex_total in the synthesis loop
+    capex_scaling_exponent: float = 0.6  # cost ~ capacity^n (six-tenths rule)
+    capex_reference_per_pass: float = 0.0  # carbon per pass capex_total was costed at
 
     ROUTE = "thermal"
 
@@ -184,11 +212,14 @@ class ThermalScenario:
         e_h2 = np.maximum(g("h2_elec_kwh_per_kg"), 0.0) * m_h2_feed
         e_elec = comp["feed"] + comp["recycle"] + g("e_elec_other") + e_h2
 
+        capex = capex_effective(g("capex_total"), x, g("loop_capex_share"),
+                                g("capex_scaling_exponent"),
+                                g("capex_reference_per_pass"))
         sty = np.maximum(g("space_time_yield"), 1e-9)
         life = np.maximum(g("catalyst_lifetime_h"), 1e-9)
         crf = capital_recovery_factor(self.disc_rate, self.lifetime_yr)
         terms = {
-            "capital": g("capex_total") * crf / g("annual_production_kg"),
+            "capital": capex * crf / g("annual_production_kg"),
             "fixed_om": g("opex_fix_per_yr") / g("annual_production_kg"),
             "co2_feed": g("c_co2") * m_co2_feed,
             "electricity": g("c_elec") * e_elec,

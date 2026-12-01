@@ -16,11 +16,25 @@ def _q(v, std, tier, src, unit=""):
     return Quantity(value=v, std=std, tier=tier, unit=unit, source=src)
 
 
+# Natural gas as the conventional methane: EIA, Today in Energy, 9 Jan 2026
+# (https://www.eia.gov/todayinenergy/detail.php?id=66984): Henry Hub spot
+# averaged 3.52 $/MMBtu in 2025; 2.22 $/MMBtu in 2024 (id=64445). Converted on
+# the higher heating value of CH4 from its enthalpy of combustion, -890.7 kJ/mol
+# (Pittam & Pilcher 1972, NIST WebBook), M = 16.043 g/mol, 1 MMBtu = 1,055,056 kJ.
+# Pipeline gas is treated as pure methane. The std is half the 2024-2025 gap,
+# a choice, not a statistic. US price only.
+_HHV_CH4_MMBTU_PER_KG = 890.7 / 0.016043 / 1_055_056.0
+_NG_PRICE = 3.52 * _HHV_CH4_MMBTU_PER_KG
+_NG_STD = (3.52 - 2.22) / 2.0 * _HHV_CH4_MMBTU_PER_KG
+
 # Conventional (fossil) market price of the product, $/kg — route dependent.
 CONVENTIONAL_PRICE: Dict[str, Quantity] = {
     "co":       _q(0.60, 0.10, DataTier.LIT_EXTRACTED, "Merchant CO ~0.6 $/kg (Jouny, Luc & Jiao TEA 2018)", "$/kg"),
     "methanol": _q(0.45, 0.10, DataTier.LIT_EXTRACTED, "Methanol ~0.35-0.60 $/kg (market/Jouny 2018)", "$/kg"),
     "formate":  _q(0.74, 0.12, DataTier.LIT_EXTRACTED, "Formic acid ~0.74 $/kg (Jouny, Luc & Jiao TEA 2018)", "$/kg"),
+    "methane":  _q(round(_NG_PRICE, 4), round(_NG_STD, 4), DataTier.LIT_EXTRACTED,
+                   "Henry Hub natural gas, 2025 average 3.52 $/MMBtu (EIA), on the "
+                   "CH4 higher heating value; US price", "$/kg"),
 }
 
 # Everything else that a user typically will not have measured.

@@ -9,25 +9,25 @@ for the thermal route, with the scenario the user built and nothing else.
 
 THE BOUND
     The ideal catalyst is the scenario with
-        co2_conversion = 1, selectivity = 1    -> carbon per pass 1: no recycle,
-                                                  no loss to purge (yield 1)
+        selectivity    = 1
+        co2_conversion = the chemical-equilibrium limit of carbon to product per
+                         pass at the reactor temperature and loop pressure
+                         (equilibrium.py); 1 if no temperature is given
         c_catalyst     = 0                     -> no catalyst cost
-    and everything else unchanged. It is an upper bound on what a catalyst can
-    do INSIDE THIS MODEL, not an achievable catalyst: chemical equilibrium caps
-    the per-pass conversion at plant conditions, and nothing here computes that
-    cap. Consequences:
+    and everything else unchanged, purge included. It is an upper bound on what
+    a catalyst can do INSIDE THIS MODEL:
       * "the ideal catalyst does not change the verdict" is robust: no real
-        catalyst can do better than the bound;
+        catalyst can do better than equilibrium with full selectivity;
       * "the ideal catalyst changes the verdict" is NOT evidence that a real one
         will: it says the catalyst is worth looking at, and the lever targets
-        then say how far it must go. Whether that is reachable needs an
-        equilibrium calculation and data.
+        then say how far it must go.
 
-WHAT THE MODEL LEAVES OUT (it biases the bound DOWN, i.e. against the catalyst)
-    The investment is a fixed input. In a real plant a better catalyst shrinks
-    the reactor and the recycle loop, so it also lowers the investment. The
-    'outer bound' row therefore repeats the ideal case with NO capital cost at
-    all: no catalyst-driven saving can exceed that. A verdict that the outer
+INVESTMENT
+    If the scenario gives a loop share of the investment (thermal.capex_effective),
+    the reactor-and-recycle part shrinks as the per-pass conversion rises, and
+    the ideal case gets that saving. Otherwise the investment does not depend on
+    the catalyst. Either way the 'outer bound' row repeats the ideal case with
+    NO capital cost at all: no catalyst-driven saving can exceed that. A verdict that the outer
     bound does not change is not changed by any capital saving either.
 
 UNCERTAINTY
@@ -36,7 +36,7 @@ UNCERTAINTY
     space-time yield; and the investment for the outer bound). The
     probabilities therefore move only because the catalyst moved.
 
-Nothing here is empirical. No value is introduced beyond 1, 1 and 0 above.
+No empirical value is introduced here; the equilibrium data are cited in equilibrium.py.
 """
 from __future__ import annotations
 
@@ -48,6 +48,39 @@ from .decision import (VERDICTS, Assessment, assess, breakevens, distributions_f
                        lever_targets, route_of)
 
 IDEAL = {"co2_conversion": 1.0, "selectivity": 1.0, "c_catalyst": 0.0}
+
+
+def _equilibrium_fn(route_key):
+    from .equilibrium import methane_equilibrium, methanol_equilibrium, rwgs_equilibrium
+    return {"methanol_thermal": lambda T, P, r: methanol_equilibrium(T, P, r),
+            "methane_thermal": lambda T, P, r: methane_equilibrium(T, P, r),
+            "co_thermal": lambda T, P, r: rwgs_equilibrium(T, P, r)}.get(route_key)
+
+
+def equilibrium_limit(s) -> dict:
+    """The per-pass carbon-to-product limit set by chemical equilibrium at the
+    scenario's reactor temperature and loop pressure, for a feed at the
+    stoichiometric H2/CO2 (see equilibrium.py for data and limits)."""
+    from .report import reaction_key
+    from .thermal import carbon_per_pass
+    T = float(getattr(s, "reactor_temperature_k", 0.0) or 0.0)
+    if T <= 0:
+        return {"available": False,
+                "reason": "No reactor temperature given, so the equilibrium limit "
+                          "is not applied: the bound uses a per-pass conversion of 1."}
+    fn = _equilibrium_fn(reaction_key(s))
+    if fn is None:
+        return {"available": False,
+                "reason": "No equilibrium model for this reaction: the bound uses "
+                          "a per-pass conversion of 1."}
+    eq = fn(T, float(s.pressure_bar), float(s.h2_per_carbon))
+    x_s = float(carbon_per_pass(s.co2_conversion, s.selectivity))
+    return {"available": True, "x_max": float(eq.methanol_per_co2),
+            "temperature_k": T, "pressure_bar": float(s.pressure_bar),
+            "h2_co2": float(s.h2_per_carbon), "case": eq.case,
+            "warnings": list(eq.warnings), "scenario_per_pass": x_s,
+            "scenario_exceeds": bool(x_s > eq.methanol_per_co2 + 1e-9)}
+
 FIXED_BY_IDEAL = ("co2_conversion", "selectivity", "space_time_yield")
 CATALYST_LEVERS = ("co2_conversion", "selectivity", "space_time_yield",
                    "catalyst_lifetime_h")
@@ -57,10 +90,12 @@ COULD_DECIDE = "could decide"          # the bound improves the verdict
 ONLY_WITH_CAPEX = "only with capital"  # only the outer bound improves the verdict
 
 ASSUMPTIONS = (
-    "Ideal catalyst: per-pass CO₂ conversion 1, selectivity 1, no catalyst cost; "
-    "every other input as in the scenario.",
-    "It is a bound, not a catalyst: chemical equilibrium limits the per-pass "
-    "conversion and is not computed here.",
+    "Ideal catalyst: selectivity 1, no catalyst cost, and the per-pass "
+    "conversion at the chemical-equilibrium limit for the reactor temperature "
+    "and loop pressure (ideal gas, stoichiometric fresh feed; NIST and Chen et "
+    "al. 1977 data). Without a reactor temperature the per-pass conversion is 1.",
+    "Everything else as in the scenario, including the purge: below full "
+    "conversion the loop still recycles and loses some gas.",
     "The investment does not depend on the catalyst in this model. The outer "
     "bound sets it to zero to cover any catalyst-driven saving.",
     "Uncertainty: the scenario's own input distributions, without those the "
@@ -90,6 +125,7 @@ class Headroom:
     outcome: str = ""
     message: str = ""
     cases: List[Case] = field(default_factory=list)
+    equilibrium: dict = field(default_factory=dict)
     catalyst_targets: List[dict] = field(default_factory=list)
     other_targets: List[dict] = field(default_factory=list)
     assumptions: tuple = ASSUMPTIONS
@@ -103,8 +139,16 @@ class Headroom:
 
 
 def ideal_catalyst(s):
-    """The scenario with the ideal catalyst (see module docstring)."""
-    return dataclasses.replace(s, **IDEAL)
+    """The scenario with the ideal catalyst (see module docstring): selectivity
+    1, no catalyst cost, and the per-pass conversion at the equilibrium limit
+    when a reactor temperature is given (1 otherwise). If the scenario already
+    claims more than equilibrium allows, its own value is kept and the
+    inconsistency is reported by `equilibrium_limit`."""
+    lim = equilibrium_limit(s)
+    if not lim["available"]:
+        return dataclasses.replace(s, **IDEAL)
+    x = max(lim["x_max"], lim["scenario_per_pass"])
+    return dataclasses.replace(s, co2_conversion=x, selectivity=1.0, c_catalyst=0.0)
 
 
 def _rank(verdict: str) -> int:
@@ -185,7 +229,8 @@ def catalyst_headroom(base, carbon_price_usd_per_kg: float, registry=None,
     cat = [t for t in tg if t["field"] in CATALYST_LEVERS]
     other = [t for t in tg if t["field"] not in CATALYST_LEVERS]
     return Headroom(True, outcome=outcome, message=msg, cases=cases,
-                    catalyst_targets=cat, other_targets=other)
+                    catalyst_targets=cat, other_targets=other,
+                    equilibrium=equilibrium_limit(base))
 
 
 def headroom_markdown(h: Headroom, carbon_price_usd_per_t: float) -> str:

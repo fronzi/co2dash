@@ -1,5 +1,27 @@
 # Changelog
 
+## 0.8.0 — 2026-12-01
+
+### Changed
+- **OC22 only.** The Oxide screening page offers only the OC22 DFT table (or an
+  upload). The nine-oxide UMA table moved to its results folder and is no
+  longer shipped in the app; example descriptor files are now cut from OC22.
+- **Catalyst headroom is the first block of the Decision page**, with a
+  one-line answer, the key numbers and a cost chart term by term.
+
+### Added
+- **Equilibrium limit** of the per-pass conversion (ideal gas; NIST WebBook
+  and Chen et al. 1977 data): used for the ideal catalyst and to flag values
+  above it. Reactor temperature input. `docs/EQUILIBRIUM_AND_CAPEX.md`.
+- **Investment that depends on the per-pass conversion** through the loop
+  share (user input, no default share) and a cost-capacity exponent.
+- **Pilot data page**: upload a laboratory's measurements; checks against
+  equilibrium; each catalyst run through the scenario. `docs/PILOT_DATA.md`.
+- **Methane (Sabatier) and CO (reverse water-gas shift)** as thermal products,
+  with equilibrium limits; natural-gas price from EIA (Henry Hub 2025) on the
+  CH4 heating value; RWGS heat at least the reaction enthalpy. Their loop and
+  catalyst starting values are the methanol plant's and are labelled so.
+
 ## 0.7.0 — 2026-12-01
 
 ### Added

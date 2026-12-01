@@ -21,7 +21,7 @@ Order:
     .venv-uma/bin/python pipelines/compute_oxide_descriptors.py data/external/mp results/oxide_descriptors uma-s-1p2p1-oc22
     python pipelines/export_descriptor_table.py results/oxide_descriptors/uma-s-1p2p1-oc22_v2 \
         results/oc22_benchmark/summary_uma-s-1p2p1-oc22.json data/external/mp/bulks.json \
-        data/public/oxide_descriptors_uma-s-1p2p1-oc22_v2.csv
+        results/oxide_descriptors/uma-s-1p2p1-oc22_v2/descriptor_table_exported.csv
     python pipelines/descriptor_yield_experiment.py results/oxide_descriptors/uma-s-1p2p1-oc22_v2 <out.json>
 
 Every step caches and resumes; nothing is overwritten. `oc22_io.py` reads the

@@ -228,7 +228,6 @@ def window_rank(records: Iterable[DescriptorRecord],
     return ranked + unranked
 
 
-BUILTIN_TABLE = "oxide_descriptors_uma-s-1p2p1-oc22_v2.csv"
 OC22_DFT_TABLE = "oc22_dft_surface_table.csv"
 
 
@@ -236,11 +235,6 @@ def _public(name: str) -> str:
     import os
     here = os.path.dirname(os.path.abspath(__file__))
     return os.path.normpath(os.path.join(here, "..", "..", "data", "public", name))
-
-
-def builtin_table_path() -> str:
-    """The table computed in this project with a public model (data/public/)."""
-    return _public(BUILTIN_TABLE)
 
 
 def oc22_dft_table_path() -> str:

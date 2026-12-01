@@ -2,8 +2,9 @@
 import numpy as np
 import streamlit as st
 
-from co2dash.headroom import COULD_DECIDE, NOT_DECISIVE, catalyst_headroom
+from co2dash.headroom import COULD_DECIDE, NOT_DECISIVE, ONLY_WITH_CAPEX, catalyst_headroom
 from co2dash.recommend import recommend
+import ui_charts as charts
 import ui_common as ui
 
 c = ui.ctx()
@@ -37,6 +38,106 @@ with st.container(border=True):
                    f"net abatement, so no abatement cost; they are excluded from "
                    f"the median and range but count against both probabilities. "
                    f"Uncertainty from: {a.distribution_basis}.")
+
+# ------------------------------------------------------------ catalyst headroom
+hr = catalyst_headroom(base, cp, current=a, n_mc=a.n_mc, seed=a.seed,
+                       distributions=a.distributions)
+st.session_state["headroom"] = hr
+with st.container(border=True):
+    st.subheader("Can a better catalyst change this decision?", anchor=False)
+    if not hr.applicable:
+        st.info(hr.reason, icon=":material/info:")
+    else:
+        sc, ideal, outer = hr.cases
+        ANSWER = {COULD_DECIDE: ("Yes: the catalyst could decide", st.success),
+                  ONLY_WITH_CAPEX: ("Not on its own: only with a much cheaper plant", st.warning),
+                  NOT_DECISIVE: ("No: energy and prices decide, not the catalyst", st.warning)}
+        head, box = ANSWER[hr.outcome]
+        if hr.outcome == NOT_DECISIVE and sc.verdict == "Feasible":
+            head, box = "Already feasible: a catalyst only widens the margin", st.success
+        box(f"**{head}.** {hr.message}", icon=":material/biotech:")
+        eq = hr.equilibrium
+        if eq.get("available"):
+            if eq["scenario_exceeds"]:
+                st.error(f"**Your per-pass value ({eq['scenario_per_pass']:.1%} carbon to "
+                         f"product) is above the equilibrium limit "
+                         f"({eq['x_max']:.1%} at {eq['temperature_k']:.0f} K, "
+                         f"{eq['pressure_bar']:.0f} bar).** No catalyst can do that in "
+                         f"one pass under these conditions; check conversion, "
+                         f"selectivity, temperature and pressure.",
+                         icon=":material/thermostat:")
+            st.caption(f"Equilibrium limit used for the perfect catalyst: "
+                       f"**{eq['x_max']:.1%}** of the CO₂ to product per pass at "
+                       f"{eq['temperature_k']:.0f} K and {eq['pressure_bar']:.0f} bar "
+                       f"(ideal gas, H₂/CO₂ = {eq['h2_co2']:.0f}, {eq['case']}). "
+                       f"Your scenario: {eq['scenario_per_pass']:.1%}."
+                       + (" " + "; ".join(eq["warnings"]) + "." if eq["warnings"] else ""))
+        elif eq:
+            st.caption(eq["reason"])
+        cut = 1.0 - ideal.lcop_usd_per_kg / sc.lcop_usd_per_kg if sc.lcop_usd_per_kg > 0 else 0.0
+        with st.container(horizontal=True):
+            st.metric("Verdict with a perfect catalyst", ideal.verdict, border=True,
+                      help="Per-pass conversion 1, selectivity 1, no catalyst cost; "
+                           "everything else as in your scenario.")
+            st.metric("Most a catalyst can cut the cost", f"{cut:.0%}", border=True,
+                      help=f"{sc.lcop_usd_per_kg:.3f} → {ideal.lcop_usd_per_kg:.3f} $/kg "
+                           f"with a perfect catalyst.")
+            st.metric("Abatement cost with a perfect catalyst ($/t CO₂)",
+                      ui.usd_per_t(ideal.mac_median_per_t), border=True,
+                      help=f"Median. Your carbon price: {cp_t:,.0f} $/t.")
+            st.metric("P(net abatement > 0) with a perfect catalyst",
+                      f"{ideal.p_net_positive:.0%}", border=True,
+                      delta=f"{(ideal.p_net_positive - sc.p_net_positive) * 100:+.0f} points")
+        st.plotly_chart(charts.headroom_cost_bars(hr.cases, base.lcop_conventional),
+                        config={"displayModeBar": False})
+        st.caption("Cost of one kg of product, term by term. The catalyst acts on "
+                   "catalyst replacement, on part of the hydrogen and CO₂ feed "
+                   "(through the yield) and on recycle compression; the rest does "
+                   "not depend on it.")
+        if hr.outcome == COULD_DECIDE:
+            st.markdown("**How far the catalyst must go** — one property at a time, "
+                        "the others as in the scenario")
+            st.dataframe([{"property": t["label"][0].upper() + t["label"][1:],
+                           "now": f"{t['current']:,.3g}",
+                           "needed": ("already met" if t["already_viable"] else
+                                      f"{t['target']:,.3g}" if t["reachable"] else
+                                      "not enough alone")}
+                          for t in hr.catalyst_targets], hide_index=True, width="stretch")
+            st.caption("A needed per-pass conversion must also be allowed by "
+                       "chemical equilibrium at the loop temperature and pressure.")
+        else:
+            moves, covered = [], set()
+            if ideal.breakeven_grid_intensity is not None and \
+                    base.grid_intensity >= ideal.breakeven_grid_intensity:
+                moves.append(f"electricity carbon intensity below "
+                             f"**{ideal.breakeven_grid_intensity:.3f} kg CO₂/kWh** "
+                             f"(now {base.grid_intensity:.3f})")
+                covered.add("grid_intensity")
+            if ideal.c_elec_for_carbon_price is not None and \
+                    base.c_elec > ideal.c_elec_for_carbon_price:
+                moves.append(f"electricity price below "
+                             f"**{ideal.c_elec_for_carbon_price:.3f} $/kWh** "
+                             f"(now {base.c_elec:.3f})")
+                covered.add("c_elec")
+            moves += [f"{t['label']}: {t['current']:,.3g} → **{t['target']:,.3g}**"
+                      for t in hr.other_targets
+                      if t["reachable"] and not t["already_viable"]
+                      and t["field"] not in covered]
+            if moves:
+                st.markdown("**What would change it instead** (one input at a time, "
+                            "even with a perfect catalyst):\n"
+                            + "\n".join(f"- {m}" for m in moves))
+        with st.expander("The three cases in numbers, and how the bound is built",
+                         icon=":material/info:"):
+            st.dataframe([{"case": cs.name, "verdict": cs.verdict,
+                           "P(net abatement > 0)": f"{cs.p_net_positive:.0%}",
+                           f"P(MAC < {cp_t:,.0f} $/t)": f"{cs.p_feasible:.0%}",
+                           "MAC, median ($/t CO₂)": ui.usd_per_t(cs.mac_median_per_t),
+                           "cost ($/kg)": f"{cs.lcop_usd_per_kg:.3f}",
+                           "net abatement (kg CO₂/kg)": f"{cs.net_abatement_kg_per_kg:+.2f}",
+                           "break-even grid (kg CO₂/kWh)": ui.opt(cs.breakeven_grid_intensity, "{:.3f}")}
+                          for cs in hr.cases], hide_index=True, width="stretch")
+            st.markdown("\n".join(f"- {s}" for s in hr.assumptions))
 
 if a.distribution_basis != "data tiers":
     band = ("conversion ±0.03, selectivity ±0.05, space-time yield, electricity "
@@ -103,65 +204,6 @@ with st.container(horizontal=True):
                      if be["grid_intensity"] is not None else None),
               help="Electricity carbon intensity at which net abatement is zero. "
                    "Your grid must be below it.")
-
-# ------------------------------------------------------------ catalyst headroom
-st.subheader("Is catalyst work worth it here?", anchor=False)
-st.caption("The scenario next to a bound: the same plant and economics with an "
-           "ideal catalyst. If even the bound leaves the verdict unchanged, no "
-           "oxide, dopant or synthesis route can change this decision; the "
-           "levers that can are listed instead.")
-hr = catalyst_headroom(base, cp, current=a, n_mc=a.n_mc, seed=a.seed,
-                       distributions=a.distributions)
-st.session_state["headroom"] = hr
-if not hr.applicable:
-    st.info(hr.reason, icon=":material/info:")
-else:
-    {COULD_DECIDE: st.success, NOT_DECISIVE: st.warning}.get(hr.outcome, st.warning)(
-        hr.message, icon=":material/biotech:")
-    st.dataframe([{"case": cs.name, "verdict": cs.verdict,
-                   "P(net abatement > 0)": f"{cs.p_net_positive:.0%}",
-                   f"P(MAC < {cp_t:,.0f} $/t)": f"{cs.p_feasible:.0%}",
-                   "MAC, median ($/t CO₂)": ui.usd_per_t(cs.mac_median_per_t),
-                   "cost ($/kg)": f"{cs.lcop_usd_per_kg:.3f}",
-                   "net abatement (kg CO₂/kg)": f"{cs.net_abatement_kg_per_kg:+.2f}",
-                   "break-even grid (kg CO₂/kWh)": ui.opt(cs.breakeven_grid_intensity, "{:.3f}")}
-                  for cs in hr.cases], hide_index=True, width="stretch")
-    ideal = hr.case("ideal catalyst")
-    if hr.outcome == COULD_DECIDE:
-        st.markdown("**How far the catalyst must go** — one property at a time, "
-                    "the others as in the scenario")
-        st.dataframe([{"property": t["label"][0].upper() + t["label"][1:],
-                       "now": f"{t['current']:,.3g}",
-                       "needed": ("already met" if t["already_viable"] else
-                                  f"{t['target']:,.3g}" if t["reachable"] else
-                                  "not enough alone")}
-                      for t in hr.catalyst_targets], hide_index=True, width="stretch")
-        st.caption("A needed per-pass conversion must also be allowed by "
-                   "chemical equilibrium at the loop temperature and pressure, "
-                   "which this tool does not compute.")
-    else:
-        moves, covered = [], set()
-        if ideal.breakeven_grid_intensity is not None and \
-                base.grid_intensity >= ideal.breakeven_grid_intensity:
-            moves.append(f"electricity carbon intensity below "
-                         f"**{ideal.breakeven_grid_intensity:.3f} kg CO₂/kWh** even "
-                         f"with the ideal catalyst (now {base.grid_intensity:.3f})")
-            covered.add("grid_intensity")
-        if ideal.c_elec_for_carbon_price is not None and \
-                base.c_elec > ideal.c_elec_for_carbon_price:
-            moves.append(f"electricity price below "
-                         f"**{ideal.c_elec_for_carbon_price:.3f} $/kWh** with the "
-                         f"ideal catalyst (now {base.c_elec:.3f})")
-            covered.add("c_elec")
-        moves += [f"{t['label']}: {t['current']:,.3g} → **{t['target']:,.3g}**"
-                  for t in hr.other_targets
-                  if t["reachable"] and not t["already_viable"]
-                  and t["field"] not in covered]
-        if moves:
-            st.markdown("**What can change it instead** (one input at a time):\n"
-                        + "\n".join(f"- {m}" for m in moves))
-    with st.expander("How the bound is built", icon=":material/info:"):
-        st.markdown("\n".join(f"- {s}" for s in hr.assumptions))
 
 # ------------------------------------------------------ targets + thresholds
 col1, col2 = st.columns(2)

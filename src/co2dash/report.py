@@ -59,6 +59,9 @@ FIELD_UNITS: Dict[str, str] = {
     "h2_carbon_intensity": "kg CO2e/kg H2", "other_variable_cost": "USD/kg product",
     "heat_kwh_per_kg": "kWh(th)/kg product", "c_heat": "USD/kWh(th)",
     "heat_carbon_intensity": "kg CO2/kWh(th)",
+    "reactor_temperature_k": "K",
+    "loop_capex_share": "fraction", "capex_scaling_exponent": "-",
+    "capex_reference_per_pass": "fraction",
 }
 
 COST_TERM_LABELS: Dict[str, str] = {

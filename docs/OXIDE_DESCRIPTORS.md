@@ -71,7 +71,7 @@ fixed. Values in eV, lowest over the sites tried.
 | ZnO | mp-2133 | (1 0 0) | yes | 7.758 | -3.807 | -9.374 | -15.104 |
 | ZrO2 | mp-2858 | (1 1 1) | no | 10.564 | -3.333 | -9.321 | -15.168 |
 
-File: `data/public/oxide_descriptors_uma-s-1p2p1-oc22_v2.csv`.
+File: `results/oxide_descriptors/uma-s-1p2p1-oc22_v2/descriptor_table_exported.csv` (moved out of `data/public/` on 2026-12-01: the app now uses only the OC22 DFT table).
 
 **These are not adsorption energies.** Each is a total-energy difference with no
 gas-phase reference, offset by one unknown constant per column. Compare values

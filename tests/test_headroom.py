@@ -75,3 +75,17 @@ def test_electrolysis_is_declared_out_of_scope():
     assert isinstance(s, Scenario)
     h = catalyst_headroom(s, 0.3, n_mc=2000)
     assert not h.applicable and "thermal route only" in h.reason
+
+
+@pytest.mark.parametrize("key", ["methane_thermal", "co_thermal"])
+def test_equilibrium_limit_for_other_routes(key):
+    from co2dash.headroom import equilibrium_limit
+    from co2dash.reactions import get_route
+    rt = get_route(key)
+    s = dataclasses.replace(jrc_scenario(), molar_mass_prod=rt.reaction.molar_mass_prod,
+                            m_co2=rt.reaction.kg_co2_per_kg_prod,
+                            m_h2=rt.reaction.kg_h2_per_kg_prod,
+                            h2_per_carbon=rt.h2_per_carbon,
+                            reactor_temperature_k=573.0 if key == "methane_thermal" else 1073.0)
+    lim = equilibrium_limit(s)
+    assert lim["available"] and 0 < lim["x_max"] <= 1

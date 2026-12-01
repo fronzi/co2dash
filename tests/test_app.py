@@ -234,11 +234,8 @@ def test_oxide_screening_opens_on_the_built_in_table_with_its_warning():
     shown = {m.label: m.value for m in at.metric}
     assert shown["Surfaces"] == "9085"                     # OC22 table is the default
     assert at.session_state["ctx"]["files"] == []          # nothing was uploaded
-    next(s for s in at.segmented_control if s.key == "desc_source"
-         ).set_value("UMA model: 9 oxides").run()
-    assert not at.exception, [e.value for e in at.exception]
-    shown = {m.label: m.value for m in at.metric}
-    assert shown["Surfaces"] == "9"
+    assert [o for o in next(s for s in at.segmented_control if s.key == "desc_source"
+                            ).options] == ["OC22 DFT: 3,032 oxides", "None"]
 
 
 def test_oxide_screening_filters_by_element():
@@ -282,9 +279,41 @@ def test_neither_conversion_nor_selectivity_is_estimated():
 def test_decision_page_shows_the_catalyst_headroom_panel():
     at = _fresh("Thermal hydrogenation")
     assert not at.exception, [e.value for e in at.exception]
-    assert any(s.value == "Is catalyst work worth it here?" for s in at.subheader)
+    assert any(s.value == "Can a better catalyst change this decision?" for s in at.subheader)
     hr = at.session_state["headroom"]
     assert hr.applicable and [c.name for c in hr.cases][0] == "scenario"
     at = _fresh("Electrolysis")
     assert not at.exception, [e.value for e in at.exception]
     assert any("thermal route only" in i.value for i in at.info)
+
+
+def test_pilot_page_reads_the_synthetic_kit():
+    at = _fresh("Thermal hydrogenation")
+    at.switch_page(os.path.join("app_pages", "pilot.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.title[0].value == "Pilot data"
+    up = next(u for u in at.file_uploader if u.key == "pilot_up")
+    with open(_example("test_kit", "SYNTHETIC_pilot_measurements.csv"), "rb") as fh:
+        up.upload("SYNTHETIC_pilot_measurements.csv", fh.read())
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("Synthetic test data" in w.value for w in at.warning)
+    assert any("above chemical equilibrium" in e.value for e in at.error)
+    assert len(at.session_state["pilot_rows"]) == 3
+
+
+@pytest.mark.parametrize("product, key", [("Methane (Sabatier)", "methane_thermal"),
+                                          ("CO (reverse water-gas shift)", "co_thermal")])
+def test_other_thermal_products_run_end_to_end(product, key):
+    from co2dash.report import reaction_key
+    at = _fresh("Thermal hydrogenation")
+    at.sidebar.selectbox(key="thermal_product").set_value(product).run()
+    assert not at.exception, [e.value for e in at.exception]
+    base = at.session_state["ctx"]["base"]
+    assert reaction_key(base) == key
+    hr = at.session_state["headroom"]
+    assert hr.applicable and hr.equilibrium["available"]
+    assert any("starting values below are those of the methanol plant" in w.value
+               for w in at.sidebar.warning)
+    if key == "co_thermal":
+        assert base.heat_kwh_per_kg > 0           # reaction enthalpy, not zero

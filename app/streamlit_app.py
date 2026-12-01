@@ -12,8 +12,34 @@ import os
 import sys
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(_HERE, "..", "src"))
+_SRC = os.path.realpath(os.path.join(_HERE, "..", "src"))
+sys.path.insert(0, _SRC)
 sys.path.insert(0, _HERE)
+
+
+def _drop_stale_package() -> None:
+    """A hosted Python process can outlive a code update: Streamlit reruns this
+    file but keeps `co2dash` modules imported by the previous version (they
+    live outside app/, so they are not reloaded), or a copy installed in
+    site-packages at build time. Then a new name is missing and the app fails
+    with ImportError. If the loaded package is not the one in src/, or its
+    version differs from src/, forget it so the import below reads src/."""
+    import re
+    mod = sys.modules.get("co2dash")
+    if mod is None:
+        return
+    try:
+        with open(os.path.join(_SRC, "co2dash", "__init__.py"), encoding="utf-8") as fh:
+            want = re.search(r'__version__ = "([^"]+)"', fh.read()).group(1)
+    except (OSError, AttributeError):
+        return
+    here = os.path.realpath(getattr(mod, "__file__", "") or "")
+    if getattr(mod, "__version__", None) != want or not here.startswith(_SRC):
+        for name in [k for k in sys.modules if k == "co2dash" or k.startswith("co2dash.")]:
+            del sys.modules[name]
+
+
+_drop_stale_package()
 
 import streamlit as st
 

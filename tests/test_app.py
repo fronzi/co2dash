@@ -324,3 +324,25 @@ def test_guide_page_renders_the_user_guide():
     at.switch_page(os.path.join("app_pages", "guide.py")).run()
     assert not at.exception, [e.value for e in at.exception]
     assert "The three questions it answers" in " ".join(m.value for m in at.markdown)
+
+
+def test_a_stale_co2dash_module_is_replaced_by_src(monkeypatch):
+    """Reproduces the hosted failure: an older co2dash already imported in the
+    process (missing a newer name) must not break the app."""
+    import sys
+    import types
+    saved = {k: v for k, v in sys.modules.items()
+             if k == "co2dash" or k.startswith("co2dash.")}
+    try:
+        stale = types.ModuleType("co2dash")
+        stale.__version__ = "0.0.0-stale"
+        stale.__file__ = "/somewhere/site-packages/co2dash/__init__.py"
+        sys.modules["co2dash"] = stale
+        sys.modules["co2dash.thermal"] = types.ModuleType("co2dash.thermal")
+        at = _fresh("Thermal hydrogenation")
+        assert not at.exception, [e.value for e in at.exception]
+    finally:                       # the guard re-imports co2dash: restore the
+        for k in [k for k in sys.modules  # test process's own modules
+                  if k == "co2dash" or k.startswith("co2dash.")]:
+            del sys.modules[k]
+        sys.modules.update(saved)

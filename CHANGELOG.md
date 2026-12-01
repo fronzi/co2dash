@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.2 — 2026-12-02
+
+### Fixed
+- **ImportError on the hosted app after an update** (`LOOP_SHARE_HIGH` not
+  found). The hosting service reran the new app file but kept the previous
+  `co2dash` modules in memory. The app now discards a loaded `co2dash` whose
+  version or location differs from `src/` before importing it. Regression
+  test: `test_a_stale_co2dash_module_is_replaced_by_src`.
+
 ## 0.9.1 — 2026-12-02
 
 ### Added

@@ -27,9 +27,10 @@ Prices are EUR 2014 as published. Verdicts at a carbon price of 300 per tonne.
 |---|---|---|---|---|
 | `example_SCENARIO_thermal_A_EU-grid.yaml` | EU average grid, 0.213 kg CO₂/kWh (Ember 2025 review) | Not climate-positive | −1.17 | not meaningful (9% of cases remove CO₂) |
 | `example_SCENARIO_thermal_B_wind_published-price.yaml` | onshore wind, 0.011 kg/kWh (IPCC AR5 median); published price | Not feasible at this price | +1.24 | 801 |
+| `example_SCENARIO_thermal_D_wind_HYPOTHETICAL-mid-price-power.yaml` | onshore wind and a **hypothetical** electricity price of 0.045 per kWh | Marginal | +1.24 | 313 |
 | `example_SCENARIO_thermal_C_wind_HYPOTHETICAL-cheap-power.yaml` | onshore wind and a **hypothetical** electricity price of 0.030 per kWh | Feasible | +1.24 | 169 |
 
-The price in file C is a what-if input, not a quoted price. The files hold
+The prices in files C and D are what-if inputs, not quoted prices. The files hold
 plain numbers, so on loading every value is treated as an estimate with a 40%
 spread; the probabilities reflect that, not a measured uncertainty.
 

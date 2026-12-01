@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.4 — 2026-12-02
+
+### Added
+- **Fourth example scenario, Marginal**: onshore wind and a hypothetical
+  electricity price of 0.045 per kWh (48 % chance under 300 $/t). The four
+  methanol examples now cover the four verdicts. The existing example files
+  were regenerated and list the newer fields at neutral values; their results
+  are unchanged.
+
 ## 0.9.3 — 2026-12-02
 
 ### Added

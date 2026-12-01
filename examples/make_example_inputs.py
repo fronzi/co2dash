@@ -59,6 +59,13 @@ SCENARIOS = {
         "Annex III, lifecycle median), and a HYPOTHETICAL electricity price of "
         "0.030 per kWh. That price is a what-if input chosen to show a "
         "favourable case. It is not a quoted or measured price."),
+    "example_SCENARIO_thermal_D_wind_HYPOTHETICAL-mid-price-power.yaml": (
+        dict(grid_intensity=COUNTRY_PROFILES["RENEWABLE-WIND"].grid_intensity.value,
+             c_elec=0.045),
+        BASE + "CHANGED: dedicated onshore wind, 0.011 kg CO2e/kWh (IPCC AR5 WGIII "
+        "Annex III, lifecycle median), and a HYPOTHETICAL electricity price of "
+        "0.045 per kWh. That price is a what-if input chosen to show a marginal "
+        "case. It is not a quoted or measured price."),
 }
 
 def _els(r):

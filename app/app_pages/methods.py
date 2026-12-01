@@ -25,11 +25,15 @@ with t_what:
         with st.container(border=True):
             st.markdown("**Use it to**")
             st.markdown(
-                "- screen CO₂-to-product routes on climate benefit, cost and risk\n"
-                "- find the binding constraint: catalyst, electricity, or plant\n"
-                "- turn “make it better” into a target value per lever\n"
-                "- compare options and sites under one carbon price\n"
-                "- look up computed surface descriptors of oxides, with their error\n"
+                "- judge one CO₂-to-product route on climate benefit first, then cost\n"
+                "- see whether ANY catalyst could change that judgement, or "
+                "whether energy and prices decide\n"
+                "- turn “make it better” into a target value per input\n"
+                "- check laboratory measurements against chemical equilibrium "
+                "and run them through your economics\n"
+                "- compare methanol, methane and CO, sites and options under one "
+                "carbon price\n"
+                "- look up DFT surface descriptors of 3,032 oxides (OC22)\n"
                 "- hand over a report whose inputs and assumptions can be audited")
     with c2:
         with st.container(border=True):
@@ -112,7 +116,7 @@ with t_evid:
                    "simulation, not a measured plant; prices are EUR 2014. "
                    "Details: `docs/VALIDATION_THERMAL.md`. No link from surface "
                    "descriptors to conversion or selectivity has been built or "
-                   "validated. The rows below concern the electrolysis engine.")
+                   "validated.")
     st.markdown("What has been checked, and against what. These are the project's "
                 "documented results; the app does not re-run them.")
     st.dataframe([
@@ -120,6 +124,16 @@ with t_evid:
          "kind": "validation (nothing fitted)",
          "evidence": "Independent re-implementation of Jouny, Luc & Jiao (2018) and "
                      "comparison with Osorio-Tejada et al. (2024); docs/VALIDATION.md",
+         "status": "documented"},
+        {"part": "Equilibrium limit (methanol, methane, CO)",
+         "kind": "computed from NIST and Chen et al. (1977) data",
+         "evidence": "Internal checks: tabulated point, reaction enthalpies, "
+                     "van 't Hoff, Le Chatelier; the JRC plant lies below it; "
+                     "docs/EQUILIBRIUM_AND_CAPEX.md",
+         "status": "not compared with a published equilibrium table"},
+        {"part": "Catalyst headroom",
+         "kind": "bound (no fitted value)",
+         "evidence": "Ideal catalyst at the equilibrium limit; docs/CATALYST_HEADROOM.md",
          "status": "documented"},
         {"part": "Oxide surface descriptors",
          "kind": "extracted from public DFT data (OC22), no calculation",

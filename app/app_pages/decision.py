@@ -24,14 +24,18 @@ with st.container(border=True):
         st.write(ui.VERDICT_MEANING[a.verdict])
     with right:
         with st.container(horizontal=True):
-            st.metric("P(net abatement > 0)", f"{a.p_net_positive:.0%}",
-                      help="Share of Monte-Carlo cases in which the route stores "
-                           "more CO₂ than it emits. Read this first.")
-            st.metric(f"P(MAC < {cp_t:,.0f} $/t)", f"{a.p_feasible:.0%}",
-                      help="Share of cases in which the cost per tonne of CO₂ "
-                           "avoided is below your carbon price.")
-            st.metric("MAC, median ($/t CO₂)", ui.usd_per_t(a.mac_median_per_t),
-                      help="Median over the cases with positive net abatement only.")
+            st.metric("Chance it removes CO₂", f"{a.p_net_positive:.0%}",
+                      help="P(net abatement > 0): the share of the Monte-Carlo "
+                           "cases in which the route stores more CO₂ than it "
+                           "emits. Read this first.")
+            st.metric(f"Chance it costs under {cp_t:,.0f} $/t CO₂", f"{a.p_feasible:.0%}",
+                      help="P(MAC < carbon price): the share of cases in which "
+                           "the extra cost per tonne of CO₂ avoided is below "
+                           "your carbon price.")
+            st.metric("Abatement cost, median ($/t CO₂)", ui.usd_per_t(a.mac_median_per_t),
+                      help="MAC, the marginal abatement cost: the extra cost over "
+                           "the conventional product per tonne of CO₂ avoided. "
+                           "Median over the cases that remove CO₂.")
         rng = (f"5th–95th percentile {a.mac_p05_per_t:,.0f} to {a.mac_p95_per_t:,.0f} $/t CO₂. "
                if np.isfinite(a.mac_median_per_t) else "")
         st.caption(f"{rng}{a.nonfinite_fraction:.1%} of the {a.n_mc:,} cases have no "
@@ -85,7 +89,7 @@ with st.container(border=True):
             st.metric("Abatement cost with a perfect catalyst ($/t CO₂)",
                       ui.usd_per_t(ideal.mac_median_per_t), border=True,
                       help=f"Median. Your carbon price: {cp_t:,.0f} $/t.")
-            st.metric("P(net abatement > 0) with a perfect catalyst",
+            st.metric("Chance it removes CO₂ with a perfect catalyst",
                       f"{ideal.p_net_positive:.0%}", border=True,
                       delta=f"{(ideal.p_net_positive - sc.p_net_positive) * 100:+.0f} points")
         st.plotly_chart(charts.headroom_cost_bars(hr.cases, base.lcop_conventional),
@@ -226,9 +230,11 @@ with col1:
             rows.append({"lever": label, "now": f"{t.current * scale:,.3g}",
                          "needed": need})
         st.dataframe(rows, hide_index=True, width="stretch")
-        st.caption("Central-estimate crossings (about a 50% chance), found on a "
-                   "60-point sweep. “Not enough alone” means two levers must move "
-                   "together — see the viability map under *Cost and climate*.")
+        st.caption("Each target is where the central estimate crosses the "
+                   "threshold, so roughly a 50% chance, searched in 60 steps. "
+                   "“Not enough alone”: this input cannot get there by itself; "
+                   "two must move together (see the viability map under *Cost "
+                   "and climate*).")
 with col2:
     with st.container(border=True):
         st.markdown("**Economic thresholds**")

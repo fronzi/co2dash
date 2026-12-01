@@ -155,12 +155,13 @@ with t_val:
                                        else FLAG[r.in_domain]),
                    "method": r.method, "source": r.source} for r in records],
                  hide_index=True, width="stretch")
-    st.caption("A blank std means none was supplied; none is invented. "
-               "“inside” is a statement about the adsorbate only (it is one "
-               "of the nine in OC22), not about this oxide or facet. “not "
-               "assessed” means no rule here can decide: that is the case "
-               "for removing an oxygen atom, which the benchmark does not "
-               "cover.")
+    st.caption("A blank std means none was supplied; none is invented."
+               + ("" if all(r.origin == "DFT" for r in records) else
+                  " “inside” is a statement about the adsorbate only (it is one "
+                  "of the nine in OC22), not about this oxide or facet. “not "
+                  "assessed” means no rule here can decide: that is the case "
+                  "for removing an oxygen atom, which the benchmark does not "
+                  "cover."))
 with t_cov:
     st.dataframe(cov, hide_index=True, width="stretch")
 with t_rank:

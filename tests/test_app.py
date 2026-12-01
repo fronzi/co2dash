@@ -62,7 +62,8 @@ def test_default_conventional_price_follows_the_product():
     from co2dash.defaults import CONVENTIONAL_PRICE
     at = _run()
     assert at.session_state["ctx"]["base"].lcop_conventional == CONVENTIONAL_PRICE["co"].value
-    at.sidebar.selectbox[0].select("Methanol (6 e⁻)").run()
+    next(s for s in at.sidebar.selectbox if s.label == "Product the cell makes"
+         ).select("Methanol (6 e⁻)").run()
     assert not at.exception
     assert (at.session_state["ctx"]["base"].lcop_conventional
             == CONVENTIONAL_PRICE["methanol"].value)
@@ -346,3 +347,32 @@ def test_a_stale_co2dash_module_is_replaced_by_src(monkeypatch):
                   if k == "co2dash" or k.startswith("co2dash.")]:
             del sys.modules[k]
         sys.modules.update(saved)
+
+
+@pytest.mark.parametrize("label", [
+    "Methanol, EU grid — not climate-positive",
+    "Methanol, wind and hypothetical cheap power — feasible",
+    "CO by electrolysis"])
+def test_bundled_example_scenarios_load_from_the_sidebar(label):
+    at = _fresh("Thermal hydrogenation")
+    at.sidebar.selectbox(key="example_scenario").set_value(label).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("Example loaded" in s.value for s in at.sidebar.success)
+    assert at.session_state["ctx"]["files"][0]["role"] == "scenario (bundled example)"
+
+
+def test_bundled_descriptor_example_reaches_the_screening_page():
+    at = _fresh("Thermal hydrogenation")
+    at.sidebar.selectbox(key="example_desc").set_value("Zn and Zr oxides (OC22)").run()
+    at.switch_page(os.path.join("app_pages", "discovery.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    shown = {m.label: m.value for m in at.metric}
+    assert shown["Surfaces"] == "63"
+
+
+def test_pilot_page_bundled_example():
+    at = _fresh("Thermal hydrogenation")
+    at.switch_page(os.path.join("app_pages", "pilot.py")).run()
+    at.toggle(key="pilot_example").set_value(True).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert len(at.session_state["pilot_rows"]) == 3

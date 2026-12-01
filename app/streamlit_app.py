@@ -83,6 +83,43 @@ def _revision() -> dict:
 files, warnings = [], []
 registry, base, scenario_label = None, None, "What-if levers"
 
+EXAMPLES = os.path.normpath(os.path.join(_HERE, "..", "examples"))
+
+
+class _ExampleFile:
+    """A bundled example read from disk, with the two attributes the pages use
+    from an uploaded file (`name`, `getvalue()`)."""
+
+    def __init__(self, relpath: str):
+        self.name = os.path.basename(relpath)
+        with open(os.path.join(EXAMPLES, relpath), "rb") as fh:
+            self._data = fh.read()
+
+    def getvalue(self) -> bytes:
+        return self._data
+
+
+EXAMPLE_SCENARIOS = {
+    "Methanol, EU grid — not climate-positive": "example_SCENARIO_thermal_A_EU-grid.yaml",
+    "Methanol, onshore wind — not feasible at 300 $/t":
+        "example_SCENARIO_thermal_B_wind_published-price.yaml",
+    "Methanol, wind and hypothetical cheap power — feasible":
+        "example_SCENARIO_thermal_C_wind_HYPOTHETICAL-cheap-power.yaml",
+    "Methanol, JRC 2016 plant as published": "example_SCENARIO_methanol_thermal_JRC2016.yaml",
+    "CO by electrolysis": "example_SCENARIO_CO2-to-CO.yaml",
+    "CO by electrolysis, favourable case": "example_SCENARIO_CO2-to-CO_favourable.yaml",
+}
+EXAMPLE_DESCRIPTORS = {
+    "Zn and Zr oxides (OC22)": "example_DESCRIPTORS_A_Zn-Zr_oxides.csv",
+    "Ga-containing oxides, CO/H/OH (OC22)": "example_DESCRIPTORS_B_Ga-containing_CO-H-OH.csv",
+    "CO on every binary oxide (OC22)": "example_DESCRIPTORS_C_binary_oxides_CO.csv",
+    "Synthetic test table": os.path.join("test_kit", "SYNTHETIC_oxide_descriptors.csv"),
+}
+EXAMPLE_MEASUREMENTS = {
+    "Six Ag catalysts for CO (literature)": "example_YOUR-DATA-tab_measurements.csv",
+}
+NO_EXAMPLE = "None"
+
 with st.sidebar:
     st.subheader("1 · Scenario", divider="gray")
     uploaded = st.file_uploader(
@@ -91,14 +128,28 @@ with st.sidebar:
              "source`. It replaces the levers below and makes the uncertainty "
              "follow the data tiers. Template: examples/example_SCENARIO_CO2-to-CO.yaml, "
              "or export one from the Report page.")
+    if uploaded is None:
+        ex = st.selectbox(
+            "…or load an example scenario", [NO_EXAMPLE] + list(EXAMPLE_SCENARIOS),
+            key="example_scenario",
+            help="Bundled with the app (the files in examples/ on GitHub). "
+                 "The Guide explains what each one shows.")
+        if ex != NO_EXAMPLE:
+            uploaded = _ExampleFile(EXAMPLE_SCENARIOS[ex])
     if uploaded is not None:
         raw = uploaded.getvalue()
         try:
             base, registry = load_scenario_text(raw.decode("utf-8"))
             scenario_label = f"Scenario file: {uploaded.name}"
-            files.append({"role": "scenario", "name": uploaded.name,
+            files.append({"role": "scenario" + (" (bundled example)"
+                                                if isinstance(uploaded, _ExampleFile) else ""),
+                          "name": uploaded.name,
                           "sha256": sha256_bytes(raw), "bytes": len(raw)})
-            st.success("Scenario loaded from the file. The levers are hidden "
+            st.success(("Example loaded: " + uploaded.name + ". The levers are "
+                        "hidden while it is in use; set the example back to "
+                        "None to get them back.")
+                       if isinstance(uploaded, _ExampleFile) else
+                       "Scenario loaded from the file. The levers are hidden "
                        "while it is in use; remove the file to get them back.",
                        icon=":material/description:")
         except (ScenarioError, UnicodeDecodeError) as exc:
@@ -422,17 +473,29 @@ with st.sidebar:
             "Measured catalysts (.csv)", type=["csv"], key="ud_csv",
             help="One row per catalyst: FE, cell voltage, current density. Used on "
                  "the Compare page.")
+        if ud_csv is None:
+            exm = st.selectbox("…or load example measurements",
+                               [NO_EXAMPLE] + list(EXAMPLE_MEASUREMENTS), key="example_meas")
+            if exm != NO_EXAMPLE:
+                ud_csv = _ExampleFile(EXAMPLE_MEASUREMENTS[exm])
     desc_up = st.file_uploader(
         "Oxide surface descriptors (.csv)", type=["csv"], key="desc",
         help="One row per surface and descriptor, each with its method and "
              "source. Replaces the built-in table on the Oxide screening page, "
              "which has the template.")
+    if desc_up is None:
+        exd = st.selectbox("…or load an example descriptor table",
+                           [NO_EXAMPLE] + list(EXAMPLE_DESCRIPTORS), key="example_desc")
+        if exd != NO_EXAMPLE:
+            desc_up = _ExampleFile(EXAMPLE_DESCRIPTORS[exd])
     st.caption("Files are processed in memory for this session and are not "
                "stored by the app.")
     for role, up in (("measurements", ud_csv), ("oxide descriptors", desc_up)):
         if up is not None:
             b = up.getvalue()
-            files.append({"role": role, "name": up.name,
+            files.append({"role": role + (" (bundled example)"
+                                          if isinstance(up, _ExampleFile) else ""),
+                          "name": up.name,
                           "sha256": sha256_bytes(b), "bytes": len(b)})
 
 auth.account_box(USER_EMAIL)

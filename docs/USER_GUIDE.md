@@ -49,6 +49,7 @@ Every number you change updates all pages at once.
 | Input | What it means | Where the starting value comes from |
 |---|---|---|
 | Scenario file (.yaml) | A complete scenario saved earlier, with a source and an uncertainty for each value. Replaces the sliders. | Export one from *Report and export*. |
+| …or load an example scenario | The example scenarios bundled with the app (section 6). No download needed. Set it back to *None* to return to the sliders. | `examples/` |
 | Process | Thermal hydrogenation or electrolysis. | — |
 | Product | Methanol, methane (Sabatier) or CO (reverse water-gas shift). | — |
 | CO₂ conversion per pass | Share of the CO₂ entering the reactor that reacts in one pass. | JRC methanol plant, 22 %. |
@@ -79,8 +80,10 @@ Your carbon price, in $ per tonne of CO₂.
 ### Section 3 · Your data, optional
 
 - **Oxide surface descriptors (.csv)**: your own table; replaces the OC22 table
-  on *Oxide screening*.
+  on *Oxide screening*. Or pick a bundled example under *…or load an example
+  descriptor table*.
 - **Measured catalysts (.csv)**, electrolysis only: used on *Compare options*.
+  A bundled example is available too.
 
 Files are read in memory for your session and are not stored.
 
@@ -193,8 +196,8 @@ The page:
 A laboratory conversion depends on space velocity; it does not carry over to
 a plant loop as it is.
 
-Try it with `examples/test_kit/SYNTHETIC_pilot_measurements.csv` (synthetic,
-labelled as such).
+Try it with the toggle *Use the bundled synthetic example* on the page
+(invented rows, labelled as such).
 
 ### 4.6 Literature models (methanol)
 
@@ -244,9 +247,9 @@ includes the electrolyser, lower the share.
 
 ## 6. Worked examples
 
-Load these from `examples/` with *Scenario file (.yaml)*. All three are the
-published JRC methanol plant; only the electricity changes. Carbon price
-300 $/t.
+Pick them in the sidebar under *…or load an example scenario* (no download
+needed). All three are the published JRC methanol plant; only the electricity
+changes. Carbon price 300 $/t.
 
 | File | Electricity | Verdict | Abatement cost (median) | Catalyst headroom |
 |---|---|---|---|---|

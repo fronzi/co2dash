@@ -1,5 +1,7 @@
 """Pilot data page: a laboratory's own catalyst measurements, checked against
 equilibrium and run through the user's economic scenario."""
+import os
+
 import streamlit as st
 
 from co2dash.decision import assess, distributions_for
@@ -27,7 +29,15 @@ with st.container(horizontal=True):
     st.download_button("Download template (.csv)", TEMPLATE_CSV,
                        "pilot_measurements_template.csv", "text/csv",
                        icon=":material/download:", on_click="ignore")
+EXAMPLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..",
+                       "examples", "test_kit", "SYNTHETIC_pilot_measurements.csv")
+use_example = False
 if up is None:
+    use_example = st.toggle("Use the bundled synthetic example", value=False,
+                            key="pilot_example",
+                            help="Eight invented rows that exercise every check "
+                                 "on this page. Not a measurement.")
+if up is None and not use_example:
     st.info("Upload a table of measurements. Required columns: catalyst_id, "
             "temperature_k, pressure_bar, h2_co2, co2_conversion, selectivity. "
             "Optional: formula (links to the OC22 table), dopant, "
@@ -37,7 +47,12 @@ if up is None:
     st.stop()
 
 try:
-    rows, rejected, warns = read_pilot_table(up.getvalue().decode("utf-8-sig"))
+    if up is not None:
+        text = up.getvalue().decode("utf-8-sig")
+    else:
+        with open(EXAMPLE, encoding="utf-8") as fh:
+            text = fh.read()
+    rows, rejected, warns = read_pilot_table(text)
 except (PilotError, UnicodeDecodeError) as exc:
     st.error(f"**The table was not used.** {exc}", icon=":material/error:")
     st.stop()

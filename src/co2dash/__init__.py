@@ -9,7 +9,7 @@ Architecture (data flows top to bottom, decisions flow back up):
     uncertainty -> vectorised MC propagation + Sobol global sensitivity (piece 2)
     active_learning -> EVOI: which candidate to compute next
 """
-__version__ = "0.9.2"
+__version__ = "0.9.3"
 
 from .schema import (Quantity, DataTier, Reaction, Candidate,
                      REACTIONS, RXN_METHANOL, RXN_FORMATE, RXN_CO)

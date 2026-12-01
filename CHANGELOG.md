@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.3 — 2026-12-02
+
+### Added
+- **Bundled examples inside the app**, no download needed: example scenarios
+  (sidebar, section 1), example descriptor tables and electrolysis
+  measurements (section 3), and the synthetic pilot table (toggle on *Pilot
+  data*). The run manifest records them as "bundled example".
+
 ## 0.9.2 — 2026-12-02
 
 ### Fixed

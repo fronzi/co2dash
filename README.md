@@ -206,4 +206,4 @@ core on that narrow slice. A narrow, honest slice beats a broad, unvalidated one
 
 ## License
 
-Proprietary, all rights reserved. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The earlier public release (0.1.x, github.com/fronzi/co2dash) remains under the MIT License.
+Apache License 2.0. Copyright 2026 Marco Fronzi. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Anyone may use, modify and redistribute the code, also commercially, provided they keep the copyright notice and the NOTICE file and state their changes. The bundled datasets keep their own licences (CC BY 4.0, attribution required). The earlier public release (0.1.x, github.com/fronzi/co2dash) remains under the MIT License.

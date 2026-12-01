@@ -102,3 +102,10 @@ def test_capex_scaling_reaches_the_cost():
     better = dataclasses.replace(base, co2_conversion=0.40, selectivity=1.0)
     off = dataclasses.replace(better, loop_capex_share=0.0)
     assert better.cost_terms()["capital"] < off.cost_terms()["capital"]
+
+
+def test_loop_share_comes_from_the_cited_table():
+    from co2dash.thermal import LOOP_SHARE_HIGH, LOOP_SHARE_LOW, NYARI_2020_PEC_MEUR
+    assert sum(NYARI_2020_PEC_MEUR.values()) == pytest.approx(60.49, abs=1e-9)
+    assert LOOP_SHARE_LOW == pytest.approx(16.43 / 60.49)
+    assert LOOP_SHARE_HIGH == pytest.approx((16.43 + 17.95 + 19.34 + 0.42) / 60.49)

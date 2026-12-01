@@ -235,14 +235,21 @@ with st.sidebar:
                 heat_ci = st.number_input("Heat carbon intensity (kg CO₂/kWh th)",
                                           0.0, 1.0, 0.0, 0.01)
                 st.markdown("**Investment that depends on the catalyst**")
+                from co2dash.thermal import LOOP_SHARE_HIGH, LOOP_SHARE_LOW
                 loop_f = st.number_input(
                     "Share of the investment in the synthesis loop (fraction)",
-                    0.0, 1.0, 0.0, 0.05,
+                    0.0, 1.0, round(LOOP_SHARE_LOW, 2), 0.01,
                     help="Reactor, recycle compressor and loop heat exchangers. "
                          "This part scales with the gas flow through the reactor, "
-                         "which falls as the per-pass conversion rises. 0: the "
-                         "investment does not depend on the catalyst. No default "
-                         "share is assumed: take it from your cost estimate.")
+                         "which falls as the per-pass conversion rises. Starting "
+                         f"value {LOOP_SHARE_LOW:.2f}: the reactor's share of the "
+                         "equipment cost of a published 5 kt/day plant (Nyári et "
+                         "al., J. CO₂ Util. 2020, Table A4). With compressors and "
+                         f"heat exchangers it would be up to {LOOP_SHARE_HIGH:.2f}. "
+                         "These are shares of the synthesis plant without "
+                         "electrolyser: if your investment includes the "
+                         "electrolyser, scale the share down. 0: the investment "
+                         "does not depend on the catalyst.")
                 capex_n = st.number_input(
                     "Cost-capacity exponent", 0.3, 1.0, 0.6, 0.05,
                     help="Cost ∝ capacity^n. 0.6 is the 'six-tenths' rule "

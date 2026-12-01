@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.0 — 2026-12-02
+
+### Changed
+- **Licence: Apache License 2.0**, copyright 2026 Marco Fronzi (`LICENSE`,
+  `NOTICE`). Replaces the proprietary licence of 0.2.0–0.8.0. Bundled datasets
+  keep their CC BY 4.0 licences, listed in `NOTICE`.
+- **Investment share of the synthesis loop** now starts at 0.27, the reactor's
+  share of the equipment cost of a published plant (Nyári et al., J. CO₂ Util.
+  2020, Table A4); up to 0.89 with compressors and heat exchangers.
+
 ## 0.8.0 — 2026-12-01
 
 ### Changed

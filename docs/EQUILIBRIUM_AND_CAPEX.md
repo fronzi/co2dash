@@ -41,8 +41,16 @@ starting values (523 K methanol, 573 K methane, 1073 K CO) are assumptions.
 - x: carbon to product per pass; x_ref: the per-pass value the investment
   figure was costed for (starting value 0.21, the JRC plant).
 - f: share of the investment in the synthesis loop (reactor, recycle
-  compressor, loop heat exchangers). **No default share is assumed**: 0 means
-  the investment does not depend on the catalyst. Take f from a cost estimate.
+  compressor, loop heat exchangers); 0 means the investment does not depend on
+  the catalyst. Starting value in the app: **0.27**, the reactor's share of the
+  purchased-equipment cost of a 5 kt/day CO2-to-methanol plant (Nyári et al.,
+  J. CO2 Util. 39 (2020) 101166, doi:10.1016/j.jcou.2020.101166, Table A4:
+  reactor 16.43 of 60.49 M€ 2018). Reactor, compressors, heat-exchanger network
+  and flash separators together give 0.89, an upper value (part of the
+  compression is CO2 feed compression). Both are shares of the synthesis plant
+  without electrolyser and capture, and equal shares of the investment only if
+  installation factors are uniform. If the investment you enter includes the
+  electrolyser, scale f down.
 - n: cost-capacity exponent, 0.6 by the 'six-tenths' rule usually attributed
   to R. Williams Jr., Chemical Engineering, December 1947 (volume and page not
   verified here); published exponents span about 0.3–0.85.
@@ -51,4 +59,5 @@ Reason: the gas flow through the reactor per unit of product is proportional
 to 1/x, so a catalyst with a higher per-pass conversion needs a smaller loop.
 Inerts, purge composition and minimum equipment sizes are ignored. The
 equipment-cost breakdown of the JRC plant could not be re-read (the report was
-not reachable on 2026-12-01), so no share is taken from it.
+not reachable on 2026-12-01); the share comes from Nyári et al. instead, whose
+plant is not the JRC plant.

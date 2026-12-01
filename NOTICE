@@ -1,0 +1,17 @@
+co2dash
+Copyright 2026 Marco Fronzi
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes data from third parties, each under its own licence and
+each requiring attribution (details in THIRD_PARTY_NOTICES.md):
+
+- OC22 dataset: R. Tran et al., ACS Catal. 13, 3066 (2023),
+  doi:10.1021/acscatal.2c05426. CC BY 4.0. Derived table:
+  data/public/oc22_dft_surface_table.csv.
+- Methanol space-time yields: M. Suvarna, T. P. Araujo, J. Perez-Ramirez,
+  Appl. Catal. B 315, 121530 (2022); Zenodo doi:10.5281/zenodo.6541445.
+  CC BY 4.0. File: data/public/suvarna2022_methanol_sty.xlsx.
+- TheMeCat: A. Toldy et al., Sci. Data (2025),
+  doi:10.1038/s41597-025-06482-8; Zenodo doi:10.5281/zenodo.17085762.
+  CC BY 4.0. File: data/public/TheMeCat_v1.csv.

@@ -68,23 +68,26 @@ source into this code base).
 - Availability is geographically restricted according to Meta's pages; the
   exact list was not read from the licence itself.
 
-## Open questions, to settle before selling anything
+## Licence of this code
+
+Apache License 2.0, copyright 2026 Marco Fronzi (`LICENSE`, `NOTICE`), from
+version 0.9.0. Earlier private versions (0.2.0 to 0.8.0) carried a proprietary
+licence; the 0.1.x public release stays MIT.
+
+## Open questions
 
 1. **Ownership of this code.** No file here decides it. If any part was written
-   under an employment contract or a grant, those terms govern.
+   under an employment contract or a grant, those terms govern, and they decide
+   whether the copyright holder named in `LICENSE` and `NOTICE` may license it.
 2. **`examples/THIRDPARTY_HEA-descriptors_ACScat.xlsx`** and
 3. **`examples/THIRDPARTY_corpus_scidata2023.xls`.** Third-party research data
    kept on the developer's machine only: `.gitignore` excludes
    `examples/THIRDPARTY_*`, so they are not in this repository and not
    deployed. Their licences were NOT verified. Keep them out of any product
    until they are. The app does not need them.
-4. **UMA Acceptable Use Policy.** Whether screening catalysts for a chemical
-   plant falls under "operation of critical infrastructure or heavy machinery"
-   is a legal reading. Screening is not operation, but get it confirmed. A
-   non-transferable licence also matters if the product is sold or the company
-   is acquired.
-5. **Values computed with UMA.** If descriptor tables computed with UMA are
-   distributed to customers, check whether they count as "outputs" (unrestricted
-   in the text read) or as derivative works of the Materials.
-6. **The earlier MIT release (0.1.x).** It stays MIT. Anyone may reuse that
-   version. Only later work is proprietary.
+4. **UMA.** No longer used by the app (0.8.0). The UMA weights are not in the
+   repository. The nine-oxide UMA table and the benchmark results in
+   `results/` are research records; if they are redistributed, the questions
+   of the FAIR Chemistry License above (outputs or derivative works, the
+   Acceptable Use Policy, non-transferability) still apply to them.
+5. **The earlier MIT release (0.1.x).** It stays MIT.

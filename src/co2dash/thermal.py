@@ -119,6 +119,26 @@ def compression_kwh_per_kg(x, purge_fraction, h2_per_carbon, molar_mass_prod,
 
 
 # ------------------------------------------------------------------ scenario
+# Purchased-equipment cost of a 5 kt/day CO2-to-methanol plant (electrolyser
+# and capture excluded), million EUR 2018: J. Nyari et al., "Techno-economic
+# barriers of an industrial-scale methanol CCU-plant", J. CO2 Util. 39 (2020)
+# 101166, doi:10.1016/j.jcou.2020.101166, Appendix Table A4 (open-access copy,
+# Aalto University repository, read 2026-12-02). Total 60.49 (the paper: 60.5).
+NYARI_2020_PEC_MEUR = {"heat exchanger network": 19.34, "distillation columns": 4.68,
+                       "compressors": 17.95, "flash separators": 0.42,
+                       "reactor": 16.43, "gas furnace": 1.67}
+_PEC_TOTAL = sum(NYARI_2020_PEC_MEUR.values())
+# Share of the investment that grows with the gas flow through the reactor:
+# the reactor alone (lower) or reactor, compressors, heat-exchanger network and
+# flash separators (upper; part of the compression is CO2 feed compression,
+# which does not depend on the catalyst). Shares of PEC; equal to shares of the
+# investment only if installation factors are uniform, as assumed here.
+LOOP_SHARE_LOW = NYARI_2020_PEC_MEUR["reactor"] / _PEC_TOTAL
+LOOP_SHARE_HIGH = (NYARI_2020_PEC_MEUR["reactor"] + NYARI_2020_PEC_MEUR["compressors"]
+                   + NYARI_2020_PEC_MEUR["heat exchanger network"]
+                   + NYARI_2020_PEC_MEUR["flash separators"]) / _PEC_TOTAL
+
+
 def capex_effective(capex_total, x, loop_share, exponent, x_ref):
     """Investment at carbon-per-pass x when part of it scales with the gas
     flow through the reactor.
@@ -126,7 +146,10 @@ def capex_effective(capex_total, x, loop_share, exponent, x_ref):
         CAPEX(x) = CAPEX_ref * [(1 - f) + f * (x_ref / x)^n]
 
     f is the share of the investment in the synthesis loop (reactor, recycle
-    compressor, loop heat exchangers), costed at carbon per pass x_ref. The gas
+    compressor, loop heat exchangers), costed at carbon per pass x_ref. For a
+    published plant it lies between LOOP_SHARE_LOW (0.27, reactor only) and
+    LOOP_SHARE_HIGH (0.89) of the synthesis plant's investment, electrolyser
+    excluded (Nyari et al. 2020, above). The gas
     flow through the reactor per unit of product is proportional to 1/x, so
     that part scales as (x_ref/x)^n with the cost-capacity exponent n; 0.6 is
     the 'six-tenths' rule usually attributed to R. Williams Jr., Chemical

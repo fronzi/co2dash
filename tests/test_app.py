@@ -230,9 +230,25 @@ def test_oxide_screening_opens_on_the_built_in_table_with_its_warning():
     assert not at.exception, [e.value for e in at.exception]
     assert any("not adsorption energies" in w.value and "did **not** improve" in w.value
                for w in at.warning)
+    assert any("DFT values from a public dataset" in w.value for w in at.warning)
+    shown = {m.label: m.value for m in at.metric}
+    assert shown["Surfaces"] == "9085"                     # OC22 table is the default
+    assert at.session_state["ctx"]["files"] == []          # nothing was uploaded
+    next(s for s in at.segmented_control if s.key == "desc_source"
+         ).set_value("UMA model: 9 oxides").run()
+    assert not at.exception, [e.value for e in at.exception]
     shown = {m.label: m.value for m in at.metric}
     assert shown["Surfaces"] == "9"
-    assert at.session_state["ctx"]["files"] == []          # nothing was uploaded
+
+
+def test_oxide_screening_filters_by_element():
+    at = _fresh("Thermal hydrogenation")
+    at.switch_page(os.path.join("app_pages", "discovery.py")).run()
+    at.multiselect(key="desc_el").set_value(["Zn"]).run()
+    at.toggle(key="desc_only").set_value(True).run()
+    assert not at.exception, [e.value for e in at.exception]
+    rows = at.dataframe[0].value
+    assert len(rows) > 0 and set(rows["oxide"]) <= {"ZnO", "ZnO2"}   # ZnO2: peroxide in OC22
 
 
 def test_no_alloy_workflow_is_reachable_from_the_app():
@@ -261,3 +277,14 @@ def test_neither_conversion_nor_selectivity_is_estimated():
     assert not any("conversion" in b.label.lower() for b in at.button)
     assert not any("selectivity" in m.label.lower() or "conversion per pass (%)" in m.label
                    for m in at.metric)
+
+
+def test_decision_page_shows_the_catalyst_headroom_panel():
+    at = _fresh("Thermal hydrogenation")
+    assert not at.exception, [e.value for e in at.exception]
+    assert any(s.value == "Is catalyst work worth it here?" for s in at.subheader)
+    hr = at.session_state["headroom"]
+    assert hr.applicable and [c.name for c in hr.cases][0] == "scenario"
+    at = _fresh("Electrolysis")
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("thermal route only" in i.value for i in at.info)

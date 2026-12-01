@@ -39,8 +39,13 @@ import dataclasses
 labelled = dataclasses.replace(a, label=title)
 manifest = build_manifest(labelled, base, inputs=c["files"], kpi_origin=c["kpi_origin"],
                           warnings=c["warnings"], registry=registry)
+from co2dash.headroom import catalyst_headroom, headroom_markdown
+_hr = catalyst_headroom(base, c["carbon_price"], current=a, n_mc=a.n_mc, seed=a.seed,
+                        distributions=a.distributions)
+manifest["catalyst_headroom"] = _hr.to_dict()
 brief = decision_brief(labelled, base, manifest,
                        recommendation_steps=rec_steps if include_rec else None)
+brief = brief.rstrip("\n") + "\n\n" + headroom_markdown(_hr, c["carbon_price"] * 1000)
 
 extra = {}
 for key, fname in (("compare_rows", "comparison_saved_scenarios.csv"),

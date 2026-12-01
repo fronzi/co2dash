@@ -29,6 +29,7 @@ source into this code base).
 | grid intensities in `energy.py` | sources cited per entry | as cited | static values |
 | `data/public/oxide_descriptors_uma-s-1p2p1-oc22_v2.csv` | computed in this project with UMA-S-1.2.1 on Materials Project structures | see open question 5 | values produced by a model under the FAIR Chemistry License |
 | `results/oc22_benchmark/structures.extxyz` | 778 structures from OC22 (Tran et al. 2023) | CC BY 4.0 | subset, converted to extxyz |
+| `data/public/oc22_dft_surface_table.csv` and `results/oc22_dft_table_2026-12-01/` | energy differences derived from OC22 IS2RE-total DFT energies (Tran et al. 2023) | CC BY 4.0 | derived values; attribution in every row's `source` |
 
 ## Data and models referred to but not shipped
 

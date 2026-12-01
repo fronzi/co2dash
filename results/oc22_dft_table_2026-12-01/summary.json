@@ -1,0 +1,36 @@
+{
+ "source": "OC22 IS2RE-total (Tran et al., ACS Catal. 13, 3066 (2023), doi:10.1021/acscatal.2c05426; CC BY 4.0)",
+ "rules": {
+  "desorbed_above_A": 3.0,
+  "bond_cutoff_multiplier": 1.25,
+  "surface_value": "lowest dE over unflagged sampled sites"
+ },
+ "counts": {
+  "records": 51294,
+  "single-adsorbate systems of the nine kinds": 19799,
+  "pairs by flag": {
+   "clean slab not in the data": 1112,
+   "ok": 15292,
+   "dissociated": 2505,
+   "desorbed": 789,
+   "desorbed;dissociated": 1,
+   "atoms differ from slab + adsorbate": 100
+  },
+  "surface-descriptor values": 15162,
+  "surfaces (clean slabs)": 9085,
+  "bulk materials": 3032,
+  "reduced formulas": 2443,
+  "values by descriptor": {
+   "dE_H2O": 2683,
+   "dE_N": 1333,
+   "dE_OOH": 1857,
+   "dE_O2": 952,
+   "dE_OH": 2031,
+   "dE_O": 1340,
+   "dE_H": 1495,
+   "dE_C": 1278,
+   "dE_CO": 2193
+  },
+  "hypothetical bulks": 341
+ }
+}

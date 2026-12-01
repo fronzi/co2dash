@@ -2,6 +2,7 @@
 import numpy as np
 import streamlit as st
 
+from co2dash.headroom import COULD_DECIDE, NOT_DECISIVE, catalyst_headroom
 from co2dash.recommend import recommend
 import ui_common as ui
 
@@ -102,6 +103,65 @@ with st.container(horizontal=True):
                      if be["grid_intensity"] is not None else None),
               help="Electricity carbon intensity at which net abatement is zero. "
                    "Your grid must be below it.")
+
+# ------------------------------------------------------------ catalyst headroom
+st.subheader("Is catalyst work worth it here?", anchor=False)
+st.caption("The scenario next to a bound: the same plant and economics with an "
+           "ideal catalyst. If even the bound leaves the verdict unchanged, no "
+           "oxide, dopant or synthesis route can change this decision; the "
+           "levers that can are listed instead.")
+hr = catalyst_headroom(base, cp, current=a, n_mc=a.n_mc, seed=a.seed,
+                       distributions=a.distributions)
+st.session_state["headroom"] = hr
+if not hr.applicable:
+    st.info(hr.reason, icon=":material/info:")
+else:
+    {COULD_DECIDE: st.success, NOT_DECISIVE: st.warning}.get(hr.outcome, st.warning)(
+        hr.message, icon=":material/biotech:")
+    st.dataframe([{"case": cs.name, "verdict": cs.verdict,
+                   "P(net abatement > 0)": f"{cs.p_net_positive:.0%}",
+                   f"P(MAC < {cp_t:,.0f} $/t)": f"{cs.p_feasible:.0%}",
+                   "MAC, median ($/t CO₂)": ui.usd_per_t(cs.mac_median_per_t),
+                   "cost ($/kg)": f"{cs.lcop_usd_per_kg:.3f}",
+                   "net abatement (kg CO₂/kg)": f"{cs.net_abatement_kg_per_kg:+.2f}",
+                   "break-even grid (kg CO₂/kWh)": ui.opt(cs.breakeven_grid_intensity, "{:.3f}")}
+                  for cs in hr.cases], hide_index=True, width="stretch")
+    ideal = hr.case("ideal catalyst")
+    if hr.outcome == COULD_DECIDE:
+        st.markdown("**How far the catalyst must go** — one property at a time, "
+                    "the others as in the scenario")
+        st.dataframe([{"property": t["label"][0].upper() + t["label"][1:],
+                       "now": f"{t['current']:,.3g}",
+                       "needed": ("already met" if t["already_viable"] else
+                                  f"{t['target']:,.3g}" if t["reachable"] else
+                                  "not enough alone")}
+                      for t in hr.catalyst_targets], hide_index=True, width="stretch")
+        st.caption("A needed per-pass conversion must also be allowed by "
+                   "chemical equilibrium at the loop temperature and pressure, "
+                   "which this tool does not compute.")
+    else:
+        moves, covered = [], set()
+        if ideal.breakeven_grid_intensity is not None and \
+                base.grid_intensity >= ideal.breakeven_grid_intensity:
+            moves.append(f"electricity carbon intensity below "
+                         f"**{ideal.breakeven_grid_intensity:.3f} kg CO₂/kWh** even "
+                         f"with the ideal catalyst (now {base.grid_intensity:.3f})")
+            covered.add("grid_intensity")
+        if ideal.c_elec_for_carbon_price is not None and \
+                base.c_elec > ideal.c_elec_for_carbon_price:
+            moves.append(f"electricity price below "
+                         f"**{ideal.c_elec_for_carbon_price:.3f} $/kWh** with the "
+                         f"ideal catalyst (now {base.c_elec:.3f})")
+            covered.add("c_elec")
+        moves += [f"{t['label']}: {t['current']:,.3g} → **{t['target']:,.3g}**"
+                  for t in hr.other_targets
+                  if t["reachable"] and not t["already_viable"]
+                  and t["field"] not in covered]
+        if moves:
+            st.markdown("**What can change it instead** (one input at a time):\n"
+                        + "\n".join(f"- {m}" for m in moves))
+    with st.expander("How the bound is built", icon=":material/info:"):
+        st.markdown("\n".join(f"- {s}" for s in hr.assumptions))
 
 # ------------------------------------------------------ targets + thresholds
 col1, col2 = st.columns(2)

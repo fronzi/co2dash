@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.0 — 2026-12-01
+
+### Added
+- **Catalyst headroom** on the Decision page (`co2dash.headroom`,
+  `docs/CATALYST_HEADROOM.md`): the scenario next to an ideal-catalyst bound
+  and an outer bound without investment. Says whether any catalyst can change
+  the decision in the user's economic context and, if not, which inputs can.
+  Included in the exported brief and manifest.
+- **OC22 DFT descriptor table**: 15,162 values for 9,085 surfaces of 3,032
+  oxides (53 cations), extracted from the public OC22 data without any
+  calculation (`pipelines/build_oc22_dft_table.py`, `docs/OC22_DFT_TABLE.md`).
+  Default table on *Oxide screening*, which gains element and formula filters
+  and a one-row-per-surface view. The UMA table for nine oxides stays
+  selectable.
+
 ## 0.6.1 — 2026-11-22
 
 ### Corrected

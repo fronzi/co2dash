@@ -248,13 +248,16 @@ includes the electrolyser, lower the share.
 ## 6. Worked examples
 
 Pick them in the sidebar under *…or load an example scenario* (no download
-needed). All three are the published JRC methanol plant; only the electricity
-changes. Carbon price 300 $/t.
+needed). All four are the published JRC methanol plant; only the electricity
+changes, and together they cover the four verdicts. The prices in C and D
+are hypothetical, chosen to show a case; they are not quoted prices. Carbon
+price 300 $/t.
 
 | File | Electricity | Verdict | Abatement cost (median) | Catalyst headroom |
 |---|---|---|---|---|
 | `example_SCENARIO_thermal_A_EU-grid.yaml` | EU grid, 0.213 kg CO₂/kWh | Not climate-positive (9 % chance of removing CO₂) | — | No: energy decides |
 | `example_SCENARIO_thermal_B_wind_published-price.yaml` | Onshore wind, published price | Not feasible at this price | 801 $/t | Not on its own |
+| `example_SCENARIO_thermal_D_wind_HYPOTHETICAL-mid-price-power.yaml` | Wind and a hypothetical price of 0.045 $/kWh | Marginal (48 % chance under 300 $/t) | 313 $/t | see the app |
 | `example_SCENARIO_thermal_C_wind_HYPOTHETICAL-cheap-power.yaml` | Wind and a hypothetical price of 0.03 $/kWh | Feasible | 169 $/t | Already feasible |
 
 Prices in these files are EUR 2014 as published; read "$" as EUR 2014.

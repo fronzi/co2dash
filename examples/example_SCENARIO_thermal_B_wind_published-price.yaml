@@ -34,3 +34,7 @@ other_variable_cost: -0.08198990000000002
 heat_kwh_per_kg: 0.0
 c_heat: 0.0
 heat_carbon_intensity: 0.0
+reactor_temperature_k: 0.0
+loop_capex_share: 0.0
+capex_scaling_exponent: 0.6
+capex_reference_per_pass: 0.0

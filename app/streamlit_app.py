@@ -103,6 +103,8 @@ EXAMPLE_SCENARIOS = {
     "Methanol, EU grid — not climate-positive": "example_SCENARIO_thermal_A_EU-grid.yaml",
     "Methanol, onshore wind — not feasible at 300 $/t":
         "example_SCENARIO_thermal_B_wind_published-price.yaml",
+    "Methanol, wind and hypothetical mid-price power — marginal":
+        "example_SCENARIO_thermal_D_wind_HYPOTHETICAL-mid-price-power.yaml",
     "Methanol, wind and hypothetical cheap power — feasible":
         "example_SCENARIO_thermal_C_wind_HYPOTHETICAL-cheap-power.yaml",
     "Methanol, JRC 2016 plant as published": "example_SCENARIO_methanol_thermal_JRC2016.yaml",

@@ -376,3 +376,17 @@ def test_pilot_page_bundled_example():
     at.toggle(key="pilot_example").set_value(True).run()
     assert not at.exception, [e.value for e in at.exception]
     assert len(at.session_state["pilot_rows"]) == 3
+
+
+def test_the_four_methanol_examples_cover_the_four_verdicts():
+    from co2dash.decision import VERDICTS
+    seen = set()
+    for label in ("Methanol, EU grid — not climate-positive",
+                  "Methanol, onshore wind — not feasible at 300 $/t",
+                  "Methanol, wind and hypothetical mid-price power — marginal",
+                  "Methanol, wind and hypothetical cheap power — feasible"):
+        at = _fresh("Thermal hydrogenation")
+        at.sidebar.selectbox(key="example_scenario").set_value(label).run()
+        assert not at.exception, [e.value for e in at.exception]
+        seen.add(at.session_state["ctx"]["assessment"].verdict)
+    assert seen == set(VERDICTS)

@@ -15,7 +15,7 @@ from streamlit.testing.v1 import AppTest          # noqa: E402
 from conftest import REPO_ROOT                    # noqa: E402
 
 APP = os.path.join(REPO_ROOT, "app", "streamlit_app.py")
-PAGES = ["decision", "economics", "compare", "discovery", "report", "methods"]
+PAGES = ["decision", "economics", "compare", "discovery", "report", "methods", "guide"]
 
 
 def _fresh(process="Electrolysis", timeout=90):
@@ -51,7 +51,7 @@ def test_decision_page_shows_the_core_numbers():
     a = assess(c["base"], c["carbon_price"], label=c["label"])
     assert c["assessment"].to_dict() == a.to_dict()
     shown = {m.label: m.value for m in at.metric}
-    assert shown["P(net abatement > 0)"] == f"{a.p_net_positive:.0%}"
+    assert shown["Chance it removes CO₂"] == f"{a.p_net_positive:.0%}"
     assert shown["Levelised cost ($/kg)"] == f"{a.kpis['lcop_usd_per_kg']:.2f}"
     assert at.subheader[0].value == a.verdict
 
@@ -317,3 +317,10 @@ def test_other_thermal_products_run_end_to_end(product, key):
                for w in at.sidebar.warning)
     if key == "co_thermal":
         assert base.heat_kwh_per_kg > 0           # reaction enthalpy, not zero
+
+
+def test_guide_page_renders_the_user_guide():
+    at = _fresh("Thermal hydrogenation")
+    at.switch_page(os.path.join("app_pages", "guide.py")).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert "The three questions it answers" in " ".join(m.value for m in at.markdown)

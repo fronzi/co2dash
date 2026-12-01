@@ -95,11 +95,12 @@ with t_meas:
     st.markdown("**Your measured catalysts, in economic terms**")
     ud = c["csv"]
     if c["thermal"]:
-        st.info("Reading measured catalysts from a table is available for "
-                "electrolysis only. For thermal hydrogenation, enter each "
-                "catalyst's conversion, selectivity and space-time yield in the "
-                "sidebar and save it under *Saved scenarios*.",
-                icon=":material/info:")
+        st.info("For thermal methanol, upload your laboratory's measurements "
+                "on the *Pilot data* page: each catalyst is checked against "
+                "equilibrium and run through this scenario there. For methane "
+                "and CO, enter each catalyst's conversion, selectivity and "
+                "space-time yield in the sidebar and save it under *Saved "
+                "scenarios*.", icon=":material/info:")
     elif ud is None:
         st.info("Upload a measurements .csv in the sidebar (section 3). One row "
                 "per catalyst.", icon=":material/upload_file:")

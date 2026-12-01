@@ -112,13 +112,17 @@ with st.sidebar:
             x_conv = st.slider(
                 "CO₂ conversion per pass (fraction)", 0.01, 0.60, JRC["co2_conv_per_pass"], 0.01,
                 help="Share of the CO₂ entering the reactor that reacts in one "
-                     "pass. Nothing checks it against thermodynamic equilibrium "
-                     "at your temperature and pressure.")
+                     "pass. Your catalyst's value at the conditions of the loop. "
+                     "The Decision page warns if conversion × selectivity is "
+                     "above the chemical-equilibrium limit at the reactor "
+                     "temperature and pressure set under *Loop and catalyst "
+                     "assumptions*.")
             sel = st.slider(
                 f"Selectivity to {pshort} (fraction)", 0.10, 1.00, 0.95, 0.01,
-                help="Share of the converted CO₂ that becomes methanol; the rest "
-                     "is CO. CO is recycled in this model, so a low selectivity "
-                     "costs recycle, not feed.")
+                help=f"Share of the converted CO₂ that becomes {pshort}; the "
+                     "rest is by-product (mainly CO). By-products are recycled "
+                     "in this model, so a low selectivity costs recycle "
+                     "compression, not extra feed.")
             sty = st.slider(
                 f"Space-time yield (kg {pshort} / kg catalyst / h)", 0.05, 5.00,
                 round(jrc_derived()["space_time_yield"], 2), 0.01,
@@ -160,11 +164,18 @@ with st.sidebar:
             vcell = st.slider("Cell voltage (V)", 1.5, 5.0, 3.0, 0.1,
                               help="Full-cell operating voltage. Energy scales linearly with it.")
         c_elec = st.slider("Electricity price ($/kWh)", 0.01, 0.20, 0.06, 0.005,
-                           format="%.3f")
+                           format="%.3f",
+                           help="What the plant pays per kWh, including the "
+                                "electrolyser's electricity when hydrogen is made "
+                                "on site. Usually the largest cost: see the cost "
+                                "chart on the Decision page.")
         capex = st.slider("Total plant CAPEX (M$)", 10.0, 200.0, 50.0, 5.0,
-                          help="An estimate unless you have a costed design. "
-                               "Include the electrolyser if hydrogen is made on "
-                               "site.") * 1e6
+                          help="The investment for the whole plant. An estimate "
+                               "unless you have a costed design. "
+                               + ("Include the electrolyser if hydrogen is made "
+                                  "on site." if thermal else
+                                  "Include the electrolysis stacks and balance "
+                                  "of plant.")) * 1e6
         phi = st.slider("End-of-life release φ (fraction)", 0.0, 1.0, 0.10, 0.05,
                         help="Share of the product's carbon re-emitted later. "
                              "0 = durable material, 1 = fuel that is burned.")
@@ -175,8 +186,10 @@ with st.sidebar:
                     JRC["purge_fraction"], 0.005, format="%.3f",
                     help="Sets the overall yield together with the per-pass "
                          "conversion. One purge only: a real plant loses more.")
-                p_loop = st.number_input("Loop pressure (bar)", 1.0, 500.0,
-                                         JRC["p_loop_bar"], 1.0)
+                p_loop = st.number_input(
+                    "Loop pressure (bar)", 1.0, 500.0, JRC["p_loop_bar"], 1.0,
+                    help="Pressure of the synthesis loop. Sets the compression "
+                         "work and, with the temperature, the equilibrium limit.")
                 T_START = {"methanol_thermal": 523.0, "methane_thermal": 573.0,
                            "co_thermal": 1073.0}[route.key]
                 t_react = st.number_input(
@@ -187,10 +200,14 @@ with st.sidebar:
                          f"Chen et al. 1977). The starting value {T_START:.0f} K "
                          "is an assumption, not taken from a plant report. 0 "
                          "switches the limit off.")
-                p_co2 = st.number_input("CO₂ delivery pressure (bar)", 0.1, 500.0,
-                                        JRC["p_co2_feed_bar"], 0.5)
-                p_h2 = st.number_input("H₂ delivery pressure (bar)", 0.1, 500.0,
-                                       JRC["p_h2_feed_bar"], 1.0)
+                p_co2 = st.number_input(
+                    "CO₂ delivery pressure (bar)", 0.1, 500.0, JRC["p_co2_feed_bar"], 0.5,
+                    help="Pressure at which CO₂ arrives; it is compressed from "
+                         "here to the loop pressure.")
+                p_h2 = st.number_input(
+                    "H₂ delivery pressure (bar)", 0.1, 500.0, JRC["p_h2_feed_bar"], 1.0,
+                    help="Pressure at which H₂ arrives (an electrolyser outlet, "
+                         "or a pipeline); compressed from here to the loop.")
                 dp = st.number_input(
                     "Loop pressure drop (bar)", 0.0, 100.0, 0.0, 0.5,
                     help="What the recycle compressor makes up. 0 means recycle "
@@ -199,8 +216,11 @@ with st.sidebar:
                     "Compressor efficiency (isothermal, fraction)", 0.05, 1.0, 1.0, 0.05,
                     help="1 gives the ideal minimum work, a lower bound. Enter "
                          "your compressor's value.")
-                t_comp = st.number_input("Compression temperature (K)", 250.0, 500.0,
-                                         round(JRC["t_intercool_k"], 0), 1.0)
+                t_comp = st.number_input(
+                    "Compression temperature (K)", 250.0, 500.0,
+                    round(JRC["t_intercool_k"], 0), 1.0,
+                    help="Gas temperature after each intercooler. Higher means "
+                         "more compression work.")
                 e_other = st.number_input(
                     "Other plant electricity (kWh/kg product)", 0.0, 10.0, 0.0, 0.01,
                     help="Pumps, utilities: anything not modelled here.")
@@ -230,10 +250,14 @@ with st.sidebar:
                          f"preheating. 0 assumes the plant covers its own needs "
                          f"with reaction heat, as the {JRC_SRC} does; that plant's "
                          f"gross heating need is 0.44 kWh/kg.")
-                c_heat = st.number_input("Heat price ($/kWh th)", 0.0, 1.0, 0.0, 0.005,
-                                         format="%.3f")
-                heat_ci = st.number_input("Heat carbon intensity (kg CO₂/kWh th)",
-                                          0.0, 1.0, 0.0, 0.01)
+                c_heat = st.number_input(
+                    "Heat price ($/kWh th)", 0.0, 1.0, 0.0, 0.005, format="%.3f",
+                    help="Price of the external heat above. 0 means free: enter "
+                         "your value if you buy heat.")
+                heat_ci = st.number_input(
+                    "Heat carbon intensity (kg CO₂/kWh th)", 0.0, 1.0, 0.0, 0.01,
+                    help="Emissions per kWh of the external heat. 0 means "
+                         "carbon-free heat: enter your value.")
                 st.markdown("**Investment that depends on the catalyst**")
                 from co2dash.thermal import LOOP_SHARE_HIGH, LOOP_SHARE_LOW
                 loop_f = st.number_input(
@@ -274,19 +298,30 @@ with st.sidebar:
                 "Annual production (kt/yr)", 0.1, 5000.0,
                 D["annual_production_kg"].value / 1e6, 1.0,
                 help="CAPEX and fixed O&M are spread over this output.")
-            opex_fix = st.number_input("Fixed O&M (M$/yr)", 0.0, 500.0,
-                                       D["opex_fix_per_yr"].value / 1e6, 0.5) * 1e6
+            opex_fix = st.number_input(
+                "Fixed O&M (M$/yr)", 0.0, 500.0, D["opex_fix_per_yr"].value / 1e6, 0.5,
+                help="Staff, maintenance, insurance: costs that do not depend on "
+                     f"output. Default: {D['opex_fix_per_yr'].source}.") * 1e6
             c_co2 = st.number_input("CO₂ feed cost ($/t CO₂)", 0.0, 1000.0,
                                     D["c_co2"].value * 1e3, 5.0,
                                     help=f"Default: {D['c_co2'].source}.") / 1e3
-            disc = st.number_input("Discount rate (%/yr)", 0.0, 30.0,
-                                   D["disc_rate"].value * 100, 0.5) / 100
-            life = st.number_input("Plant lifetime (yr)", 1.0, 50.0,
-                                   D["lifetime_yr"].value, 1.0)
-            e_cap = st.number_input("Capture emissions (kg CO₂/kg product)", 0.0, 5.0,
-                                    D["e_capture"].value, 0.01)
-            e_proc = st.number_input("Other process emissions (kg CO₂/kg product)",
-                                     0.0, 5.0, D["e_process"].value, 0.01)
+            disc = st.number_input(
+                "Discount rate (%/yr)", 0.0, 30.0, D["disc_rate"].value * 100, 0.5,
+                help="Used with the lifetime to spread the investment over the "
+                     "years of production (capital-recovery factor).") / 100
+            life = st.number_input(
+                "Plant lifetime (yr)", 1.0, 50.0, D["lifetime_yr"].value, 1.0,
+                help="Years over which the investment is recovered.")
+            e_cap = st.number_input(
+                "Capture emissions (kg CO₂/kg product)", 0.0, 5.0,
+                D["e_capture"].value, 0.01,
+                help="Emissions of capturing the CO₂ you feed, per kg of product. "
+                     f"Default: {D['e_capture'].source}.")
+            e_proc = st.number_input(
+                "Other process emissions (kg CO₂/kg product)", 0.0, 5.0,
+                D["e_process"].value, 0.01,
+                help="Anything else the plant emits per kg of product. "
+                     f"Default: {D['e_process'].source}.")
             st.caption("Defaults are generic placeholders with the sources shown "
                        "in the tooltips. Replace them with your own.")
         grid_default = 0.05
@@ -399,6 +434,7 @@ is_methanol = thermal and _rk(base) == "methanol_thermal"
 page = st.navigation([
     st.Page("app_pages/decision.py", title="Decision", icon=":material/gavel:",
             default=True),
+    st.Page("app_pages/guide.py", title="Guide", icon=":material/help:"),
     st.Page("app_pages/economics.py", title="Cost and climate",
             icon=":material/query_stats:"),
     st.Page("app_pages/compare.py", title="Compare options",

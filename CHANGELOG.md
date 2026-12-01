@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.1 — 2026-12-02
+
+### Added
+- **Guide page** and `docs/USER_GUIDE.md`: what the app answers, a
+  five-minute walk-through, every sidebar input, every page, the file formats,
+  worked examples, limits, glossary and troubleshooting.
+
+### Changed
+- Plainer wording throughout: the verdict metrics read "Chance it removes CO₂",
+  "Chance it costs under … $/t CO₂" and "Abatement cost, median" (the
+  symbols stay in the tooltips); every sidebar input has a tooltip; outdated
+  statements removed (equilibrium is now checked; thermal pilot measurements
+  go to *Pilot data*); *Methods and limits* lists the equilibrium limit, the
+  catalyst headroom and the new uses.
+
 ## 0.9.0 — 2026-12-02
 
 ### Changed

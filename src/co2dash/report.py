@@ -80,9 +80,13 @@ THERMAL_METHOD_LIMITS: List[str] = [
     "flowsheet. CO from the reverse water-gas shift is treated as recycled, "
     "unconverted carbon, so selectivity costs recycle and not feed. The overall "
     "yield is an upper bound: other losses are not modelled.",
-    "Nothing checks that the per-pass conversion is below thermodynamic "
-    "equilibrium at the operating temperature and pressure. Temperature is not "
-    "an input.",
+    "The per-pass conversion is compared with the chemical-equilibrium limit at "
+    "the reactor temperature and loop pressure (ideal gas, fresh CO2/H2 feed, "
+    "no fugacity corrections); the limit is not compared with a published "
+    "equilibrium table. The reactor temperature is an input.",
+    "The investment depends on the catalyst only through the loop share you "
+    "enter (cost-capacity scaling with the gas flow through the reactor); the "
+    "starting share comes from one published plant.",
     "Compression electricity is ideal-gas, isothermal, divided by an efficiency, "
     "and gross: heat integration and power recovered from reaction heat or purge "
     "gas are not modelled. Process heat is not derived: external heat is an "

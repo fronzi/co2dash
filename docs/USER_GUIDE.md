@@ -93,6 +93,11 @@ Files are read in memory for your session and are not stored.
 
 ### 4.1 Decision
 
+**The scenario being judged** comes first: the product and reaction, the
+question in one sentence, and the inputs that answer it in four groups (the
+plant, the catalyst, energy and hydrogen, market and climate), with where they
+come from. *Every input* opens the full list with units and sources.
+
 **The verdict** — one of four words:
 
 | Verdict | Meaning |

@@ -390,3 +390,18 @@ def test_the_four_methanol_examples_cover_the_four_verdicts():
         assert not at.exception, [e.value for e in at.exception]
         seen.add(at.session_state["ctx"]["assessment"].verdict)
     assert seen == set(VERDICTS)
+
+
+def test_decision_page_states_the_scenario_before_the_question():
+    at = _fresh("Thermal hydrogenation")
+    md = [m.value for m in at.markdown]
+    head = next(i for i, m in enumerate(md) if m.startswith("#### The scenario being judged"))
+    assert "Methanol" in md[head]
+    assert any("The question." in m and "300 $ per tonne" in m for m in md)
+    text = " ".join(md)
+    for word in ("Production", "CO₂ converted per pass", "Electricity price",
+                 "Your carbon price"):
+        assert word in text
+    at.sidebar.selectbox(key="example_scenario").set_value(
+        "Methanol, EU grid — not climate-positive").run()
+    assert any("bundled example" in cap.value for cap in at.caption)

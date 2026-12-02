@@ -519,6 +519,7 @@ st.session_state["ctx"] = {
     "kpi_origin": kpi_origin, "files": files, "warnings": warnings,
     "csv": ud_csv, "descriptors": desc_up, "thermal": thermal,
     "revision": _revision(),
+    "grid_region": region_names.get(region_code) if region_code else None,
 }
 
 # ================================================================= navigation

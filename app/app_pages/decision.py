@@ -6,11 +6,14 @@ from co2dash.headroom import COULD_DECIDE, NOT_DECISIVE, ONLY_WITH_CAPEX, cataly
 from co2dash.recommend import recommend
 import ui_charts as charts
 import ui_common as ui
+from ui_summary import render_scenario_summary
 
 c = ui.ctx()
 a, base, cp = c["assessment"], c["base"], c["carbon_price"]
 k, be, pl = a.kpis, a.breakevens, a.plant
 cp_t = cp * 1000
+
+render_scenario_summary(c)
 
 st.title("Should this route be pursued?")
 st.caption("One CO₂-utilisation route, judged on climate benefit first and cost "

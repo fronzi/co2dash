@@ -58,6 +58,7 @@ import ui_common as ui
 
 st.set_page_config(page_title="co2dash — CO₂ utilisation decision support",
                    layout="wide", page_icon=":material/hub:")
+st.logo(os.path.join(_HERE, "assets", "co2dash_logo_app.png"), size="large")
 
 # Sign-in gate. Open when no identity provider is configured (local use);
 # otherwise nothing below this line runs for a visitor who is not invited.
@@ -123,6 +124,7 @@ EXAMPLE_MEASUREMENTS = {
 NO_EXAMPLE = "None"
 
 with st.sidebar:
+    st.image(os.path.join(_HERE, "assets", "co2dash_logo_app.png"), width="stretch")
     st.subheader("1 · Scenario", divider="gray")
     uploaded = st.file_uploader(
         "Scenario file (.yaml), optional", type=["yaml", "yml"], key="yaml_up",

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.5 — 2026-12-02
+
+### Added
+- **CO₂Dash logo**: in the app header (all pages), at the top of the
+  sidebar and of the Guide, and at the top of the README
+  (`docs/assets/co2dash_logo.png`; app copy `app/assets/co2dash_logo_app.png`,
+  800 px wide).
+
 ## 0.9.4 — 2026-12-02
 
 ### Added

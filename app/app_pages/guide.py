@@ -13,6 +13,8 @@ def _guide() -> str:
         return fh.read()
 
 
+st.image(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets",
+                      "co2dash_logo_app.png"), width=420)
 st.title("Guide")
 try:
     text = _guide()

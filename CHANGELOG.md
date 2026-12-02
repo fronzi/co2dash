@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.6 — 2026-12-02
+
+### Added
+- **"The scenario being judged"** at the top of the Decision page: product and
+  reaction, the question in one sentence, the inputs grouped as plant,
+  catalyst, energy and hydrogen, market and climate, where they come from, and
+  a full list of inputs with units and sources.
+
 ## 0.9.5 — 2026-12-02
 
 ### Added

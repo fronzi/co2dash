@@ -2,6 +2,10 @@
   <img src="docs/assets/co2dash_logo.png" alt="CO₂Dash logo" width="600">
 </p>
 
+<p align="center">
+  <a href="https://co2dash-catalysis.streamlit.app"><b>Open the app: co2dash-catalysis.streamlit.app</b></a>
+</p>
+
 # co2dash — decision support for CO₂ utilisation on metal-oxide catalysts
 
 Should a CO₂-to-product route on an oxide catalyst be pursued, and which lever
